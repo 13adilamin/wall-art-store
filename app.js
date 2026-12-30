@@ -132,6 +132,16 @@
     addToCart(p, size, 'Black', 1);
     location.hash = '#checkout';
   }
+  // Auto-scrolling designs row: the same home cards, twice in a row —
+  // the second set (aria-hidden) makes the CSS marquee loop seamless.
+  // Card clicks and Buy Now are handled by the delegated body handler,
+  // exactly like every other card on the site.
+  function renderMarquee() {
+    const track = $('#marqueeTrack');
+    if (!track) return;
+    const set = products.map(homeCard).join('');
+    track.innerHTML = '<div class="marquee-set">' + set + '</div><div class="marquee-set" aria-hidden="true">' + set + '</div>';
+  }
   function renderHomeGrids() {
     const best5 = products.filter((p) => p.collections.includes('Best 5'));
     const islamic = products.filter((p) => p.collections.includes('Islamic Calligraphy'));
@@ -145,6 +155,7 @@
     const ng = $('#newGrid');
     if (ng) ng.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(homeCard).join('');
     set('#productGrid', products);
+    renderMarquee();
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   }
@@ -562,6 +573,16 @@
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   });
+  // Marquee pause: touch holds the row still, and it stops moving
+  // while scrolled out of view (saves battery/CPU). Hover pause is CSS.
+  const marquee = document.getElementById('marquee');
+  if (marquee) {
+    marquee.addEventListener('touchstart', () => marquee.classList.add('paused'), { passive: true });
+    marquee.addEventListener('touchend', () => setTimeout(() => marquee.classList.remove('paused'), 1500), { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => entries.forEach((en) => marquee.classList.toggle('paused', !en.isIntersecting))).observe(marquee);
+    }
+  }
   // Search toggle in the header (the search icon shows/hides the bar).
   $('#searchBtn').addEventListener('click', () => {
     const bar = $('#searchBar');

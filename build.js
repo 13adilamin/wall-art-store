@@ -101,6 +101,9 @@ const newArrivals = [35, 34, 33, 32]
 const newGrid = newArrivals.map(homeCard).join('\n');
 
 const grid = products.map(homeCard).join('\n');
+// Marquee: two identical sets of all 35 cards so the CSS loop is seamless.
+const marqueeSet = products.map(homeCard).join('\n');
+const marquee = '<div class="marquee-set">' + marqueeSet + '</div>\n<div class="marquee-set" aria-hidden="true">' + marqueeSet + '</div>';
 const best5grid = best5.map(homeCard).join('\n');
 const islamicGrid = products.filter((p) => p.collections.includes('Islamic Calligraphy')).map(homeCard).join('\n');
 const natureGrid = products.filter((p) => p.collections.includes('Nature & Landscape')).slice(0, 4).map(homeCard).join('\n');
@@ -126,6 +129,7 @@ html = html
   .replaceAll('__NATURE_GRID__', natureGrid)
   .replaceAll('__BEST5_GRID2__', best5grid2)
   .replaceAll('__PRODUCT_GRID__', grid)
+  .replaceAll('__MARQUEE__', marquee)
   .replaceAll('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));
 if (html.includes('__')) {
   const leftover = [...new Set(html.match(/__[A-Z0-9_]+__/g) || [])];
