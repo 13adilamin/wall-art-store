@@ -15,26 +15,31 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<p class="announce">Cash on Delivery across Pakistan · Delivery Rs 500, free above Rs 15,000 · <a href="#shop">Shop Now</a></p>
+<p class="announce"><span class="announce-track"><span>Cash on Delivery across Pakistan · Delivery Rs 500, free above Rs 15,000 · <a href="#shop">Shop Now</a> · </span><span aria-hidden="true">Cash on Delivery across Pakistan · Delivery Rs 500, free above Rs 15,000 · <a href="#shop">Shop Now</a> · </span></span></p>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#home"><img class="brand-mark" src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/favicon.png" alt="" width="40" height="40">WALL <span>AURA</span></a>
-    <nav aria-label="Main">
-      <a href="#shop">Shop</a>
-      <a href="#home-bestsellers">Best Sellers</a>
-      <a href="#home-collections">Collections</a>
-      <a href="#home-custom">Custom</a>
-    </nav>
-    <div class="search" role="search">
-      <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
-    </div>
-    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
+<div class="search-bar" id="searchBar" hidden>
+  <div class="wrap search-bar-in">
+    <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
+  </div>
+</div>
 
 <!-- ============ HOME VIEW (Maishop-style, unchanged) ============ -->
 <main id="view-home">
+  <div class="wrap custom-banner-wrap">
+    <a class="custom-banner" href="#home-custom">
+      <span class="custom-banner-icon" aria-hidden="true">✦</span>
+      <span class="custom-banner-text"><strong>Custom Design</strong><span>Your idea, your name, your sign — cut in steel, made just for you.</span></span>
+      <span class="custom-banner-cta">Design Yours →</span>
+    </a>
+  </div>
+
   <section class="hero" id="top">
     <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-poster.jpg" aria-hidden="true"><source media="(max-width: 768px)" src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-video-portrait.mp4" type="video/mp4"><source src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-video.mp4" type="video/mp4"></video>
     <div class="hero-veil" aria-hidden="true"></div>
@@ -50,177 +55,240 @@
   <section class="section wrap" id="islamic">
     <h2 class="section-title">Islamic Calligraphy</h2>
     <p class="sec-note">Calligraphy and geometry, cut in steel.</p>
-    <div class="grid grid-4" id="islamicGrid"><a class="card card-home" data-id="1" data-collections="Shop All|Islamic Calligraphy" href="#product-bismillah-calligraphy-panel">
+    <div class="grid grid-4" id="islamicGrid"><article class="card card-home" data-id="1" data-collections="Shop All|Islamic Calligraphy">
+  <a class="card-main" href="#product-bismillah-calligraphy-panel">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bismillah-calligraphy-panel.webp" alt="Bismillah Calligraphy Panel" loading="lazy" onerror="this.outerHTML='<span>B</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Bismillah Calligraphy Panel</h3>
     <p class="price">from Rs 9,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="2" data-collections="Shop All|Islamic Calligraphy" href="#product-mashaallah-medallion">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="1">Buy Now</button>
+</article>
+<article class="card card-home" data-id="2" data-collections="Shop All|Islamic Calligraphy">
+  <a class="card-main" href="#product-mashaallah-medallion">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mashaallah-medallion.webp" alt="MashaAllah Medallion" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>MashaAllah Medallion</h3>
     <p class="price">from Rs 7,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern" href="#product-arabesque-star-lattice">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="2">Buy Now</button>
+</article>
+<article class="card card-home" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern">
+  <a class="card-main" href="#product-arabesque-star-lattice">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/arabesque-star-lattice.webp" alt="Arabesque Star Lattice" loading="lazy" onerror="this.outerHTML='<span>A</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Arabesque Star Lattice</h3>
     <p class="price">from Rs 8,500</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="3">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#collection-islamic-calligraphy">View All</a></p>
   </section>
 
   <section class="section wrap" id="bestsellers">
     <h2 class="section-title">Top Selling</h2>
     <p class="sec-note">The pieces people ask for first.</p>
-    <div class="grid grid-4" id="best5Grid"><a class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-skull-roses">
+    <div class="grid grid-4" id="best5Grid"><article class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-skull-roses">
   <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-samurai-circle">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="12">Buy Now</button>
+</article>
+<article class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-samurai-circle">
   <div class="photo" aria-label="Samurai Circle — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Samurai Circle</h3>
     <p class="price">from Rs 12,300</p>
   </div>
-</a>
-<a class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-dragon-sword">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="13">Buy Now</button>
+</article>
+<article class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-dragon-sword">
   <div class="photo" aria-label="Dragon &amp; Sword — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Dragon &amp; Sword</h3>
     <p class="price">from Rs 13,000</p>
   </div>
-</a>
-<a class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture" href="#product-naruto-sasuke-duo">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="14">Buy Now</button>
+</article>
+<article class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-naruto-sasuke-duo">
   <div class="photo" aria-label="Naruto &amp; Sasuke Duo — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Sasuke Duo</h3>
     <p class="price">from Rs 11,600</p>
   </div>
-</a>
-<a class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces" href="#product-zebra-striped-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="16">Buy Now</button>
+</article>
+<article class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
+  <a class="card-main" href="#product-zebra-striped-panel">
   <div class="photo" aria-label="Zebra — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Zebra — Striped Panel</h3>
     <p class="price">from Rs 12,500</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="22">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
   <section class="section wrap" id="nature">
     <h2 class="section-title">Nature &amp; Landscape</h2>
     <p class="sec-note">Mountains, trees and wild things, in steel.</p>
-    <div class="grid grid-4" id="natureGrid"><a class="card card-home" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor" href="#product-mountain-ridge-panorama">
+    <div class="grid grid-4" id="natureGrid"><article class="card card-home" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-mountain-ridge-panorama">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-ridge-panorama.webp" alt="Mountain Ridge Panorama" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Mountain Ridge Panorama</h3>
     <p class="price">from Rs 8,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces" href="#product-tree-of-life">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="6">Buy Now</button>
+</article>
+<article class="card card-home" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces">
+  <a class="card-main" href="#product-tree-of-life">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tree-of-life.webp" alt="Tree of Life" loading="lazy" onerror="this.outerHTML='<span>T</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Tree of Life</h3>
     <p class="price">from Rs 9,200</p>
   </div>
-</a>
-<a class="card card-home" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-deer-in-the-pines">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="7">Buy Now</button>
+</article>
+<article class="card card-home" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-deer-in-the-pines">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/deer-in-the-pines.webp" alt="Deer in the Pines" loading="lazy" onerror="this.outerHTML='<span>D</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Deer in the Pines</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor" href="#product-birds-on-a-branch">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="8">Buy Now</button>
+</article>
+<article class="card card-home" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-birds-on-a-branch">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/birds-on-a-branch.webp" alt="Birds on a Branch" loading="lazy" onerror="this.outerHTML='<span>B</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Birds on a Branch</h3>
     <p class="price">from Rs 5,900</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="9">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#collection-nature-landscape">View All</a></p>
   </section>
 
   <section class="section wrap" id="best5">
     <h2 class="section-title">Best 5</h2>
     <p class="sec-note">Our five most-loved designs.</p>
-    <div class="grid grid-4" id="best5Grid2"><a class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-skull-roses">
+    <div class="grid grid-4" id="best5Grid2"><article class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-skull-roses">
   <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-samurai-circle">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="12">Buy Now</button>
+</article>
+<article class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-samurai-circle">
   <div class="photo" aria-label="Samurai Circle — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Samurai Circle</h3>
     <p class="price">from Rs 12,300</p>
   </div>
-</a>
-<a class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-dragon-sword">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="13">Buy Now</button>
+</article>
+<article class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-dragon-sword">
   <div class="photo" aria-label="Dragon &amp; Sword — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Dragon &amp; Sword</h3>
     <p class="price">from Rs 13,000</p>
   </div>
-</a>
-<a class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture" href="#product-naruto-sasuke-duo">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="14">Buy Now</button>
+</article>
+<article class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-naruto-sasuke-duo">
   <div class="photo" aria-label="Naruto &amp; Sasuke Duo — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Sasuke Duo</h3>
     <p class="price">from Rs 11,600</p>
   </div>
-</a>
-<a class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces" href="#product-zebra-striped-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="16">Buy Now</button>
+</article>
+<article class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
+  <a class="card-main" href="#product-zebra-striped-panel">
   <div class="photo" aria-label="Zebra — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Zebra — Striped Panel</h3>
     <p class="price">from Rs 12,500</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="22">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
   <section class="section wrap" id="new">
     <h2 class="section-title">New Arrivals</h2>
     <p class="sec-note">The newest steel designs, just cut.</p>
-    <div class="grid grid-4" id="newGrid"><a class="card card-home" data-id="35" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-owl-on-blossom-branch">
+    <div class="grid grid-4" id="newGrid"><article class="card card-home" data-id="35" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-owl-on-blossom-branch">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/owl-on-blossom-branch.webp" alt="Owl on Blossom Branch" loading="lazy" onerror="this.outerHTML='<span>O</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Owl on Blossom Branch</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="34" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces" href="#product-stag-under-the-moon">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="35">Buy Now</button>
+</article>
+<article class="card card-home" data-id="34" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces">
+  <a class="card-main" href="#product-stag-under-the-moon">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/stag-under-the-moon.webp" alt="Stag Under the Moon" loading="lazy" onerror="this.outerHTML='<span>D</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Stag Under the Moon</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="33" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces" href="#product-mountain-lake-panorama">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="34">Buy Now</button>
+</article>
+<article class="card card-home" data-id="33" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces">
+  <a class="card-main" href="#product-mountain-lake-panorama">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-lake-panorama.webp" alt="Mountain Lake Panorama" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Mountain Lake Panorama</h3>
     <p class="price">from Rs 8,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="32" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-pinecone-and-pine-branches">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="33">Buy Now</button>
+</article>
+<article class="card card-home" data-id="32" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-pinecone-and-pine-branches">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/pinecone-and-pine-branches.webp" alt="Pinecone &amp; Pine Branches" loading="lazy" onerror="this.outerHTML='<span>P</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Pinecone &amp; Pine Branches</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="32">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
@@ -246,251 +314,356 @@
 <button class="chip" data-filter="Anime, Gaming &amp; Pop Culture">Anime, Gaming &amp; Pop Culture</button>
 <button class="chip" data-filter="Motivational &amp; Office">Motivational &amp; Office</button>
 <button class="chip" data-filter="Personalised &amp; House Signs">Personalised &amp; House Signs</button></div>
-    <div class="grid" id="productGrid"><a class="card card-home" data-id="1" data-collections="Shop All|Islamic Calligraphy" href="#product-bismillah-calligraphy-panel">
+    <div class="grid" id="productGrid"><article class="card card-home" data-id="1" data-collections="Shop All|Islamic Calligraphy">
+  <a class="card-main" href="#product-bismillah-calligraphy-panel">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bismillah-calligraphy-panel.webp" alt="Bismillah Calligraphy Panel" loading="lazy" onerror="this.outerHTML='<span>B</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Bismillah Calligraphy Panel</h3>
     <p class="price">from Rs 9,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="2" data-collections="Shop All|Islamic Calligraphy" href="#product-mashaallah-medallion">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="1">Buy Now</button>
+</article>
+<article class="card card-home" data-id="2" data-collections="Shop All|Islamic Calligraphy">
+  <a class="card-main" href="#product-mashaallah-medallion">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mashaallah-medallion.webp" alt="MashaAllah Medallion" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>MashaAllah Medallion</h3>
     <p class="price">from Rs 7,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern" href="#product-arabesque-star-lattice">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="2">Buy Now</button>
+</article>
+<article class="card card-home" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern">
+  <a class="card-main" href="#product-arabesque-star-lattice">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/arabesque-star-lattice.webp" alt="Arabesque Star Lattice" loading="lazy" onerror="this.outerHTML='<span>A</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Arabesque Star Lattice</h3>
     <p class="price">from Rs 8,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="4" data-collections="Shop All|Abstract &amp; Modern" href="#product-flowing-lines-abstract">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="3">Buy Now</button>
+</article>
+<article class="card card-home" data-id="4" data-collections="Shop All|Abstract &amp; Modern">
+  <a class="card-main" href="#product-flowing-lines-abstract">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/flowing-lines-abstract.webp" alt="Flowing Lines Abstract" loading="lazy" onerror="this.outerHTML='<span>F</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Flowing Lines Abstract</h3>
     <p class="price">from Rs 6,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="5" data-collections="Shop All|Abstract &amp; Modern|Motivational &amp; Office" href="#product-city-skyline-silhouette">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="4">Buy Now</button>
+</article>
+<article class="card card-home" data-id="5" data-collections="Shop All|Abstract &amp; Modern|Motivational &amp; Office">
+  <a class="card-main" href="#product-city-skyline-silhouette">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/city-skyline-silhouette.webp" alt="City Skyline Silhouette" loading="lazy" onerror="this.outerHTML='<span>S</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>City Skyline Silhouette</h3>
     <p class="price">from Rs 8,200</p>
   </div>
-</a>
-<a class="card card-home" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor" href="#product-mountain-ridge-panorama">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="5">Buy Now</button>
+</article>
+<article class="card card-home" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-mountain-ridge-panorama">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-ridge-panorama.webp" alt="Mountain Ridge Panorama" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Mountain Ridge Panorama</h3>
     <p class="price">from Rs 8,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces" href="#product-tree-of-life">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="6">Buy Now</button>
+</article>
+<article class="card card-home" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces">
+  <a class="card-main" href="#product-tree-of-life">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tree-of-life.webp" alt="Tree of Life" loading="lazy" onerror="this.outerHTML='<span>T</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Tree of Life</h3>
     <p class="price">from Rs 9,200</p>
   </div>
-</a>
-<a class="card card-home" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-deer-in-the-pines">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="7">Buy Now</button>
+</article>
+<article class="card card-home" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-deer-in-the-pines">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/deer-in-the-pines.webp" alt="Deer in the Pines" loading="lazy" onerror="this.outerHTML='<span>D</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Deer in the Pines</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor" href="#product-birds-on-a-branch">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="8">Buy Now</button>
+</article>
+<article class="card card-home" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-birds-on-a-branch">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/birds-on-a-branch.webp" alt="Birds on a Branch" loading="lazy" onerror="this.outerHTML='<span>B</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Birds on a Branch</h3>
     <p class="price">from Rs 5,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="10" data-collections="Shop All|Nature &amp; Landscape|Terrace &amp; Outdoor" href="#product-ocean-waves-sun">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="9">Buy Now</button>
+</article>
+<article class="card card-home" data-id="10" data-collections="Shop All|Nature &amp; Landscape|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-ocean-waves-sun">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ocean-waves-sun.webp" alt="Ocean Waves &amp; Sun" loading="lazy" onerror="this.outerHTML='<span>W</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Ocean Waves &amp; Sun</h3>
     <p class="price">from Rs 9,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="11" data-collections="Shop All|Personalised &amp; House Signs" href="#product-family-name-monogram">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="10">Buy Now</button>
+</article>
+<article class="card card-home" data-id="11" data-collections="Shop All|Personalised &amp; House Signs">
+  <a class="card-main" href="#product-family-name-monogram">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/family-name-monogram.webp" alt="Family Name Monogram" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Family Name Monogram</h3>
     <p class="price">from Rs 10,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-skull-roses">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="11">Buy Now</button>
+</article>
+<article class="card card-home" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-skull-roses">
   <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-samurai-circle">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="12">Buy Now</button>
+</article>
+<article class="card card-home" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-samurai-circle">
   <div class="photo" aria-label="Samurai Circle — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Samurai Circle</h3>
     <p class="price">from Rs 12,300</p>
   </div>
-</a>
-<a class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces" href="#product-dragon-sword">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="13">Buy Now</button>
+</article>
+<article class="card card-home" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <a class="card-main" href="#product-dragon-sword">
   <div class="photo" aria-label="Dragon &amp; Sword — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Dragon &amp; Sword</h3>
     <p class="price">from Rs 13,000</p>
   </div>
-</a>
-<a class="card card-home" data-id="15" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway" href="#product-sasuke-crows">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="14">Buy Now</button>
+</article>
+<article class="card card-home" data-id="15" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
+  <a class="card-main" href="#product-sasuke-crows">
   <div class="photo" aria-label="Sasuke &amp; Crows — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Sasuke &amp; Crows</h3>
     <p class="price">from Rs 11,100</p>
   </div>
-</a>
-<a class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture" href="#product-naruto-sasuke-duo">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="15">Buy Now</button>
+</article>
+<article class="card card-home" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-naruto-sasuke-duo">
   <div class="photo" aria-label="Naruto &amp; Sasuke Duo — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Sasuke Duo</h3>
     <p class="price">from Rs 11,600</p>
   </div>
-</a>
-<a class="card card-home" data-id="17" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-cats-climbing-tree">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="16">Buy Now</button>
+</article>
+<article class="card card-home" data-id="17" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-cats-climbing-tree">
   <div class="photo" aria-label="Cats Climbing Tree — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Cats Climbing Tree</h3>
     <p class="price">from Rs 10,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="18" data-collections="Shop All|Anime, Gaming &amp; Pop Culture" href="#product-naruto-kurama">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="17">Buy Now</button>
+</article>
+<article class="card card-home" data-id="18" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-naruto-kurama">
   <div class="photo" aria-label="Naruto &amp; Kurama — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Kurama</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="19" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway" href="#product-naruto-striped-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="18">Buy Now</button>
+</article>
+<article class="card card-home" data-id="19" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
+  <a class="card-main" href="#product-naruto-striped-panel">
   <div class="photo" aria-label="Naruto — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto — Striped Panel</h3>
     <p class="price">from Rs 10,400</p>
   </div>
-</a>
-<a class="card card-home" data-id="20" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor" href="#product-tree-of-life-screen-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="19">Buy Now</button>
+</article>
+<article class="card card-home" data-id="20" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
+  <a class="card-main" href="#product-tree-of-life-screen-panel">
   <div class="photo" aria-label="Tree of Life Screen Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Tree of Life Screen Panel</h3>
     <p class="price">from Rs 13,700</p>
   </div>
-</a>
-<a class="card card-home" data-id="21" data-collections="Shop All|Nature &amp; Landscape" href="#product-geometric-deer">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="20">Buy Now</button>
+</article>
+<article class="card card-home" data-id="21" data-collections="Shop All|Nature &amp; Landscape">
+  <a class="card-main" href="#product-geometric-deer">
   <div class="photo" aria-label="Geometric Deer — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Geometric Deer</h3>
     <p class="price">from Rs 10,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces" href="#product-zebra-striped-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="21">Buy Now</button>
+</article>
+<article class="card card-home" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
+  <a class="card-main" href="#product-zebra-striped-panel">
   <div class="photo" aria-label="Zebra — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Zebra — Striped Panel</h3>
     <p class="price">from Rs 12,500</p>
   </div>
-</a>
-<a class="card card-home" data-id="23" data-collections="Shop All|Anime, Gaming &amp; Pop Culture" href="#product-joker">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="22">Buy Now</button>
+</article>
+<article class="card card-home" data-id="23" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-joker">
   <div class="photo" aria-label="Joker — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Joker</h3>
     <p class="price">from Rs 11,600</p>
   </div>
-</a>
-<a class="card card-home" data-id="24" data-collections="Shop All|Anime, Gaming &amp; Pop Culture" href="#product-venom-spider-man">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="23">Buy Now</button>
+</article>
+<article class="card card-home" data-id="24" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-venom-spider-man">
   <div class="photo" aria-label="Venom Spider-Man — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Venom Spider-Man</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="25" data-collections="Shop All|Anime, Gaming &amp; Pop Culture" href="#product-kurama-nine-tailed-fox">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="24">Buy Now</button>
+</article>
+<article class="card card-home" data-id="25" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <a class="card-main" href="#product-kurama-nine-tailed-fox">
   <div class="photo" aria-label="Kurama — Nine-Tailed Fox — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Kurama — Nine-Tailed Fox</h3>
     <p class="price">from Rs 12,300</p>
   </div>
-</a>
-<a class="card card-home" data-id="26" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway" href="#product-peeking-eye-panel">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="25">Buy Now</button>
+</article>
+<article class="card card-home" data-id="26" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <a class="card-main" href="#product-peeking-eye-panel">
   <div class="photo" aria-label="Peeking Eye Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Peeking Eye Panel</h3>
     <p class="price">from Rs 10,200</p>
   </div>
-</a>
-<a class="card card-home" data-id="27" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway" href="#product-motorbike-rider">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="26">Buy Now</button>
+</article>
+<article class="card card-home" data-id="27" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <a class="card-main" href="#product-motorbike-rider">
   <div class="photo" aria-label="Motorbike Rider — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Motorbike Rider</h3>
     <p class="price">from Rs 11,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="28" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway" href="#product-face-in-branches">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="27">Buy Now</button>
+</article>
+<article class="card card-home" data-id="28" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <a class="card-main" href="#product-face-in-branches">
   <div class="photo" aria-label="Face in Branches — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Face in Branches</h3>
     <p class="price">from Rs 11,100</p>
   </div>
-</a>
-<a class="card card-home" data-id="29" data-collections="Shop All|Motivational &amp; Office" href="#product-possible-impossible">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="28">Buy Now</button>
+</article>
+<article class="card card-home" data-id="29" data-collections="Shop All|Motivational &amp; Office">
+  <a class="card-main" href="#product-possible-impossible">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/possible-impossible.webp" alt="Possible Impossible" loading="lazy" onerror="this.outerHTML='<span>I</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Possible Impossible</h3>
     <p class="price">from Rs 7,600</p>
   </div>
-</a>
-<a class="card card-home" data-id="30" data-collections="Shop All|Motivational &amp; Office" href="#product-hardcore-gamer-wasd-keys">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="29">Buy Now</button>
+</article>
+<article class="card card-home" data-id="30" data-collections="Shop All|Motivational &amp; Office">
+  <a class="card-main" href="#product-hardcore-gamer-wasd-keys">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/hardcore-gamer-wasd-keys.webp" alt="Hardcore Gamer — WASD Keys" loading="lazy" onerror="this.outerHTML='<span>W</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Hardcore Gamer — WASD Keys</h3>
     <p class="price">from Rs 8,300</p>
   </div>
-</a>
-<a class="card card-home" data-id="31" data-collections="Shop All|Motivational &amp; Office" href="#product-think-big-light-bulb-idea">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="30">Buy Now</button>
+</article>
+<article class="card card-home" data-id="31" data-collections="Shop All|Motivational &amp; Office">
+  <a class="card-main" href="#product-think-big-light-bulb-idea">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/think-big-light-bulb-idea.webp" alt="Think Big — Light Bulb Idea" loading="lazy" onerror="this.outerHTML='<span>B</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Think Big — Light Bulb Idea</h3>
     <p class="price">from Rs 9,000</p>
   </div>
-</a>
-<a class="card card-home" data-id="32" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-pinecone-and-pine-branches">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="31">Buy Now</button>
+</article>
+<article class="card card-home" data-id="32" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-pinecone-and-pine-branches">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/pinecone-and-pine-branches.webp" alt="Pinecone &amp; Pine Branches" loading="lazy" onerror="this.outerHTML='<span>P</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Pinecone &amp; Pine Branches</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="33" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces" href="#product-mountain-lake-panorama">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="32">Buy Now</button>
+</article>
+<article class="card card-home" data-id="33" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces">
+  <a class="card-main" href="#product-mountain-lake-panorama">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-lake-panorama.webp" alt="Mountain Lake Panorama" loading="lazy" onerror="this.outerHTML='<span>M</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Mountain Lake Panorama</h3>
     <p class="price">from Rs 8,900</p>
   </div>
-</a>
-<a class="card card-home" data-id="34" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces" href="#product-stag-under-the-moon">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="33">Buy Now</button>
+</article>
+<article class="card card-home" data-id="34" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces">
+  <a class="card-main" href="#product-stag-under-the-moon">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/stag-under-the-moon.webp" alt="Stag Under the Moon" loading="lazy" onerror="this.outerHTML='<span>D</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Stag Under the Moon</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a>
-<a class="card card-home" data-id="35" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical" href="#product-owl-on-blossom-branch">
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="34">Buy Now</button>
+</article>
+<article class="card card-home" data-id="35" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <a class="card-main" href="#product-owl-on-blossom-branch">
   <div class="photo"><img src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/owl-on-blossom-branch.webp" alt="Owl on Blossom Branch" loading="lazy" onerror="this.outerHTML='<span>O</span><small>CNC-cut steel</small>'"></div>
   <div class="card-body">
     <h3>Owl on Blossom Branch</h3>
     <p class="price">from Rs 7,800</p>
   </div>
-</a></div>
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="35">Buy Now</button>
+</article></div>
     <p class="center"><a class="btn outline" href="#shop">Shop with filters</a></p>
   </section>
 
@@ -549,10 +722,6 @@
           <p class="tiny" id="priceRangeNote"></p>
         </div>
         <div class="filter-group">
-          <h3>Finish</h3>
-          <div id="filterFinishes" class="swatches"></div>
-        </div>
-        <div class="filter-group">
           <h3>Size</h3>
           <div id="filterSizes" class="pill-row"></div>
         </div>
@@ -590,18 +759,7 @@
   </div>
 </main>
 
-<!-- Newsletter + footer, shared on every page (Figma) -->
-<section class="newsletter wrap" aria-label="Newsletter">
-  <div class="newsletter-in">
-    <h2>Stay up to date about our latest offers</h2>
-    <form id="newsForm">
-      <input name="email" type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
-      <button class="btn btn-light" type="submit">Subscribe to Newsletter</button>
-    </form>
-    <p id="newsMsg" class="msg"></p>
-  </div>
-</section>
-
+<!-- Footer, shared on every page (Figma) -->
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-col foot-brand">
@@ -641,11 +799,6 @@
     <p id="dataSource" class="tiny"></p>
   </div>
 </footer>
-
-<div class="mobile-bar" aria-label="Quick actions">
-  <a class="btn" href="#shop">Shop Now</a>
-  <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
-</div>
 
 <div class="drawer" id="cartDrawer" hidden>
   <div class="drawer-card">

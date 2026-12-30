@@ -14,16 +14,25 @@
     supabase = { url: cfg.supabaseUrl.replace(/\/$/, ''), key: cfg.supabaseAnonKey };
   }
   const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
+  // Reference numbers in the same format as the Supabase defaults
+  // ('WA-' / 'CR-' + YYYYMMDD + '-' + 4 random digits). The shop
+  // generates them client-side because anon cannot read the row back.
+  const genRef = (prefix) => prefix + '-' + new Date().toISOString().slice(0, 10).replaceAll('-', '') + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
   const SIZE_NAMES = ['Small', 'Medium', 'Large', 'XL'];
-  const FINISH_COLOURS = {
-    'Powder-coated Black': '#111111', 'Brushed Gold': '#c9a227', 'Copper': '#b87333',
-    'Stainless Steel': '#c0c0c0', 'Matte White': '#f5f5f4',
-  };
-  const ALL_FINISHES = ['Powder-coated Black', 'Brushed Gold', 'Copper', 'Stainless Steel', 'Matte White'];
+  // Exactly two finish variants — Black and Golden. The user has no
+  // other colours. Black uses the product's own photo; Golden uses the
+  // recolored variant picture shipped with the site (variants/<slug>-gold.webp,
+  // WebP at 800px max so the deploy stays light).
+  const VARIANTS = [
+    { id: 'black', name: 'Black', colour: '#111111' },
+    { id: 'gold', name: 'Golden', colour: '#B39A4A' },
+  ];
+  const variantUrl = (p, variant) => (!variant || variant === 'black') ? p.imageUrl : 'variants/' + p.slug + '-gold.webp';
+  const variantName = (variant) => (VARIANTS.find((v) => v.id === variant) || VARIANTS[0]).name;
   const ALL_COLLECTIONS = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Living Room Statement Pieces', 'Trees & Botanical', 'Terrace & Outdoor', 'Tall & Narrow — Entryway'];
 
   async function sb(path, opts) {
@@ -37,7 +46,9 @@
       ),
     });
     if (!r.ok) throw new Error('Supabase ' + r.status);
-    return r.json();
+    // return=minimal POSTs answer 201 with an empty body — no JSON to parse.
+    const text = await r.text();
+    return text ? JSON.parse(text) : null;
   }
 
   async function loadLive() {
@@ -82,26 +93,44 @@
     }
     return `<div class="photo ${cls || ''}" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
   }
-  function card(p) {
-    const sizes = p.sizes.map((s) => esc(s.label) + ' — ' + rs(s.price)).join(' · ');
-    const badge = p.collections.includes('Best 5') ? '<span class="badge">★ Best 5</span>' : '';
-    return `<article class="card" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
-      ${photoHtml(p)}
-      <div class="card-body"><h3>${esc(p.title)} ${badge}</h3>
-      <p class="desc">${esc(p.description)}</p>
-      <p class="price">from ${rs(fromPrice(p))}</p>
-      <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} days</p>
-      <p class="sizes">${sizes}</p>
-      <p class="finishes">Finishes: ${esc(p.finishes.join(', '))}</p>
-      <a class="btn view" href="#product-${esc(p.slug)}">View &amp; add to cart</a></div></article>`;
+  // Detail-page photo for a variant. Black is the product's own photo;
+  // Golden is the recolored variant picture. If a Golden picture is
+  // missing it falls back to the Black photo (and the Golden option is
+  // disabled by wireDetail) — never a broken image.
+  function variantPhotoHtml(p, variant, cls) {
+    const src = variantUrl(p, variant);
+    if (!src) return photoHtml(p, cls);
+    if (variant !== 'black' && p.imageUrl) {
+      return `<div class="photo ${cls || ''}"><img src="${esc(src)}" alt="${esc(p.title)} — ${esc(variantName(variant))}" loading="lazy" onerror="this.onerror=null;this.src='${esc(p.imageUrl)}'"></div>`;
+    }
+    return photoHtml(p, cls);
   }
+  // (The variant thumbnails beside the picture were removed — the
+  // picture is full-width now; variants switch via Choose Finish.)
+  // One card rule everywhere (home, shop, "You Might Also Like", search):
+  // photo + name + price only, and the whole card is one link to the
+  // product page — description, sizes, finishes and buttons live there.
+  function card(p) { return homeCard(p); }
   // Home cards: photo + name + price only; the whole card is one link
   // to the product page (details live there, not on the card).
   function homeCard(p) {
-    return `<a class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}" href="#product-${esc(p.slug)}">
+    return `<article class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
+    <a class="card-main" href="#product-${esc(p.slug)}">
       ${photoHtml(p)}
       <div class="card-body"><h3>${esc(p.title)}</h3>
-      <p class="price">from ${rs(fromPrice(p))}</p></div></a>`;
+      <p class="price">from ${rs(fromPrice(p))}</p></div>
+    </a>
+    <button class="btn buy-now-card" type="button" data-buy="${p.id}">Buy Now</button></article>`;
+  }
+  // Card Buy Now: default options (Medium size, Black finish, qty 1)
+  // straight to checkout — no size/finish was picked on the card.
+  function buyNowCard(id) {
+    const p = products.find((x) => x.id === Number(id));
+    if (!p) return;
+    const size = p.sizes[1] || p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0];
+    if (!size) return;
+    addToCart(p, size, 'Black', 1);
+    location.hash = '#checkout';
   }
   function renderHomeGrids() {
     const best5 = products.filter((p) => p.collections.includes('Best 5'));
@@ -160,12 +189,13 @@
 
   // ---------- shop / category view ----------
   const PER_PAGE = 12;
-  const shopState = { collection: 'Shop All', finishes: new Set(), sizes: new Set(), priceMax: 40000, sort: 'popular', page: 1, q: '' };
+  // No finish filter: every product is available in the same two
+  // variants (Black / Golden), so there is nothing to filter by.
+  const shopState = { collection: 'Shop All', sizes: new Set(), priceMax: 40000, sort: 'popular', page: 1, q: '' };
   function sizeIndexOf(p, sizeLabel) { return p.sizes.findIndex((s) => s.label === sizeLabel); }
   function filteredProducts() {
     let list = products.filter((p) => {
       if (shopState.collection !== 'Shop All' && !p.collections.includes(shopState.collection)) return false;
-      if (shopState.finishes.size && ![...shopState.finishes].some((f) => p.finishes.includes(f))) return false;
       if (shopState.sizes.size && ![...shopState.sizes].some((name) => {
         const idx = SIZE_NAMES.indexOf(name);
         return idx >= 0 && idx < p.sizes.length;
@@ -184,8 +214,6 @@
   function renderShopFilters() {
     $('#filterCollections').innerHTML = ALL_COLLECTIONS.map((c) =>
       `<button class="filter-item${shopState.collection === c ? ' on' : ''}" type="button" data-collection="${esc(c)}">${esc(c)}</button>`).join('');
-    $('#filterFinishes').innerHTML = ALL_FINISHES.map((f) =>
-      `<button class="swatch${shopState.finishes.has(f) ? ' on' : ''}" type="button" data-finish="${esc(f)}" title="${esc(f)}" aria-label="${esc(f)}"><span style="background:${FINISH_COLOURS[f] || '#999'}"></span>${esc(f)}</button>`).join('');
     $('#filterSizes').innerHTML = SIZE_NAMES.map((s) =>
       `<button class="pill${shopState.sizes.has(s) ? ' on' : ''}" type="button" data-size="${esc(s)}">${esc(s)}</button>`).join('');
     $('#priceMax').value = shopState.priceMax;
@@ -225,7 +253,7 @@
       body.innerHTML = `<nav class="crumbs"><a href="#home">Home</a> <span>/</span> <span>Product not found</span></nav><p class="sec-note">That design is not listed. <a href="#shop">Browse all designs</a>.</p>`;
       return;
     }
-    detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], finish: p.finishes[0] || '', qty: 1, thumb: 0 };
+    detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], variant: 'black', qty: 1 };
     const primary = p.collections.find((c) => c !== 'Shop All' && c !== 'Best 5') || 'Shop All';
     const also = products.filter((x) => x.id !== p.id && x.collections.includes(primary));
     while (also.length < 4) { const next = products.find((x) => x.id !== p.id && !also.includes(x)); if (!next) break; also.push(next); }
@@ -233,12 +261,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <a href="#shop">Shop</a> <span>/</span> <a href="#collection-${slugify(primary)}">${esc(primary)}</a> <span>/</span> <span>${esc(p.title)}</span></nav>
     <div class="buy-box">
       <div class="buy-media">
-        <div class="thumbs" id="detailThumbs">
-          <button type="button" class="thumb on" data-thumb="0" aria-label="Product image">${photoThumb(p)}</button>
-          <button type="button" class="thumb" data-thumb="1" aria-label="Finish detail"><span class="thumb-finish" style="background:${FINISH_COLOURS[p.finishes[0]] || '#111'}"></span><small>Finish</small></button>
-          <button type="button" class="thumb" data-thumb="2" aria-label="Size guide"><span class="thumb-size">↔</span><small>Sizes</small></button>
-        </div>
-        <div class="main-photo" id="detailMain">${detailMainHtml(p, 0)}</div>
+        <div class="main-photo" id="detailMain">${variantPhotoHtml(p, 'black', 'main')}</div>
       </div>
       <div class="buy-info">
         <h1 class="detail-title">${esc(p.title.toUpperCase())}</h1>
@@ -246,16 +269,19 @@
         <p class="desc">${esc(p.description)}</p>
         <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} days to make · ${esc(p.placement || '')}</p>
         <div class="opt-group"><h3>Choose Finish</h3><div class="pill-row" id="detailFinishes">
-          ${p.finishes.map((f) => `<button class="pill finish-pill${f === detailSel.finish ? ' on' : ''}" type="button" data-finish="${esc(f)}"><span class="dot" style="background:${FINISH_COLOURS[f] || '#999'}"></span>${esc(f)}</button>`).join('')}
-        </div></div>
+          ${VARIANTS.map((v) => `<button class="pill finish-pill${v.id === 'black' ? ' on' : ''}" type="button" data-variant="${v.id}"><span class="dot" style="background:${v.colour}"></span>${esc(v.name)}</button>`).join('')}
+        </div><p class="tiny" id="variantNote"></p></div>
         <div class="opt-group"><h3>Choose Size</h3><div class="pill-row" id="detailSizes">
           ${p.sizes.map((s) => `<button class="pill size-pill${s.label === detailSel.size.label ? ' on' : ''}" type="button" data-size="${esc(s.label)}">${esc(s.label)} — ${rs(s.price)}</button>`).join('')}
         </div></div>
         <div class="buy-actions">
-          <div class="qty" role="group" aria-label="Quantity">
-            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button><span id="qtyVal">1</span><button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          <div class="buy-row">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button><span id="qtyVal">1</span><button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn buy-btn" type="button" id="detailAdd">Add to Cart</button>
           </div>
-          <button class="btn big buy-btn" type="button" id="detailAdd">Add to Cart</button>
+          <button class="btn buy-now" type="button" id="detailBuyNow">Buy Now</button>
         </div>
         <p class="tiny">Made to order in Pakistan · Cash on Delivery · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
       </div>
@@ -270,7 +296,7 @@
       <p><strong>Mounting:</strong> ${esc(p.mounting || 'Hardware included.')}</p>
       <p><strong>Where it works:</strong> ${esc(p.placement || '')}</p>
       <p><strong>Lead time:</strong> ${p.leadTimeDays} days — every piece is cut to order, never from a shelf.</p>
-      <p><strong>Finishes:</strong> ${esc(p.finishes.join(', '))}</p>
+      <p><strong>Finishes:</strong> Black, Golden — same price in both finishes.</p>
     </div>
     <div class="tab-panel" id="tab-delivery" hidden>
       <p><strong>Delivery:</strong> ${rs(settings.deliveryFee)} across Pakistan, free above ${rs(settings.freeDeliveryAbove)}. Your piece is made to order in ${p.leadTimeDays} days, then dispatched.</p>
@@ -290,23 +316,23 @@
     if (p.imageUrl) return `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}">`;
     return `<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span>`;
   }
-  function detailMainHtml(p, thumb) {
-    if (thumb === 0) return photoHtml(p, 'main');
-    if (thumb === 1) return `<div class="photo main"><span>${esc(p.finishes[0] ? p.finishes[0].slice(0, 1) : 'S')}</span><small>${esc(p.finishes.join(' · '))}</small></div>`;
-    return `<div class="photo main"><span>↔</span><small>${esc(p.sizes.map((s) => s.label).join(' · '))}</small></div>`;
-  }
   function wireDetail() {
     const p = detailSel.p;
-    document.querySelectorAll('#detailThumbs .thumb').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('#detailThumbs .thumb').forEach((x) => x.classList.remove('on'));
-      b.classList.add('on');
-      detailSel.thumb = Number(b.dataset.thumb);
-      $('#detailMain').innerHTML = detailMainHtml(p, detailSel.thumb);
-    }));
-    document.querySelectorAll('#detailFinishes .finish-pill').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('#detailFinishes .finish-pill').forEach((x) => x.classList.remove('on'));
-      b.classList.add('on'); detailSel.finish = b.dataset.finish;
-    }));
+    const setVariant = (v) => {
+      detailSel.variant = v;
+      document.querySelectorAll('#detailFinishes .finish-pill').forEach((x) => x.classList.toggle('on', x.dataset.variant === v));
+      $('#detailMain').innerHTML = variantPhotoHtml(p, v, 'main');
+    };
+    document.querySelectorAll('#detailFinishes .finish-pill').forEach((b) => b.addEventListener('click', () => setVariant(b.dataset.variant)));
+    // If this design has no Golden picture yet, disable that option
+    // honestly instead of showing the Black photo as Golden.
+    const goldCheck = new Image();
+    goldCheck.onerror = () => {
+      document.querySelectorAll('#detailFinishes [data-variant="gold"]').forEach((b) => { b.disabled = true; b.classList.add('unavailable'); });
+      const note = $('#variantNote');
+      if (note) note.textContent = 'Golden picture coming soon for this design — Black is available now.';
+    };
+    goldCheck.src = variantUrl(p, 'gold');
     document.querySelectorAll('#detailSizes .size-pill').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('#detailSizes .size-pill').forEach((x) => x.classList.remove('on'));
       b.classList.add('on');
@@ -316,8 +342,13 @@
     $('#qtyMinus').addEventListener('click', () => { detailSel.qty = Math.max(1, detailSel.qty - 1); $('#qtyVal').textContent = detailSel.qty; });
     $('#qtyPlus').addEventListener('click', () => { detailSel.qty = Math.min(9, detailSel.qty + 1); $('#qtyVal').textContent = detailSel.qty; });
     $('#detailAdd').addEventListener('click', () => {
-      addToCart(p, detailSel.size, detailSel.finish, detailSel.qty);
+      addToCart(p, detailSel.size, variantName(detailSel.variant), detailSel.qty);
       location.hash = '#cart';
+    });
+    // Buy Now: same item, straight to checkout — no cart page in between.
+    $('#detailBuyNow').addEventListener('click', () => {
+      addToCart(p, detailSel.size, variantName(detailSel.variant), detailSel.qty);
+      location.hash = '#checkout';
     });
     document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
@@ -401,6 +432,13 @@
     const sub = cartSubtotal();
     const fee = deliveryFeeFor(sub);
     const order = {
+      // Order number generated here, in the DB default's format:
+      // anon may INSERT orders but may not SELECT them back, so asking
+      // PostgREST to return the inserted row (return=representation)
+      // fails with 401 even though the insert succeeds. With
+      // return=minimal the insert returns 201 — never grant SELECT
+      // on orders to anon, or every customer's order would be public.
+      order_number: genRef('WA'),
       customer_name: f.get('name'), customer_phone: f.get('phone'),
       customer_address: f.get('address'), customer_city: f.get('city'),
       items: cart.map((l) => ({ product_id: l.productId, title: l.title, size_label: l.size, finish: l.finish, quantity: l.qty, unit_price: l.unitPrice, line_total: l.unitPrice * l.qty })),
@@ -410,8 +448,8 @@
     const msg = $('#orderMsg'); if (msg) msg.textContent = 'Placing your order…';
     if (supabase) {
       try {
-        const saved = await sb('orders', { method: 'POST', body: JSON.stringify(order), headers: { Prefer: 'return=representation' } });
-        lastOrderRef = (saved && saved[0] && saved[0].order_number) || 'saved';
+        await sb('orders', { method: 'POST', body: JSON.stringify(order), headers: { Prefer: 'return=minimal' } });
+        lastOrderRef = order.order_number;
         cart = []; saveCart(); renderCart(); renderCheckout(); window.scrollTo(0, 0);
         return;
       } catch (err) {
@@ -419,7 +457,7 @@
         return;
       }
     }
-    lastOrderRef = 'WA-LOCAL-' + Date.now().toString().slice(-6);
+    lastOrderRef = order.order_number;
     const saved = JSON.parse(localStorage.getItem('wall-aura-orders') || '[]');
     saved.push(Object.assign({ ref: lastOrderRef, at: new Date().toISOString() }, order));
     localStorage.setItem('wall-aura-orders', JSON.stringify(saved));
@@ -477,6 +515,13 @@
     b.classList.add('on'); applyHomeFilter(b.dataset.filter);
   });
   document.body.addEventListener('click', (e) => {
+    const buy = e.target.closest('[data-buy]'); if (buy) { buyNowCard(buy.dataset.buy); return; }
+    // STANDING RULE: clicking ANYWHERE on a product card, on any page,
+    // opens that product's detail page. The only exception is the
+    // Buy Now button above, which goes straight to checkout. No card
+    // has a dead area: even the margins around the button navigate.
+    const cardEl = e.target.closest('.card[data-id]');
+    if (cardEl) { const p = products.find((x) => x.id === Number(cardEl.dataset.id)); if (p) location.hash = '#product-' + p.slug; return; }
     const ex = e.target.closest('[data-explore]'); if (ex) { location.hash = '#collection-' + slugify(ex.dataset.explore); return; }
     const rm = e.target.closest('[data-rm]'); if (rm) { cart.splice(Number(rm.dataset.rm), 1); saveCart(); renderCart(); renderCartPage(); return; }
     const q = e.target.closest('[data-qty]');
@@ -490,11 +535,6 @@
     // data-finish attributes for its own pills, so scope to the panel.
     const inFilters = !!e.target.closest('#filtersPanel');
     const col = inFilters && e.target.closest('[data-collection]'); if (col) { shopState.collection = col.dataset.collection; shopState.page = 1; renderShop(); return; }
-    const fin = inFilters && e.target.closest('[data-finish]'); if (fin) {
-      const f = fin.dataset.finish;
-      shopState.finishes.has(f) ? shopState.finishes.delete(f) : shopState.finishes.add(f);
-      shopState.page = 1; renderShop(); return;
-    }
     const sz = inFilters && e.target.closest('[data-size]'); if (sz) {
       const s = sz.dataset.size;
       shopState.sizes.has(s) ? shopState.sizes.delete(s) : shopState.sizes.add(s);
@@ -505,7 +545,7 @@
   $('#priceMax').addEventListener('input', (e) => { $('#priceMaxLabel').textContent = rs(Number(e.target.value)); });
   $('#priceMax').addEventListener('change', (e) => { shopState.priceMax = Number(e.target.value); shopState.page = 1; renderShop(); });
   $('#clearFilters').addEventListener('click', () => {
-    shopState.collection = 'Shop All'; shopState.finishes.clear(); shopState.sizes.clear();
+    shopState.collection = 'Shop All'; shopState.sizes.clear();
     shopState.priceMax = 40000; shopState.sort = 'popular'; shopState.page = 1; shopState.q = '';
     $('#sortSelect').value = 'popular'; renderShop();
   });
@@ -522,17 +562,18 @@
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   });
-  const newsForm = document.getElementById('newsForm');
-  if (newsForm) newsForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('newsMsg').textContent = 'Thank you — you are subscribed. Wall Aura will share new designs here first.';
-    e.target.reset();
+  // Search toggle in the header (the search icon shows/hides the bar).
+  $('#searchBtn').addEventListener('click', () => {
+    const bar = $('#searchBar');
+    const open = bar.hidden;
+    bar.hidden = !open;
+    $('#searchBtn').setAttribute('aria-expanded', String(open));
+    if (open) { const si = $('#searchInput'); if (si) si.focus(); }
   });
   // Note: [data-rm] removal is handled once by the delegated body
   // click handler above (which also refreshes the cart page); no
   // separate #cartItems listener, or items would be removed twice.
   $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
-  const cb2 = $('#cartBtn2'); if (cb2) cb2.addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
   $('#cartClose').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
   $('#viewCartLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
   $('#drawerCheckoutLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
@@ -551,9 +592,12 @@
       $('#customMsg').textContent = 'Sending…';
       if (supabase) {
         try {
-          const saved = await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=representation' } });
-          const num = (saved && saved[0] && saved[0].request_number) || 'saved';
-          $('#customMsg').textContent = 'Request sent — ' + num + '. Wall Aura will reply with a proof and a quote.';
+          // Same as orders: anon can insert custom requests but cannot
+          // read them back, so return=representation fails with 401.
+          // Generate the request number here and use return=minimal.
+          req.request_number = genRef('CR');
+          await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=minimal' } });
+          $('#customMsg').textContent = 'Request sent — ' + req.request_number + '. Wall Aura will reply with a proof and a quote.';
           e.target.reset(); return;
         } catch (err) {
           $('#customMsg').textContent = 'Could not send online (' + err.message + '). Please DM / WhatsApp Wall Aura instead.';

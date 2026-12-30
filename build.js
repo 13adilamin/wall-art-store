@@ -43,15 +43,20 @@ function card(p) {
 </article>`;
 }
 
-// Home cards: photo + name + price only; the whole card links to the product.
+// Cards: photo + name + price + a Buy Now button. The photo/name/price
+// area links to the product page; Buy Now adds the default options
+// (Medium, Black, qty 1) and goes straight to checkout (see app.js).
 function homeCard(p) {
-  return `<a class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}" href="#product-${esc(p.slug)}">
+  return `<article class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
+  <a class="card-main" href="#product-${esc(p.slug)}">
   ${photoHtml(p)}
   <div class="card-body">
     <h3>${esc(p.title)}</h3>
     <p class="price">from ${rs(fromPrice(p))}</p>
   </div>
-</a>`;
+  </a>
+  <button class="btn buy-now-card" type="button" data-buy="${p.id}">Buy Now</button>
+</article>`;
 }
 
 const tileCollections = [

@@ -15,26 +15,31 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<p class="announce">Cash on Delivery across Pakistan · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__ · <a href="#shop">Shop Now</a></p>
+<p class="announce"><span class="announce-track"><span>Cash on Delivery across Pakistan · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__ · <a href="#shop">Shop Now</a> · </span><span aria-hidden="true">Cash on Delivery across Pakistan · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__ · <a href="#shop">Shop Now</a> · </span></span></p>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#home"><img class="brand-mark" src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/favicon.png" alt="" width="40" height="40">WALL <span>AURA</span></a>
-    <nav aria-label="Main">
-      <a href="#shop">Shop</a>
-      <a href="#home-bestsellers">Best Sellers</a>
-      <a href="#home-collections">Collections</a>
-      <a href="#home-custom">Custom</a>
-    </nav>
-    <div class="search" role="search">
-      <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
-    </div>
-    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
+<div class="search-bar" id="searchBar" hidden>
+  <div class="wrap search-bar-in">
+    <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
+  </div>
+</div>
 
 <!-- ============ HOME VIEW (Maishop-style, unchanged) ============ -->
 <main id="view-home">
+  <div class="wrap custom-banner-wrap">
+    <a class="custom-banner" href="#home-custom">
+      <span class="custom-banner-icon" aria-hidden="true">✦</span>
+      <span class="custom-banner-text"><strong>Custom Design</strong><span>Your idea, your name, your sign — cut in steel, made just for you.</span></span>
+      <span class="custom-banner-cta">Design Yours →</span>
+    </a>
+  </div>
+
   <section class="hero" id="top">
     <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-poster.jpg" aria-hidden="true"><source media="(max-width: 768px)" src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-video-portrait.mp4" type="video/mp4"><source src="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-video.mp4" type="video/mp4"></video>
     <div class="hero-veil" aria-hidden="true"></div>
@@ -153,10 +158,6 @@
           <p class="tiny" id="priceRangeNote"></p>
         </div>
         <div class="filter-group">
-          <h3>Finish</h3>
-          <div id="filterFinishes" class="swatches"></div>
-        </div>
-        <div class="filter-group">
           <h3>Size</h3>
           <div id="filterSizes" class="pill-row"></div>
         </div>
@@ -194,18 +195,7 @@
   </div>
 </main>
 
-<!-- Newsletter + footer, shared on every page (Figma) -->
-<section class="newsletter wrap" aria-label="Newsletter">
-  <div class="newsletter-in">
-    <h2>Stay up to date about our latest offers</h2>
-    <form id="newsForm">
-      <input name="email" type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
-      <button class="btn btn-light" type="submit">Subscribe to Newsletter</button>
-    </form>
-    <p id="newsMsg" class="msg"></p>
-  </div>
-</section>
-
+<!-- Footer, shared on every page (Figma) -->
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-col foot-brand">
@@ -245,11 +235,6 @@
     <p id="dataSource" class="tiny"></p>
   </div>
 </footer>
-
-<div class="mobile-bar" aria-label="Quick actions">
-  <a class="btn" href="#shop">Shop Now</a>
-  <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
-</div>
 
 <div class="drawer" id="cartDrawer" hidden>
   <div class="drawer-card">
