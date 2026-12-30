@@ -89,29 +89,23 @@ form{display:grid;gap:12px;margin-top:16px}
   .hero h1{margin-bottom:10px}
   .hero-sub{margin-bottom:20px}
   .hero-note{margin-top:14px}
-  .hero-card{padding:24px 18px}
 }
 .hero-in{width:100%}
 .hero-art{margin:0 auto 24px;max-width:300px}
 .disc{width:min(52vw,220px);height:min(52vw,220px);margin:0 auto;border-radius:50%;border:3px solid #B39A4A;background:radial-gradient(circle at 35% 30%,#4a4234,#171310 70%);display:flex;align-items:center;justify-content:center;position:relative}
 .disc-moon{position:absolute;top:18%;right:22%;width:32px;height:32px;border-radius:50%;background:#B39A4A;box-shadow:0 0 24px rgba(179,154,74,.55)}
 .disc-mark{font-family:Georgia,serif;font-size:42px;font-weight:700;letter-spacing:4px;color:#B39A4A}
-.hero h1{font-size:clamp(30px,8.5vw,56px);margin:0 0 14px;color:#B39A4A;text-transform:uppercase;letter-spacing:1px}
-.hero-sub{color:#d8d2c4;max-width:560px;margin:0 auto 24px;font-size:clamp(15px,4vw,18px)}
-.hero-note{font-size:14px;color:#b8b0a0;margin:18px 0 0}
+.hero h1{font-size:clamp(30px,8.5vw,56px);margin:0 0 14px;color:#B39A4A;text-transform:uppercase;letter-spacing:1px;text-shadow:0 2px 18px rgba(0,0,0,.65),0 1px 4px rgba(0,0,0,.6)}
+.hero-sub{color:#d8d2c4;max-width:560px;margin:0 auto 24px;font-size:clamp(15px,4vw,18px);font-style:italic;text-shadow:0 1px 10px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.6)}
+.hero-note{font-size:14px;color:#b8b0a0;margin:18px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .hero .btn{background:#B39A4A;border:1.5px solid #B39A4A;color:#111}
 
-/* Hero overlay card — a dark semi-transparent rounded card sitting in
-   the MIDDLE of the hero video, holding the headline, the italic
-   sub-line and the Shop Now button, so the words stay readable over
-   any video frame. All words are Wall Aura's own; no other brand's
-   hero text is used. The card is centred and capped in width, with
-   padding trimmed on phones so the button still fits on one screen. */
-.hero-card{background:rgba(13,13,13,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-radius:20px;max-width:640px;margin:0 auto;padding:32px 28px;text-align:center}
-.hero-card h1{margin:0 0 12px}
-.hero-card .hero-sub{font-style:italic;margin:0 auto 22px}
-.hero-card .btn{background:#fff;border:1.5px solid #fff;color:#111;border-radius:999px}
-.hero-card .btn:active{background:#F5F1E8;border-color:#F5F1E8}
+/* Hero headline, sub-line and Shop Now button sit DIRECTLY on the video —
+   no card/box behind them (the dark overlay card was removed at the
+   user's request). A soft text shadow keeps the words readable over any
+   video frame. The Shop Now button stays a white pill. */
+.hero-cta{background:#fff;border:1.5px solid #fff;color:#111;border-radius:999px}
+.hero-cta:active{background:#F5F1E8;border-color:#F5F1E8}
 
 /* Circle category row — directly under the hero, STRADDLING its bottom
    edge: the row is pulled up by exactly half a circle (44px mobile /
