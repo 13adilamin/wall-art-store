@@ -64,8 +64,8 @@
     const sizes = p.sizes.map((s) => esc(s.label) + ' — ' + rs(s.price)).join(' · ');
     const badge = p.collections.includes('Best 5') ? '<span class="badge">★ Best 5</span>' : '';
     const photo = p.imageUrl
-      ? `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" style="width:100%;height:100%;object-fit:cover"></div>`
-      : `<div class="photo"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>Photo coming soon</small></div>`;
+      ? `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"></div>`
+      : `<div class="photo" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
     return `<article class="card" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
       ${photo}
       <div class="card-body"><h3>${esc(p.title)} ${badge}</h3>
@@ -93,6 +93,14 @@
     document.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
     b.classList.add('on'); applyFilter(b.dataset.filter);
   });
+  // Collection tiles + "Explore Living Room Art" filter the showcase.
+  document.body.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-explore]'); if (!b) return;
+    const name = b.dataset.explore;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.filter === name));
+    applyFilter(name);
+    document.getElementById('shop').scrollIntoView?.({ behavior: 'smooth' });
+  });
 
   // ---- cart ----
   let cart = [];
@@ -102,6 +110,7 @@
   const cartSubtotal = () => cart.reduce((a, l) => a + l.unitPrice * l.qty, 0);
   function renderCart() {
     $('#cartCount').textContent = cartCount();
+    const c2 = $('#cartCount2'); if (c2) c2.textContent = cartCount();
     const box = $('#cartItems');
     if (!cart.length) { box.innerHTML = '<p>Your cart is empty.</p>'; $('#cartTotals').textContent = ''; return; }
     box.innerHTML = cart.map((l, i) => `<div class="cart-line"><span>${esc(l.title)} — ${esc(l.size)} · ${esc(l.finish)} × ${l.qty}</span><span>${rs(l.unitPrice * l.qty)} <button data-rm="${i}">×</button></span></div>`).join('');
@@ -114,6 +123,7 @@
     cart.splice(Number(b.dataset.rm), 1); saveCart(); renderCart();
   });
   $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
+  const cb2 = $('#cartBtn2'); if (cb2) cb2.addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
   $('#cartClose').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
 
   // ---- product modal ----

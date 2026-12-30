@@ -8,30 +8,82 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<p class="announce">Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available</p>
+
 <header class="top">
   <div class="wrap top-in">
-    <div class="brand">WALL <span>AURA</span></div>
-    <nav><a href="#shop">Shop</a><a href="#best5">Best 5</a><a href="#custom">Custom Design</a></nav>
-    <button class="btn cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    <a class="brand" href="#top">WALL <span>AURA</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#best5">Best 5</a>
+      <a href="#collections">Collections</a>
+      <a href="#custom">Custom Design</a>
+    </nav>
+    <button class="btn cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
   </div>
-  <p class="announce">Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available</p>
 </header>
 
-<section class="hero">
-  <div class="wrap">
+<!-- Full-screen hero, Wild Haven-style order: one big visual, one headline, one line, one CTA -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Steel CNC-cut wall art · Made to order in Pakistan</p>
     <h1>Transforming Walls Into Art.</h1>
-    <p>Steel CNC-cut wall art, made to order. 31 designs, PKR prices, cash on delivery across Pakistan.</p>
-    <a class="btn big" href="#shop">Find your piece</a>
+    <p class="hero-sub">Steel CNC-cut wall art, made to order. 31 designs, PKR prices, cash on delivery across Pakistan.</p>
+    <a class="btn big hero-cta" href="#shop">Find your piece</a>
     <p class="hero-note">Delivery Rs 500 — free above Rs 15,000</p>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div>
+      <p class="hero-chip">2 mm mild steel</p>
+      <p class="hero-chip chip2">CNC-cut to order</p>
+    </div>
+    <p class="hero-scroll">Scroll to explore ↓</p>
   </div>
 </section>
 
-<main class="wrap" id="shop">
-  <section id="best5">
-    <h2>★ Best 5</h2>
-    <p class="sec-note">The pieces people ask for first.</p>
-    <div class="grid" id="best5Grid"><article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+<main>
+  <!-- Living Room feature, Wild Haven-style -->
+  <section class="feature wrap">
+    <div class="feature-art" aria-hidden="true"><span class="feature-ring"></span><span class="feature-title">Samurai Circle</span><span class="feature-sub">Round steel scene · from Rs 12,300</span></div>
+    <div class="feature-body">
+      <p class="eyebrow">Living Room Statement Pieces</p>
+      <h2>One piece that carries the whole room.</h2>
+      <p>Big, bold steel art made to hang over a sofa or fireplace — cut from a single sheet, finished by hand, and made to order for your wall.</p>
+      <button class="btn big" type="button" data-explore="Living Room Statement Pieces">Explore Living Room Art</button>
+    </div>
+  </section>
+
+  <!-- Steel In Every Form: 4 USPs -->
+  <section class="usps wrap">
+    <h2>Steel In Every Form</h2>
+    <p class="sec-note">Why Wall Aura pieces last — and look the part.</p>
+    <div class="usp-grid">
+      <article class="usp"><h3>Original designs</h3><p>31 original designs, from Islamic calligraphy to anime, nature and motivational pieces.</p></article>
+      <article class="usp"><h3>2 mm mild steel, CNC-cut</h3><p>Cut to order on a CNC machine — clean lines, no printing, shadows that change with the light.</p></article>
+      <article class="usp"><h3>Made in Pakistan, proof first</h3><p>Made to order here in Pakistan. For custom pieces we share a proof before production.</p></article>
+      <article class="usp"><h3>Cash on Delivery</h3><p>Pay cash on delivery anywhere in Pakistan, or by bank transfer. Delivery Rs 500, free above Rs 15,000.</p></article>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="collections wrap" id="collections">
+    <h2>Shop by collection</h2>
+    <p class="sec-note">Pick a mood, find your piece.</p>
+    <div class="tile-grid"><button class="tile" type="button" data-explore="Islamic Calligraphy"><strong>Islamic Calligraphy</strong><span>3 designs</span></button>
+<button class="tile" type="button" data-explore="Nature &amp; Landscape"><strong>Nature &amp; Landscape</strong><span>9 designs</span></button>
+<button class="tile" type="button" data-explore="Abstract &amp; Modern"><strong>Abstract &amp; Modern</strong><span>6 designs</span></button>
+<button class="tile" type="button" data-explore="Anime, Gaming &amp; Pop Culture"><strong>Anime, Gaming &amp; Pop Culture</strong><span>10 designs</span></button>
+<button class="tile" type="button" data-explore="Motivational &amp; Office"><strong>Motivational &amp; Office</strong><span>4 designs</span></button>
+<button class="tile" type="button" data-explore="Personalised &amp; House Signs"><strong>Personalised &amp; House Signs</strong><span>1 designs</span></button></div>
+  </section>
+
+  <!-- Product showcase, Canvona-style: clean light band, image-first cards -->
+  <section class="showcase" id="shop">
+    <div class="wrap">
+      <section id="best5">
+        <p class="eyebrow">The pieces people ask for first</p>
+        <h2>★ Best 5</h2>
+        <div class="grid" id="best5Grid"><article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses <span class="badge">★ Best 5</span></h3>
     <p class="desc">Skull framed by roses and thorns, CNC-cut from a single steel sheet. A bold gothic centrepiece for a living room or bedroom.</p>
@@ -43,7 +95,7 @@
   </div>
 </article>
 <article class="card" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Samurai Circle — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Samurai Circle <span class="badge">★ Best 5</span></h3>
     <p class="desc">A samurai under a full moon, with pine trees, mountains and a pagoda — a round scene CNC-cut in steel.</p>
@@ -55,7 +107,7 @@
   </div>
 </article>
 <article class="card" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Dragon &amp; Sword — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Dragon &amp; Sword <span class="badge">★ Best 5</span></h3>
     <p class="desc">A dragon coiled around a sword, wings spread. A bold fantasy centrepiece, CNC-cut from a single steel sheet.</p>
@@ -67,7 +119,7 @@
   </div>
 </article>
 <article class="card" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Naruto &amp; Sasuke Duo — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Sasuke Duo <span class="badge">★ Best 5</span></h3>
     <p class="desc">Naruto and Sasuke side by side, split-face design. CNC-cut steel for an anime or gaming room.</p>
@@ -79,7 +131,7 @@
   </div>
 </article>
 <article class="card" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Zebra — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Zebra — Striped Panel <span class="badge">★ Best 5</span></h3>
     <p class="desc">A zebra's head in flowing stripes, on a tall backlit-style panel. CNC-cut steel, striking over a dining table or fireplace.</p>
@@ -90,11 +142,11 @@
     <button class="btn view" data-view="22">View &amp; add to cart</button>
   </div>
 </article></div>
-  </section>
+      </section>
 
-  <section>
-    <h2>All designs — __PRODUCT_COUNT__</h2>
-    <div class="chips" id="chips"><button class="chip on" data-filter="Shop All">Shop All</button>
+      <section class="all-designs">
+        <h2>All designs — 31</h2>
+        <div class="chips" id="chips"><button class="chip on" data-filter="Shop All">Shop All</button>
 <button class="chip" data-filter="Best 5">Best 5</button>
 <button class="chip" data-filter="Islamic Calligraphy">Islamic Calligraphy</button>
 <button class="chip" data-filter="Nature &amp; Landscape">Nature &amp; Landscape</button>
@@ -102,8 +154,8 @@
 <button class="chip" data-filter="Anime, Gaming &amp; Pop Culture">Anime, Gaming &amp; Pop Culture</button>
 <button class="chip" data-filter="Motivational &amp; Office">Motivational &amp; Office</button>
 <button class="chip" data-filter="Personalised &amp; House Signs">Personalised &amp; House Signs</button></div>
-    <div class="grid" id="productGrid"><article class="card" data-id="1" data-collections="Shop All|Islamic Calligraphy">
-  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+        <div class="grid" id="productGrid"><article class="card" data-id="1" data-collections="Shop All|Islamic Calligraphy">
+  <div class="photo" aria-label="Bismillah Calligraphy Panel — CNC-cut steel"><span>B</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Bismillah Calligraphy Panel </h3>
     <p class="desc">Flowing Arabic calligraphy, CNC-cut from a single sheet of steel so every stroke holds its line. A centrepiece for an entrance or prayer corner.</p>
@@ -115,7 +167,7 @@
   </div>
 </article>
 <article class="card" data-id="2" data-collections="Shop All|Islamic Calligraphy">
-  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="MashaAllah Medallion — CNC-cut steel"><span>M</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>MashaAllah Medallion </h3>
     <p class="desc">Calligraphy set inside a geometric medallion ring. Cut as one piece, finished by hand, and sealed so it keeps its sheen indoors.</p>
@@ -127,7 +179,7 @@
   </div>
 </article>
 <article class="card" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern">
-  <div class="photo" aria-label="Photo coming soon"><span>A</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Arabesque Star Lattice — CNC-cut steel"><span>A</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Arabesque Star Lattice </h3>
     <p class="desc">An eight-point star lattice that throws patterned shadows as the light moves. Works as a single panel or repeated across a long wall.</p>
@@ -139,7 +191,7 @@
   </div>
 </article>
 <article class="card" data-id="4" data-collections="Shop All|Abstract &amp; Modern">
-  <div class="photo" aria-label="Photo coming soon"><span>F</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Flowing Lines Abstract — CNC-cut steel"><span>F</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Flowing Lines Abstract </h3>
     <p class="desc">One continuous line, cut in steel. Minimal enough for a hallway, bold enough to carry a plain living-room wall on its own.</p>
@@ -151,7 +203,7 @@
   </div>
 </article>
 <article class="card" data-id="5" data-collections="Shop All|Abstract &amp; Modern|Motivational &amp; Office">
-  <div class="photo" aria-label="Photo coming soon"><span>S</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="City Skyline Silhouette — CNC-cut steel"><span>S</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>City Skyline Silhouette </h3>
     <p class="desc">A modern skyline in layered steel, with lit windows cut through the towers. Made for offices, studios, and city apartments.</p>
@@ -163,7 +215,7 @@
   </div>
 </article>
 <article class="card" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor">
-  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Mountain Ridge Panorama — CNC-cut steel"><span>M</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Mountain Ridge Panorama </h3>
     <p class="desc">Three ridgelines receding into the distance, cut as a single wide panel. The negative space does the work — your wall becomes the sky.</p>
@@ -175,7 +227,7 @@
   </div>
 </article>
 <article class="card" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>T</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Tree of Life — CNC-cut steel"><span>T</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Tree of Life </h3>
     <p class="desc">Branches and roots in balance inside a perfect circle. Every leaf is cut, not printed, so the piece changes with the light through the day.</p>
@@ -187,7 +239,7 @@
   </div>
 </article>
 <article class="card" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
-  <div class="photo" aria-label="Photo coming soon"><span>D</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Deer in the Pines — CNC-cut steel"><span>D</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Deer in the Pines </h3>
     <p class="desc">A stag standing in a pine forest at dusk, moon overhead. A quiet, storybook panel for a bedroom or reading corner.</p>
@@ -199,7 +251,7 @@
   </div>
 </article>
 <article class="card" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
-  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Birds on a Branch — CNC-cut steel"><span>B</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Birds on a Branch </h3>
     <p class="desc">Five birds resting on a blossom branch. Light, airy, and easy to place above a sofa, bed, or console table.</p>
@@ -211,7 +263,7 @@
   </div>
 </article>
 <article class="card" data-id="10" data-collections="Shop All|Nature &amp; Landscape|Terrace &amp; Outdoor">
-  <div class="photo" aria-label="Photo coming soon"><span>W</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Ocean Waves &amp; Sun — CNC-cut steel"><span>W</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Ocean Waves &amp; Sun </h3>
     <p class="desc">Layered waves under a rising sun, cut with clean geometric curves. Brings movement to bathrooms, kitchens, and coastal rooms.</p>
@@ -223,7 +275,7 @@
   </div>
 </article>
 <article class="card" data-id="11" data-collections="Shop All|Personalised &amp; House Signs">
-  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Family Name Monogram — CNC-cut steel"><span>M</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Family Name Monogram </h3>
     <p class="desc">Your family name cut into a laurel wreath monogram. Add the name exactly as you want it to appear — we cut it to order and share a proof before production.</p>
@@ -235,7 +287,7 @@
   </div>
 </article>
 <article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses <span class="badge">★ Best 5</span></h3>
     <p class="desc">Skull framed by roses and thorns, CNC-cut from a single steel sheet. A bold gothic centrepiece for a living room or bedroom.</p>
@@ -247,7 +299,7 @@
   </div>
 </article>
 <article class="card" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Samurai Circle — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Samurai Circle <span class="badge">★ Best 5</span></h3>
     <p class="desc">A samurai under a full moon, with pine trees, mountains and a pagoda — a round scene CNC-cut in steel.</p>
@@ -259,7 +311,7 @@
   </div>
 </article>
 <article class="card" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Dragon &amp; Sword — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Dragon &amp; Sword <span class="badge">★ Best 5</span></h3>
     <p class="desc">A dragon coiled around a sword, wings spread. A bold fantasy centrepiece, CNC-cut from a single steel sheet.</p>
@@ -271,7 +323,7 @@
   </div>
 </article>
 <article class="card" data-id="15" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Sasuke &amp; Crows — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Sasuke &amp; Crows </h3>
     <p class="desc">Sasuke in profile with crows flying around a full moon, in a tall vertical panel. CNC-cut steel for an anime or gaming room.</p>
@@ -283,7 +335,7 @@
   </div>
 </article>
 <article class="card" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Naruto &amp; Sasuke Duo — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Sasuke Duo <span class="badge">★ Best 5</span></h3>
     <p class="desc">Naruto and Sasuke side by side, split-face design. CNC-cut steel for an anime or gaming room.</p>
@@ -295,7 +347,7 @@
   </div>
 </article>
 <article class="card" data-id="17" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Cats Climbing Tree — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Cats Climbing Tree </h3>
     <p class="desc">Four playful cats climbing a tree trunk, with a little mouse watching below. CNC-cut steel, fun for a living room or kids' room.</p>
@@ -307,7 +359,7 @@
   </div>
 </article>
 <article class="card" data-id="18" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Naruto &amp; Kurama — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto &amp; Kurama </h3>
     <p class="desc">Naruto with Kurama, the nine-tailed fox, curled around him. CNC-cut steel for an anime or gaming room.</p>
@@ -319,7 +371,7 @@
   </div>
 </article>
 <article class="card" data-id="19" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Naruto — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Naruto — Striped Panel </h3>
     <p class="desc">Naruto in profile on a tall striped panel. CNC-cut steel for an anime or gaming room.</p>
@@ -331,7 +383,7 @@
   </div>
 </article>
 <article class="card" data-id="20" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Tree of Life Screen Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Tree of Life Screen Panel </h3>
     <p class="desc">A large rectangular Tree of Life panel — use it as wall art, a room divider or a garden screen. CNC-cut steel, light and shadow through the branches.</p>
@@ -343,7 +395,7 @@
   </div>
 </article>
 <article class="card" data-id="21" data-collections="Shop All|Nature &amp; Landscape">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Geometric Deer — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Geometric Deer </h3>
     <p class="desc">A geometric deer head with large antlers, made of sharp faceted lines. CNC-cut steel, modern and bold on a plain wall.</p>
@@ -355,7 +407,7 @@
   </div>
 </article>
 <article class="card" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Zebra — Striped Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Zebra — Striped Panel <span class="badge">★ Best 5</span></h3>
     <p class="desc">A zebra's head in flowing stripes, on a tall backlit-style panel. CNC-cut steel, striking over a dining table or fireplace.</p>
@@ -367,7 +419,7 @@
   </div>
 </article>
 <article class="card" data-id="23" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Joker — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Joker </h3>
     <p class="desc">The Joker in profile, with his painted smile and messy hair. CNC-cut steel for a movie or gaming room.</p>
@@ -379,7 +431,7 @@
   </div>
 </article>
 <article class="card" data-id="24" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Venom Spider-Man — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Venom Spider-Man </h3>
     <p class="desc">Spider-Man's mask half taken over by Venom, with web detail. CNC-cut steel for a superhero or gaming room.</p>
@@ -391,7 +443,7 @@
   </div>
 </article>
 <article class="card" data-id="25" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Kurama — Nine-Tailed Fox — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Kurama — Nine-Tailed Fox </h3>
     <p class="desc">Kurama, the nine-tailed fox, with all nine tails spread. CNC-cut steel for an anime or gaming room.</p>
@@ -403,7 +455,7 @@
   </div>
 </article>
 <article class="card" data-id="26" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Peeking Eye Panel — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Peeking Eye Panel </h3>
     <p class="desc">A woman's eye peeking through parted hands, in a tall vertical panel. CNC-cut steel, mysterious and modern.</p>
@@ -415,7 +467,7 @@
   </div>
 </article>
 <article class="card" data-id="27" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Motorbike Rider — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Motorbike Rider </h3>
     <p class="desc">A motorbike rider leaning into a turn, in flowing wavy lines on a tall panel. CNC-cut steel for a biker or garage room.</p>
@@ -427,7 +479,7 @@
   </div>
 </article>
 <article class="card" data-id="28" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
-  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Face in Branches — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Face in Branches </h3>
     <p class="desc">A face emerging from tangled branches, on a tall backlit-style panel. CNC-cut steel, dramatic over a sofa or in a hallway.</p>
@@ -439,7 +491,7 @@
   </div>
 </article>
 <article class="card" data-id="29" data-collections="Shop All|Motivational &amp; Office">
-  <div class="photo" aria-label="Photo coming soon"><span>I</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Possible Impossible — CNC-cut steel"><span>I</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Possible Impossible </h3>
     <p class="desc">Motivational 'Impossible' / 'I'm Possible' decor for an office or study room, CNC-cut from a single steel sheet.</p>
@@ -451,7 +503,7 @@
   </div>
 </article>
 <article class="card" data-id="30" data-collections="Shop All|Motivational &amp; Office">
-  <div class="photo" aria-label="Photo coming soon"><span>W</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Hardcore Gamer — WASD Keys — CNC-cut steel"><span>W</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Hardcore Gamer — WASD Keys </h3>
     <p class="desc">WASD keyboard keys sign for a gamer room. CNC-cut steel, bold and clean above a gaming desk.</p>
@@ -463,7 +515,7 @@
   </div>
 </article>
 <article class="card" data-id="31" data-collections="Shop All|Motivational &amp; Office">
-  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+  <div class="photo" aria-label="Think Big — Light Bulb Idea — CNC-cut steel"><span>B</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Think Big — Light Bulb Idea </h3>
     <p class="desc">A light bulb idea with 'Think Big' — motivational decor for an office or study room, CNC-cut from a single steel sheet.</p>
@@ -474,15 +526,19 @@
     <button class="btn view" data-view="31">View &amp; add to cart</button>
   </div>
 </article></div>
+      </section>
+    </div>
   </section>
 
-  <section id="custom" class="custom">
-    <h2>Custom Design — Something Uniquely Yours</h2>
-    <p>Tell us your idea, name or sign and we will cut it in steel. We share a proof before production.</p>
+  <!-- Custom Design -->
+  <section id="custom" class="custom wrap">
+    <p class="eyebrow">Custom Design Services</p>
+    <h2>Something that exists nowhere else.</h2>
+    <p>Your property. Your vision. Your steel. Tell us your idea, name or sign and we will cut it in steel — we share a proof before production.</p>
     <form id="customForm">
-      <input name="name" required placeholder="Your name">
-      <input name="phone" required placeholder="Phone / WhatsApp">
-      <select name="category">
+      <input name="name" required placeholder="Your name" autocomplete="name">
+      <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <select name="category" aria-label="Custom category">
         <option>Custom Wall Art</option>
         <option>Personalised Names &amp; Monograms</option>
         <option>Address &amp; Property Signs</option>
@@ -495,33 +551,50 @@
     </form>
     <p id="customMsg" class="msg"></p>
   </section>
+
+  <!-- Trust badges -->
+  <section class="trust wrap" aria-label="Why shop with Wall Aura">
+    <div class="trust-item"><strong>Cash on Delivery</strong><span>Pay at your door</span></div>
+    <div class="trust-item"><strong>Bank Transfer</strong><span>Details shared after ordering</span></div>
+    <div class="trust-item"><strong>Delivery Rs 500</strong><span>Free above Rs 15,000</span></div>
+    <div class="trust-item"><strong>Made to order</strong><span>CNC-cut steel, proof first</span></div>
+  </section>
 </main>
 
-<footer class="wrap foot">
-  <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
-  <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__</p>
-  <p id="dataSource" class="tiny"></p>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
+    <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery Rs 500, free above Rs 15,000</p>
+    <p><a href="#shop">Shop</a> · <a href="#best5">Best 5</a> · <a href="#collections">Collections</a> · <a href="#custom">Custom Design</a></p>
+    <p id="dataSource" class="tiny"></p>
+  </div>
 </footer>
+
+<!-- Sticky thumb bar, mobile only -->
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="btn" href="#shop">Find your piece</a>
+  <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
+</div>
 
 <div class="modal" id="productModal" hidden>
   <div class="modal-card">
-    <button class="close" id="modalClose">×</button>
+    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
     <div id="modalBody"></div>
   </div>
 </div>
 
 <div class="drawer" id="cartDrawer" hidden>
   <div class="drawer-card">
-    <button class="close" id="cartClose">×</button>
+    <button class="close" id="cartClose" type="button" aria-label="Close cart">×</button>
     <h2>Your cart</h2>
     <div id="cartItems"></div>
     <p id="cartTotals"></p>
     <form id="checkoutForm">
-      <input name="name" required placeholder="Your name">
-      <input name="phone" required placeholder="Phone / WhatsApp">
-      <input name="address" required placeholder="Delivery address">
-      <input name="city" required placeholder="City">
-      <select name="payment">
+      <input name="name" required placeholder="Your name" autocomplete="name">
+      <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <input name="address" required placeholder="Delivery address" autocomplete="street-address">
+      <input name="city" required placeholder="City" autocomplete="address-level2">
+      <select name="payment" aria-label="Payment method">
         <option value="cod">Cash on Delivery</option>
         <option value="bank_transfer">Bank Transfer</option>
       </select>

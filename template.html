@@ -8,44 +8,95 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<p class="announce">__ANNOUNCEMENT__</p>
+
 <header class="top">
   <div class="wrap top-in">
-    <div class="brand">WALL <span>AURA</span></div>
-    <nav><a href="#shop">Shop</a><a href="#best5">Best 5</a><a href="#custom">Custom Design</a></nav>
-    <button class="btn cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    <a class="brand" href="#top">WALL <span>AURA</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#best5">Best 5</a>
+      <a href="#collections">Collections</a>
+      <a href="#custom">Custom Design</a>
+    </nav>
+    <button class="btn cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
   </div>
-  <p class="announce">__ANNOUNCEMENT__</p>
 </header>
 
-<section class="hero">
-  <div class="wrap">
+<!-- Full-screen hero, Wild Haven-style order: one big visual, one headline, one line, one CTA -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Steel CNC-cut wall art · Made to order in Pakistan</p>
     <h1>Transforming Walls Into Art.</h1>
-    <p>Steel CNC-cut wall art, made to order. __PRODUCT_COUNT__ designs, PKR prices, cash on delivery across Pakistan.</p>
-    <a class="btn big" href="#shop">Find your piece</a>
+    <p class="hero-sub">Steel CNC-cut wall art, made to order. __PRODUCT_COUNT__ designs, PKR prices, cash on delivery across Pakistan.</p>
+    <a class="btn big hero-cta" href="#shop">Find your piece</a>
     <p class="hero-note">Delivery __DELIVERY_FEE__ — free above __FREE_ABOVE__</p>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div>
+      <p class="hero-chip">2 mm mild steel</p>
+      <p class="hero-chip chip2">CNC-cut to order</p>
+    </div>
+    <p class="hero-scroll">Scroll to explore ↓</p>
   </div>
 </section>
 
-<main class="wrap" id="shop">
-  <section id="best5">
-    <h2>★ Best 5</h2>
-    <p class="sec-note">The pieces people ask for first.</p>
-    <div class="grid" id="best5Grid">__BEST5_GRID__</div>
+<main>
+  <!-- Living Room feature, Wild Haven-style -->
+  <section class="feature wrap">
+    <div class="feature-art" aria-hidden="true"><span class="feature-ring"></span><span class="feature-title">Samurai Circle</span><span class="feature-sub">Round steel scene · from Rs 12,300</span></div>
+    <div class="feature-body">
+      <p class="eyebrow">Living Room Statement Pieces</p>
+      <h2>One piece that carries the whole room.</h2>
+      <p>Big, bold steel art made to hang over a sofa or fireplace — cut from a single sheet, finished by hand, and made to order for your wall.</p>
+      <button class="btn big" type="button" data-explore="Living Room Statement Pieces">Explore Living Room Art</button>
+    </div>
   </section>
 
-  <section>
-    <h2>All designs — __PRODUCT_COUNT__</h2>
-    <div class="chips" id="chips">__CHIPS__</div>
-    <div class="grid" id="productGrid">__PRODUCT_GRID__</div>
+  <!-- Steel In Every Form: 4 USPs -->
+  <section class="usps wrap">
+    <h2>Steel In Every Form</h2>
+    <p class="sec-note">Why Wall Aura pieces last — and look the part.</p>
+    <div class="usp-grid">
+      <article class="usp"><h3>Original designs</h3><p>31 original designs, from Islamic calligraphy to anime, nature and motivational pieces.</p></article>
+      <article class="usp"><h3>2 mm mild steel, CNC-cut</h3><p>Cut to order on a CNC machine — clean lines, no printing, shadows that change with the light.</p></article>
+      <article class="usp"><h3>Made in Pakistan, proof first</h3><p>Made to order here in Pakistan. For custom pieces we share a proof before production.</p></article>
+      <article class="usp"><h3>Cash on Delivery</h3><p>Pay cash on delivery anywhere in Pakistan, or by bank transfer. Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__.</p></article>
+    </div>
   </section>
 
-  <section id="custom" class="custom">
-    <h2>Custom Design — Something Uniquely Yours</h2>
-    <p>Tell us your idea, name or sign and we will cut it in steel. We share a proof before production.</p>
+  <!-- Collections -->
+  <section class="collections wrap" id="collections">
+    <h2>Shop by collection</h2>
+    <p class="sec-note">Pick a mood, find your piece.</p>
+    <div class="tile-grid">__COLLECTION_TILES__</div>
+  </section>
+
+  <!-- Product showcase, Canvona-style: clean light band, image-first cards -->
+  <section class="showcase" id="shop">
+    <div class="wrap">
+      <section id="best5">
+        <p class="eyebrow">The pieces people ask for first</p>
+        <h2>★ Best 5</h2>
+        <div class="grid" id="best5Grid">__BEST5_GRID__</div>
+      </section>
+
+      <section class="all-designs">
+        <h2>All designs — __PRODUCT_COUNT__</h2>
+        <div class="chips" id="chips">__CHIPS__</div>
+        <div class="grid" id="productGrid">__PRODUCT_GRID__</div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Custom Design -->
+  <section id="custom" class="custom wrap">
+    <p class="eyebrow">Custom Design Services</p>
+    <h2>Something that exists nowhere else.</h2>
+    <p>Your property. Your vision. Your steel. Tell us your idea, name or sign and we will cut it in steel — we share a proof before production.</p>
     <form id="customForm">
-      <input name="name" required placeholder="Your name">
-      <input name="phone" required placeholder="Phone / WhatsApp">
-      <select name="category">
+      <input name="name" required placeholder="Your name" autocomplete="name">
+      <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <select name="category" aria-label="Custom category">
         <option>Custom Wall Art</option>
         <option>Personalised Names &amp; Monograms</option>
         <option>Address &amp; Property Signs</option>
@@ -58,33 +109,50 @@
     </form>
     <p id="customMsg" class="msg"></p>
   </section>
+
+  <!-- Trust badges -->
+  <section class="trust wrap" aria-label="Why shop with Wall Aura">
+    <div class="trust-item"><strong>Cash on Delivery</strong><span>Pay at your door</span></div>
+    <div class="trust-item"><strong>Bank Transfer</strong><span>Details shared after ordering</span></div>
+    <div class="trust-item"><strong>Delivery __DELIVERY_FEE__</strong><span>Free above __FREE_ABOVE__</span></div>
+    <div class="trust-item"><strong>Made to order</strong><span>CNC-cut steel, proof first</span></div>
+  </section>
 </main>
 
-<footer class="wrap foot">
-  <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
-  <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__</p>
-  <p id="dataSource" class="tiny"></p>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
+    <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__</p>
+    <p><a href="#shop">Shop</a> · <a href="#best5">Best 5</a> · <a href="#collections">Collections</a> · <a href="#custom">Custom Design</a></p>
+    <p id="dataSource" class="tiny"></p>
+  </div>
 </footer>
+
+<!-- Sticky thumb bar, mobile only -->
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="btn" href="#shop">Find your piece</a>
+  <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
+</div>
 
 <div class="modal" id="productModal" hidden>
   <div class="modal-card">
-    <button class="close" id="modalClose">×</button>
+    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
     <div id="modalBody"></div>
   </div>
 </div>
 
 <div class="drawer" id="cartDrawer" hidden>
   <div class="drawer-card">
-    <button class="close" id="cartClose">×</button>
+    <button class="close" id="cartClose" type="button" aria-label="Close cart">×</button>
     <h2>Your cart</h2>
     <div id="cartItems"></div>
     <p id="cartTotals"></p>
     <form id="checkoutForm">
-      <input name="name" required placeholder="Your name">
-      <input name="phone" required placeholder="Phone / WhatsApp">
-      <input name="address" required placeholder="Delivery address">
-      <input name="city" required placeholder="City">
-      <select name="payment">
+      <input name="name" required placeholder="Your name" autocomplete="name">
+      <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+      <input name="address" required placeholder="Delivery address" autocomplete="street-address">
+      <input name="city" required placeholder="City" autocomplete="address-level2">
+      <select name="payment" aria-label="Payment method">
         <option value="cod">Cash on Delivery</option>
         <option value="bank_transfer">Bank Transfer</option>
       </select>

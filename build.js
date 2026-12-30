@@ -14,12 +14,21 @@ const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
 const best5 = products.filter((p) => p.collections.includes('Best 5'));
 const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs'];
 
+function photoHtml(p) {
+  if (p.imageUrl) {
+    return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"></div>`;
+  }
+  // No confident real photo exists for this product yet: an honest,
+  // elegant steel placeholder — never a fake product photo.
+  return `<div class="photo" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
+}
+
 function card(p) {
   const sizes = p.sizes.map((s) => `${esc(s.label)} — ${rs(s.price)}`).join(' · ');
   const finishes = p.finishes.map(esc).join(', ');
   const badge = p.collections.includes('Best 5') ? '<span class="badge">★ Best 5</span>' : '';
   return `<article class="card" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
-  <div class="photo" aria-label="Photo coming soon"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>Photo coming soon</small></div>
+  ${photoHtml(p)}
   <div class="card-body">
     <h3>${esc(p.title)} ${badge}</h3>
     <p class="desc">${esc(p.description)}</p>
@@ -31,6 +40,12 @@ function card(p) {
   </div>
 </article>`;
 }
+
+const tileCollections = ['Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs'];
+const tiles = tileCollections.map((c) => {
+  const n = products.filter((p) => p.collections.includes(c)).length;
+  return `<button class="tile" type="button" data-explore="${esc(c)}"><strong>${esc(c)}</strong><span>${n} designs</span></button>`;
+}).join('\n');
 
 const grid = products.map(card).join('\n');
 const best5grid = best5.map(card).join('\n');
@@ -47,6 +62,7 @@ html = html
   .replaceAll('__FREE_ABOVE__', rs(settings.freeDeliveryAbove))
   .replaceAll('__PRODUCT_COUNT__', String(products.length))
   .replaceAll('__CHIPS__', chips)
+  .replaceAll('__COLLECTION_TILES__', tiles)
   .replaceAll('__BEST5_GRID__', best5grid)
   .replaceAll('__PRODUCT_GRID__', grid)
   .replaceAll('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));
