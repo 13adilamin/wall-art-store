@@ -567,7 +567,7 @@
   // Hero video fallback: if our own video cannot load, show the CSS disc hero.
   const heroVideo = document.querySelector('.hero-video');
   if (heroVideo) {
-    if (window.matchMedia('(max-width: 768px)').matches) heroVideo.poster = 'hero-poster-portrait.jpg';
+    if (window.matchMedia('(max-width: 768px)').matches) heroVideo.poster = 'https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-poster-portrait.jpg';
     const noVideo = () => { const h = document.querySelector('.hero'); if (h) h.classList.add('hero-no-video'); };
     heroVideo.addEventListener('error', noVideo);
     const srcs = heroVideo.querySelectorAll('source');
