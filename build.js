@@ -19,7 +19,7 @@ function photoHtml(p) {
     return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"></div>`;
   }
   // No confident real photo exists for this product yet: an honest,
-  // elegant steel placeholder — never a fake product photo.
+  // elegant steel placeholder on a light card — never a fake product photo.
   return `<div class="photo" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
 }
 
@@ -41,11 +41,22 @@ function card(p) {
 </article>`;
 }
 
-const tileCollections = ['Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs'];
-const tiles = tileCollections.map((c) => {
-  const n = products.filter((p) => p.collections.includes(c)).length;
-  return `<button class="tile" type="button" data-explore="${esc(c)}"><strong>${esc(c)}</strong><span>${n} designs</span></button>`;
+const tileCollections = [
+  { name: 'Islamic Calligraphy', wide: true },
+  { name: 'Nature & Landscape', wide: false },
+  { name: 'Abstract & Modern', wide: false },
+  { name: 'Anime, Gaming & Pop Culture', wide: true },
+];
+const tiles = tileCollections.map((t) => {
+  const n = products.filter((p) => p.collections.includes(t.name)).length;
+  return `<button class="tile${t.wide ? ' tile-wide' : ''}" type="button" data-explore="${esc(t.name)}"><strong>${esc(t.name)}</strong><span>${n} designs</span></button>`;
 }).join('\n');
+
+// New Arrivals: the 3 newest designs (highest ids) + the next most recent.
+const newArrivals = [31, 30, 29, 28]
+  .map((id) => products.find((p) => p.id === id))
+  .filter(Boolean);
+const newGrid = newArrivals.map(card).join('\n');
 
 const grid = products.map(card).join('\n');
 const best5grid = best5.map(card).join('\n');
@@ -63,6 +74,7 @@ html = html
   .replaceAll('__PRODUCT_COUNT__', String(products.length))
   .replaceAll('__CHIPS__', chips)
   .replaceAll('__COLLECTION_TILES__', tiles)
+  .replaceAll('__NEW_GRID__', newGrid)
   .replaceAll('__BEST5_GRID__', best5grid)
   .replaceAll('__PRODUCT_GRID__', grid)
   .replaceAll('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));

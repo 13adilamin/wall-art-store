@@ -3,23 +3,30 @@
 Steel CNC wall art shop. 31 designs, PKR prices, cart, COD + bank transfer
 checkout, delivery Rs 500, free above Rs 15,000.
 
-## Design (redesigned 30 Dec 2026)
+## Design (redesigned 30 Dec 2026 — Maishop-style home)
 
-- Home, Wild Haven-style order: announcement bar, sticky nav, full-screen
-  hero ("Transforming Walls Into Art." + one CTA), Living Room Statement
-  Pieces feature, "Steel In Every Form" (4 USPs), collection tiles.
-- Product showcase, Canvona-style: clean light band, large image-first
-  cards, filter chips, Best 5 row first, then all 31 designs.
-- Custom Design ("Something that exists nowhere else"), trust badges, footer.
+- Home, Maishop-style: thin announcement bar (COD / delivery), white
+  sticky header with serif WALL AURA wordmark, pill search box (filters
+  the shop grid) and cart, full-width photographic-style hero with dark
+  overlay, centred serif headline in capitals ("Transforming Walls Into
+  Art.") + one CTA "Shop Now", New Arrivals (4 newest designs), Top
+  Selling (Best 5), "Browse by Collection" mosaic tiles (Islamic,
+  Nature, Abstract, Anime & Gaming), all 31 designs with filter chips.
+- No testimonials: Wall Aura has no real customer reviews yet, so none
+  are invented. No discounts or star ratings: prices are the real
+  from-prices only.
+- Custom Design ("Something that exists nowhere else"), black newsletter
+  banner, light-grey 5-column footer.
 - Mobile-first: designed for 360–430px phones, 1-column cards on small
-  phones / 2 on larger phones / 3 on desktop, min 44px tap targets,
+  phones / 2 on larger phones / 4 on desktop, min 44px tap targets,
   horizontally scrollable filters, full-screen product modal and cart
   drawer on mobile, sticky bottom Shop/Cart bar on mobile, hero uses
-  100svh so the headline and CTA are never cropped. System fonts only,
-  zero external requests except Supabase, images lazy-loaded.
-- Layout/style inspiration only: no Wild Haven or Canvona text, logos,
-  photos, videos or code were copied. All copy, products and prices are
-  Wall Aura's own.
+  100svh so the headline and CTA are never cropped. System fonts only
+  (serif stack for headings, no font downloads), zero external requests
+  except Supabase, images lazy-loaded.
+- Layout/style inspiration only: no Maishop, Figma-template, Wild Haven
+  or Canvona text, logos, photos, videos or code were copied. All copy,
+  products and prices are Wall Aura's own.
 
 ## How it works
 

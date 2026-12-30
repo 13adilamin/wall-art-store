@@ -78,10 +78,35 @@
   }
   function renderAll() {
     const best5 = products.filter((p) => p.collections.includes('Best 5'));
+    const newIds = [31, 30, 29, 28];
+    const newGrid = document.getElementById('newGrid');
+    if (newGrid) newGrid.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(card).join('');
     $('#best5Grid').innerHTML = best5.map(card).join('');
     $('#productGrid').innerHTML = products.map(card).join('');
     applyFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
+    applySearch();
   }
+  function applySearch() {
+    const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('#productGrid .card').forEach((el) => {
+      if (!q) return;
+      const title = (el.querySelector('h3')?.textContent || '').toLowerCase();
+      if (!title.includes(q)) el.style.display = 'none';
+    });
+  }
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) searchInput.addEventListener('input', () => {
+    applyFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
+    applySearch();
+    if (searchInput.value.trim()) document.getElementById('shop').scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  });
+  // Newsletter: local thank-you only (no list exists yet).
+  const newsForm = document.getElementById('newsForm');
+  if (newsForm) newsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('newsMsg').textContent = 'Thank you — you are subscribed. Wall Aura will share new designs here first.';
+    e.target.reset();
+  });
   function applyFilter(name) {
     document.querySelectorAll('#productGrid .card').forEach((el) => {
       const cols = (el.dataset.collections || '').split('|');

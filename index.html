@@ -8,81 +8,97 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<p class="announce">Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available</p>
+<p class="announce">Cash on Delivery across Pakistan · Delivery Rs 500, free above Rs 15,000 · <a href="#shop">Shop Now</a></p>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top">WALL <span>AURA</span></a>
     <nav aria-label="Main">
       <a href="#shop">Shop</a>
-      <a href="#best5">Best 5</a>
+      <a href="#bestsellers">Best Sellers</a>
       <a href="#collections">Collections</a>
-      <a href="#custom">Custom Design</a>
+      <a href="#custom">Custom</a>
     </nav>
-    <button class="btn cart-btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
+    <div class="search" role="search">
+      <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
+    </div>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">🛒 Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 
-<!-- Full-screen hero, Wild Haven-style order: one big visual, one headline, one line, one CTA -->
+<!-- Hero, Maishop-style: full-width photographic banner, dark overlay,
+     centred serif headline in capitals, subtext, one black CTA -->
 <section class="hero" id="top">
   <div class="wrap hero-in">
-    <p class="eyebrow">Steel CNC-cut wall art · Made to order in Pakistan</p>
+    <div class="hero-art" aria-hidden="true"><div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div></div>
     <h1>Transforming Walls Into Art.</h1>
-    <p class="hero-sub">Steel CNC-cut wall art, made to order. 31 designs, PKR prices, cash on delivery across Pakistan.</p>
-    <a class="btn big hero-cta" href="#shop">Find your piece</a>
+    <p class="hero-sub">Steel CNC-cut wall art, made to order in Pakistan. 31 designs, PKR prices, cash on delivery across Pakistan.</p>
+    <a class="btn big hero-cta" href="#shop">Shop Now</a>
     <p class="hero-note">Delivery Rs 500 — free above Rs 15,000</p>
-    <div class="hero-art" aria-hidden="true">
-      <div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div>
-      <p class="hero-chip">2 mm mild steel</p>
-      <p class="hero-chip chip2">CNC-cut to order</p>
-    </div>
-    <p class="hero-scroll">Scroll to explore ↓</p>
   </div>
 </section>
 
 <main>
-  <!-- Living Room feature, Wild Haven-style -->
-  <section class="feature wrap">
-    <div class="feature-art" aria-hidden="true"><span class="feature-ring"></span><span class="feature-title">Samurai Circle</span><span class="feature-sub">Round steel scene · from Rs 12,300</span></div>
-    <div class="feature-body">
-      <p class="eyebrow">Living Room Statement Pieces</p>
-      <h2>One piece that carries the whole room.</h2>
-      <p>Big, bold steel art made to hang over a sofa or fireplace — cut from a single sheet, finished by hand, and made to order for your wall.</p>
-      <button class="btn big" type="button" data-explore="Living Room Statement Pieces">Explore Living Room Art</button>
-    </div>
+  <!-- New Arrivals, Maishop-style: centred serif heading, 4 cards, View All -->
+  <section class="section wrap" id="new">
+    <h2 class="section-title">New Arrivals</h2>
+    <p class="sec-note">The newest steel designs, just cut.</p>
+    <div class="grid grid-4" id="newGrid"><article class="card" data-id="31" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Think Big — Light Bulb Idea — CNC-cut steel"><span>B</span><small>CNC-cut steel</small></div>
+  <div class="card-body">
+    <h3>Think Big — Light Bulb Idea </h3>
+    <p class="desc">A light bulb idea with 'Think Big' — motivational decor for an office or study room, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 9,000</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 9,000 · Medium — 24 × 16 in — Rs 12,900 · Large — 36 × 24 in — Rs 18,700 · XL — 48 × 32 in — Rs 24,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="31">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="30" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Hardcore Gamer — WASD Keys — CNC-cut steel"><span>W</span><small>CNC-cut steel</small></div>
+  <div class="card-body">
+    <h3>Hardcore Gamer — WASD Keys </h3>
+    <p class="desc">WASD keyboard keys sign for a gamer room. CNC-cut steel, bold and clean above a gaming desk.</p>
+    <p class="price">from Rs 8,300</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 8,300 · Medium — 24 × 16 in — Rs 11,900 · Large — 36 × 24 in — Rs 17,300 · XL — 48 × 32 in — Rs 22,600</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="30">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="29" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Possible Impossible — CNC-cut steel"><span>I</span><small>CNC-cut steel</small></div>
+  <div class="card-body">
+    <h3>Possible Impossible </h3>
+    <p class="desc">Motivational 'Impossible' / 'I'm Possible' decor for an office or study room, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 7,600</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 7,600 · Medium — 24 × 16 in — Rs 10,900 · Large — 36 × 24 in — Rs 15,800 · XL — 48 × 32 in — Rs 20,700</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="29">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="28" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Face in Branches — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
+  <div class="card-body">
+    <h3>Face in Branches </h3>
+    <p class="desc">A face emerging from tangled branches, on a tall backlit-style panel. CNC-cut steel, dramatic over a sofa or in a hallway.</p>
+    <p class="price">from Rs 11,100</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,100 · Medium — 24 × 16 in — Rs 15,900 · Large — 36 × 24 in — Rs 23,100 · XL — 48 × 32 in — Rs 30,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="28">View &amp; add to cart</button>
+  </div>
+</article></div>
+    <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
-  <!-- Steel In Every Form: 4 USPs -->
-  <section class="usps wrap">
-    <h2>Steel In Every Form</h2>
-    <p class="sec-note">Why Wall Aura pieces last — and look the part.</p>
-    <div class="usp-grid">
-      <article class="usp"><h3>Original designs</h3><p>31 original designs, from Islamic calligraphy to anime, nature and motivational pieces.</p></article>
-      <article class="usp"><h3>2 mm mild steel, CNC-cut</h3><p>Cut to order on a CNC machine — clean lines, no printing, shadows that change with the light.</p></article>
-      <article class="usp"><h3>Made in Pakistan, proof first</h3><p>Made to order here in Pakistan. For custom pieces we share a proof before production.</p></article>
-      <article class="usp"><h3>Cash on Delivery</h3><p>Pay cash on delivery anywhere in Pakistan, or by bank transfer. Delivery Rs 500, free above Rs 15,000.</p></article>
-    </div>
-  </section>
-
-  <!-- Collections -->
-  <section class="collections wrap" id="collections">
-    <h2>Shop by collection</h2>
-    <p class="sec-note">Pick a mood, find your piece.</p>
-    <div class="tile-grid"><button class="tile" type="button" data-explore="Islamic Calligraphy"><strong>Islamic Calligraphy</strong><span>3 designs</span></button>
-<button class="tile" type="button" data-explore="Nature &amp; Landscape"><strong>Nature &amp; Landscape</strong><span>9 designs</span></button>
-<button class="tile" type="button" data-explore="Abstract &amp; Modern"><strong>Abstract &amp; Modern</strong><span>6 designs</span></button>
-<button class="tile" type="button" data-explore="Anime, Gaming &amp; Pop Culture"><strong>Anime, Gaming &amp; Pop Culture</strong><span>10 designs</span></button>
-<button class="tile" type="button" data-explore="Motivational &amp; Office"><strong>Motivational &amp; Office</strong><span>4 designs</span></button>
-<button class="tile" type="button" data-explore="Personalised &amp; House Signs"><strong>Personalised &amp; House Signs</strong><span>1 designs</span></button></div>
-  </section>
-
-  <!-- Product showcase, Canvona-style: clean light band, image-first cards -->
-  <section class="showcase" id="shop">
-    <div class="wrap">
-      <section id="best5">
-        <p class="eyebrow">The pieces people ask for first</p>
-        <h2>★ Best 5</h2>
-        <div class="grid" id="best5Grid"><article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <!-- Top Selling = Best 5 -->
+  <section class="section wrap" id="bestsellers">
+    <h2 class="section-title">Top Selling</h2>
+    <p class="sec-note">The pieces people ask for first.</p>
+    <div class="grid grid-4" id="best5Grid"><article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
   <div class="photo" aria-label="Skull &amp; Roses — CNC-cut steel"><span>G</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Skull &amp; Roses <span class="badge">★ Best 5</span></h3>
@@ -142,11 +158,26 @@
     <button class="btn view" data-view="22">View &amp; add to cart</button>
   </div>
 </article></div>
-      </section>
+    <p class="center"><a class="btn outline" href="#shop">View All</a></p>
+  </section>
 
-      <section class="all-designs">
-        <h2>All designs — 31</h2>
-        <div class="chips" id="chips"><button class="chip on" data-filter="Shop All">Shop All</button>
+  <!-- Browse by Collection, Maishop-style mosaic -->
+  <section class="section wrap" id="collections">
+    <div class="browse-panel">
+      <h2 class="section-title">Browse by Collection</h2>
+      <p class="sec-note">Pick a mood, find your piece.</p>
+      <div class="mosaic"><button class="tile tile-wide" type="button" data-explore="Islamic Calligraphy"><strong>Islamic Calligraphy</strong><span>3 designs</span></button>
+<button class="tile" type="button" data-explore="Nature &amp; Landscape"><strong>Nature &amp; Landscape</strong><span>9 designs</span></button>
+<button class="tile" type="button" data-explore="Abstract &amp; Modern"><strong>Abstract &amp; Modern</strong><span>6 designs</span></button>
+<button class="tile tile-wide" type="button" data-explore="Anime, Gaming &amp; Pop Culture"><strong>Anime, Gaming &amp; Pop Culture</strong><span>10 designs</span></button></div>
+    </div>
+  </section>
+
+  <!-- All designs / shop -->
+  <section class="section wrap" id="shop">
+    <h2 class="section-title">All Designs — 31</h2>
+    <p class="sec-note">Every design, made to order in steel.</p>
+    <div class="chips" id="chips"><button class="chip on" data-filter="Shop All">Shop All</button>
 <button class="chip" data-filter="Best 5">Best 5</button>
 <button class="chip" data-filter="Islamic Calligraphy">Islamic Calligraphy</button>
 <button class="chip" data-filter="Nature &amp; Landscape">Nature &amp; Landscape</button>
@@ -154,7 +185,7 @@
 <button class="chip" data-filter="Anime, Gaming &amp; Pop Culture">Anime, Gaming &amp; Pop Culture</button>
 <button class="chip" data-filter="Motivational &amp; Office">Motivational &amp; Office</button>
 <button class="chip" data-filter="Personalised &amp; House Signs">Personalised &amp; House Signs</button></div>
-        <div class="grid" id="productGrid"><article class="card" data-id="1" data-collections="Shop All|Islamic Calligraphy">
+    <div class="grid" id="productGrid"><article class="card" data-id="1" data-collections="Shop All|Islamic Calligraphy">
   <div class="photo" aria-label="Bismillah Calligraphy Panel — CNC-cut steel"><span>B</span><small>CNC-cut steel</small></div>
   <div class="card-body">
     <h3>Bismillah Calligraphy Panel </h3>
@@ -526,11 +557,9 @@
     <button class="btn view" data-view="31">View &amp; add to cart</button>
   </div>
 </article></div>
-      </section>
-    </div>
   </section>
 
-  <!-- Custom Design -->
+  <!-- Custom Design (Figma-mix: full shop structure kept) -->
   <section id="custom" class="custom wrap">
     <p class="eyebrow">Custom Design Services</p>
     <h2>Something that exists nowhere else.</h2>
@@ -552,27 +581,62 @@
     <p id="customMsg" class="msg"></p>
   </section>
 
-  <!-- Trust badges -->
-  <section class="trust wrap" aria-label="Why shop with Wall Aura">
-    <div class="trust-item"><strong>Cash on Delivery</strong><span>Pay at your door</span></div>
-    <div class="trust-item"><strong>Bank Transfer</strong><span>Details shared after ordering</span></div>
-    <div class="trust-item"><strong>Delivery Rs 500</strong><span>Free above Rs 15,000</span></div>
-    <div class="trust-item"><strong>Made to order</strong><span>CNC-cut steel, proof first</span></div>
+  <!-- Newsletter, Maishop-style: black rounded banner overlapping the footer -->
+  <section class="newsletter wrap" aria-label="Newsletter">
+    <div class="newsletter-in">
+      <h2>Stay up to date about our latest offers</h2>
+      <form id="newsForm">
+        <input name="email" type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
+        <button class="btn btn-light" type="submit">Subscribe to Newsletter</button>
+      </form>
+      <p id="newsMsg" class="msg"></p>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
-    <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery Rs 500, free above Rs 15,000</p>
-    <p><a href="#shop">Shop</a> · <a href="#best5">Best 5</a> · <a href="#collections">Collections</a> · <a href="#custom">Custom Design</a></p>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand">
+      <p class="foot-logo">WALL <span>AURA</span></p>
+      <p>Transforming Walls Into Art. Steel CNC-cut wall art, made to order in Pakistan — pieces you are proud to hang.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Shop</h3>
+      <p><a href="#new">New Arrivals</a></p>
+      <p><a href="#bestsellers">Top Selling</a></p>
+      <p><a href="#collections">Collections</a></p>
+      <p><a href="#shop">All Designs</a></p>
+    </div>
+    <div class="foot-col">
+      <h3>Help</h3>
+      <p>Cash on Delivery</p>
+      <p>Bank Transfer</p>
+      <p>Delivery Rs 500</p>
+      <p>Free above Rs 15,000</p>
+    </div>
+    <div class="foot-col">
+      <h3>Custom</h3>
+      <p><a href="#custom">Custom Design</a></p>
+      <p>Personalised Names</p>
+      <p>Address &amp; House Signs</p>
+      <p>Proof before production</p>
+    </div>
+    <div class="foot-col">
+      <h3>Contact</h3>
+      <p>Made to order in Pakistan</p>
+      <p>WhatsApp / DM to confirm orders</p>
+      <p>31 designs</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2026 Wall Aura. All rights reserved.</p>
     <p id="dataSource" class="tiny"></p>
   </div>
 </footer>
 
 <!-- Sticky thumb bar, mobile only -->
 <div class="mobile-bar" aria-label="Quick actions">
-  <a class="btn" href="#shop">Find your piece</a>
+  <a class="btn" href="#shop">Shop Now</a>
   <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
 </div>
 
