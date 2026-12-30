@@ -103,9 +103,10 @@ form{display:grid;gap:12px;margin-top:16px}
 /* Hero headline, sub-line and Shop Now button sit DIRECTLY on the video —
    no card/box behind them (the dark overlay card was removed at the
    user's request). A soft text shadow keeps the words readable over any
-   video frame. The Shop Now button stays a white pill. */
-.hero-cta{background:#fff;border:1.5px solid #fff;color:#111;border-radius:999px}
-.hero-cta:active{background:#F5F1E8;border-color:#F5F1E8}
+   video frame. The Shop Now button stays gold, as in the screenshot the
+   user approved. */
+.hero-cta{background:#B39A4A;border:1.5px solid #B39A4A;color:#111;border-radius:999px}
+.hero-cta:active{background:#a08a3f;border-color:#a08a3f}
 
 /* Circle category row — directly under the hero, STRADDLING its bottom
    edge: the row is pulled up by exactly half a circle (44px mobile /
