@@ -1547,5 +1547,1922 @@
     "featured": false,
     "active": true,
     "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/owl-on-blossom-branch.webp"
+  },
+  {
+    "id": 36,
+    "title": "Bear Fishing in Mountain River",
+    "slug": "bear-fishing-in-mountain-river",
+    "description": "A bear catching a fish in a mountain stream, with pine trees and peaks behind it. Cut as one wide panel — a warm, outdoorsy centrepiece for a cabin-style room.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or cabin-style lounge, above a sofa.",
+    "motif": "bear",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bear-fishing-in-mountain-river.webp"
+  },
+  {
+    "id": 37,
+    "title": "Wolf Howling at the Moon",
+    "slug": "wolf-howling-moon",
+    "description": "A wolf howling beneath a crescent moon, with a winding river below. Clean lines and open space, cut from a single steel sheet.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or study, above a console table.",
+    "motif": "wolf",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/wolf-howling-moon.webp"
+  },
+  {
+    "id": 38,
+    "title": "Owl on Branch with Moon",
+    "slug": "owl-on-branch-with-moon",
+    "description": "A wise owl perched on a branch under a crescent moon. Fine feather detail, cut as one tall panel.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, study or hallway.",
+    "motif": "owl",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/owl-on-branch-with-moon.webp"
+  },
+  {
+    "id": 39,
+    "title": "Mountain Cabin Scene",
+    "slug": "mountain-scene-w-cabin",
+    "description": "A log cabin among the pines with mountains rising behind it and a bear at the river below. A full landscape scene, cut as one panel.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Above a fireplace or sofa — a wide wall.",
+    "motif": "cabin",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-scene-w-cabin.webp"
+  },
+  {
+    "id": 40,
+    "title": "Birch Tree Forest",
+    "slug": "birch-tree-forest",
+    "description": "A row of tall birch trunks with fine branch detail. Light and vertical, it suits a plain wall that needs height without clutter.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, above a sofa or along a hallway.",
+    "motif": "birch",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/birch-tree-forest.webp"
+  },
+  {
+    "id": 41,
+    "title": "Pine Trees — Horizontal",
+    "slug": "pine-trees-horizontal",
+    "description": "A line of pine trees in a wide, low panel. Simple and calm — made to sit above a sofa or a bed.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Above a sofa or bed — wide, low wall.",
+    "motif": "pine",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/pine-trees-horizontal.webp"
+  },
+  {
+    "id": 42,
+    "title": "Deer Family in the Forest",
+    "slug": "deer-family",
+    "description": "A stag, a doe and a fawn inside a round forest scene, with pine trees and a crescent moon. A gentle family piece for a living room.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, above a fireplace or sofa.",
+    "motif": "deer",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/deer-family.webp"
+  },
+  {
+    "id": 43,
+    "title": "Moose in Mountain River",
+    "slug": "moose-in-mountain-river-scene",
+    "description": "A moose standing in a mountain river, with peaks and pine forest all around. A big, detailed scene cut as one panel.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room feature wall, above a sofa.",
+    "motif": "moose",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/moose-in-mountain-river-scene.webp"
+  },
+  {
+    "id": 44,
+    "title": "Bald Eagle Over the Mountains",
+    "slug": "bald-eagle-flying-over-mountains",
+    "description": "A bald eagle in flight above mountain ridges and pine trees. Bold and wide — a statement piece for a living room or office.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or office, above a sofa or desk.",
+    "motif": "eagle",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bald-eagle-flying-over-mountains.webp"
+  },
+  {
+    "id": 45,
+    "title": "Mountain Lake Reflection",
+    "slug": "mountain-lake-reflection",
+    "description": "Mountain peaks and pine trees reflected in a still lake, cut as a wide panel. Quiet and balanced, it suits a study or living room.",
+    "category": "cabin-mountain",
+    "collections": [
+      "Shop All",
+      "Cabin & Mountain"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or study, above a sofa or desk.",
+    "motif": "lake",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-lake-reflection.webp"
+  },
+  {
+    "id": 46,
+    "title": "Olive Tree",
+    "slug": "olive-tree",
+    "description": "A full olive tree with spreading branches, cut as one panel. A calm Mediterranean piece for a living room or dining room.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or dining room, above a fireplace or sofa.",
+    "motif": "olive",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/olive-tree.webp"
+  },
+  {
+    "id": 47,
+    "title": "Olive Tree — Tall Narrow",
+    "slug": "tall-narrow-olive-tree",
+    "description": "A tall, narrow olive tree panel with fine branch and leaf detail. Made for the slim wall beside a door or in a hallway.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 12 × 18 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 16 × 24 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 24 × 36 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 32 × 48 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance or hallway, beside a doorway.",
+    "motif": "olive",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tall-narrow-olive-tree.webp"
+  },
+  {
+    "id": 48,
+    "title": "Olive Branch (Set of 2)",
+    "slug": "olive-branch",
+    "description": "Two matching olive-branch panels, one for each side of a door or window. Delicate leaves and olives, cut as a pair.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 12 × 18 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 16 × 24 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 24 × 36 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 32 × 48 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, flanking a door or on either side of a window.",
+    "motif": "olive-branch",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/olive-branch.webp"
+  },
+  {
+    "id": 49,
+    "title": "Grapevine — Horizontal",
+    "slug": "grapevine",
+    "description": "A curling grapevine with leaves and a full bunch of grapes, cut as one panel. A warm piece for a dining room or kitchen wall.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Dining room or kitchen wall.",
+    "motif": "grapevine",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/grapevine.webp"
+  },
+  {
+    "id": 50,
+    "title": "Grapevine — Tall Narrow",
+    "slug": "tall-narrow-grapevine",
+    "description": "A grapevine climbing upward with leaves and grapes, cut as a tall narrow panel. Made for a slim wall in a hallway or entrance.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 12 × 18 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 16 × 24 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 24 × 36 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 32 × 48 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Hallway or entrance, beside a doorway.",
+    "motif": "grapevine",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tall-narrow-grapevine.webp"
+  },
+  {
+    "id": 52,
+    "title": "Vineyard Landscape",
+    "slug": "tuscany-vineyard",
+    "description": "Rolling vineyard rows, cypress trees and a farmhouse on a hill, cut as one wide landscape panel. A sunny, open scene for a dining room.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Dining room or living room, above a sideboard or sofa.",
+    "motif": "vineyard",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tuscany-vineyard.webp"
+  },
+  {
+    "id": 53,
+    "title": "Cypress Tree Scene",
+    "slug": "tuscany-cypress-tree-scene",
+    "description": "Cypress trees and rolling hills with a winding road, cut as a wide landscape panel. A peaceful countryside scene for a living room or terrace wall.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11100
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 15900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 23100
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 30200
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or terrace wall.",
+    "motif": "cypress",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tuscany-cypress-tree-scene.webp"
+  },
+  {
+    "id": 54,
+    "title": "Fig Tree Branch",
+    "slug": "italian-fig-tree-branch",
+    "description": "A fig branch with broad leaves and fruit, cut as one panel. Lush and simple — a natural piece for a dining room or living room.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 10400
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 14900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 21600
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 28300
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Dining room or living room, above a fireplace.",
+    "motif": "fig",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/italian-fig-tree-branch.webp"
+  },
+  {
+    "id": 55,
+    "title": "Mediterranean Coastal Scene",
+    "slug": "santorini-landscape-scene",
+    "description": "A round coastal scene with whitewashed houses, steps and the sea, under a rising sun. A bright holiday piece for a terrace or dining room.",
+    "category": "mediterranean",
+    "collections": [
+      "Shop All",
+      "Mediterranean"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small — 18 × 12 in",
+        "price": 11800
+      },
+      {
+        "label": "Medium — 24 × 16 in",
+        "price": 16900
+      },
+      {
+        "label": "Large — 36 × 24 in",
+        "price": 24500
+      },
+      {
+        "label": "XL — 48 × 32 in",
+        "price": 32100
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Terrace, dining room or living room.",
+    "motif": "coastal",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/santorini-landscape-scene.webp"
+  },
+  {
+    "id": 56,
+    "title": "Surah Al-Ikhlas — Circular Panel",
+    "slug": "surah-al-ikhlas-circular",
+    "description": "The full text of Surah Al-Ikhlas arranged in a circular composition, with 'Qul huwa Allahu Ahad' rising at the centre. Cut as one steel piece for a prayer corner or entrance wall.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" round",
+        "price": 9700
+      },
+      {
+        "label": "Medium 24\" round",
+        "price": 13900
+      },
+      {
+        "label": "Large 36\" round",
+        "price": 20100
+      },
+      {
+        "label": "XL 48\" round",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, prayer corner or living-room centrepiece.",
+    "motif": "ikhlas",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/surah-al-ikhlas-circular.webp"
+  },
+  {
+    "id": 57,
+    "title": "Ramadan Mubarak — Crescent Moon Panel",
+    "slug": "ramadan-mubarak-crescent",
+    "description": "A crescent moon filled with flowing 'Ramadan Mubarak' calligraphy. A warm seasonal centrepiece for Ramadan and Eid, or year-round above a sideboard.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9000
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 12900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 18700
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, dining room or entrance.",
+    "motif": "ramadan",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ramadan-mubarak-crescent.webp"
+  },
+  {
+    "id": 58,
+    "title": "Ayat Ul Kursi — Circular Medallion",
+    "slug": "ayat-ul-kursi-circular",
+    "description": "Ayat Ul Kursi set inside a circular medallion ring, dense with fine calligraphy. A protective verse, cut in steel for the entrance or above the main sofa.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" round",
+        "price": 9900
+      },
+      {
+        "label": "Medium 24\" round",
+        "price": 14200
+      },
+      {
+        "label": "Large 36\" round",
+        "price": 20600
+      },
+      {
+        "label": "XL 48\" round",
+        "price": 27000
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, living room or above the main sofa.",
+    "motif": "ayat-ul-kursi",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ayat-ul-kursi-circular.webp"
+  },
+  {
+    "id": 60,
+    "title": "Allahu Akbar — Flame Calligraphy Panel",
+    "slug": "allahu-akbar-teardrop",
+    "description": "Allahu Akbar drawn as a rising flame, its strokes sweeping upward like fire. Bold and simple, it suits a tall empty wall or a prayer corner.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Prayer corner, entrance or tall hallway wall.",
+    "motif": "allahu-akbar",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/allahu-akbar-teardrop.webp"
+  },
+  {
+    "id": 61,
+    "title": "Calligraphy Rose — Floral Panel",
+    "slug": "calligraphy-rose",
+    "description": "A rose in full bloom, every petal and leaf drawn from flowing calligraphy, on a long curved stem. A soft, romantic piece for a bedroom or living room.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, living room or entrance.",
+    "motif": "rose",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/calligraphy-rose.webp"
+  },
+  {
+    "id": 62,
+    "title": "Calligraphy Butterfly Panel",
+    "slug": "calligraphy-butterfly",
+    "description": "A butterfly whose wings are formed entirely from fine calligraphy. Light and delicate, it suits a bedroom, study or children's room.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9000
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 12900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 18700
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, study or children's room.",
+    "motif": "butterfly",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/calligraphy-butterfly.webp"
+  },
+  {
+    "id": 63,
+    "title": "Calligraphy Wings Panel",
+    "slug": "calligraphy-wings",
+    "description": "A pair of outstretched wings drawn in flowing calligraphy. A wide, graceful piece for the wall above a bed or sofa.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Above a bed, sofa or entrance console.",
+    "motif": "wings",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/calligraphy-wings.webp"
+  },
+  {
+    "id": 64,
+    "title": "Alhamdulillah Ala Kulli Hal Panel",
+    "slug": "alhamdulillah-ala-kulli-hal",
+    "description": "Alhamdulillah ala kulli hal — praise be to Allah in every circumstance — in a single sweeping line of calligraphy. A daily reminder for the living room or bedroom.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, bedroom or prayer corner.",
+    "motif": "alhamdulillah",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/alhamdulillah-ala-kulli-hal.webp"
+  },
+  {
+    "id": 65,
+    "title": "Wa Huwa As-Sami' Al-Alim Panel",
+    "slug": "wa-huwa-as-sami-al-alim",
+    "description": "Wa huwa as-Sami' al-Alim — 'And He is the All-Hearing, the All-Knowing' — in elegant flowing script. A quiet, reflective piece for a prayer corner or study.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Prayer corner, study or bedroom.",
+    "motif": "sami-alim",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/wa-huwa-as-sami-al-alim.webp"
+  },
+  {
+    "id": 66,
+    "title": "Tall Kufi Panel with Sword",
+    "slug": "tall-kufi-panel-sword",
+    "description": "A tall Kufi panel standing beside a plain steel sword. A strong vertical piece for a hallway or entrance.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Hallway, entrance or study.",
+    "motif": "kufi-sword",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tall-kufi-panel-sword.webp"
+  },
+  {
+    "id": 67,
+    "title": "He Will Give You Better — Quran 8:70 Panel",
+    "slug": "quran-8-70-better",
+    "description": "'He will give you better than what was taken from you' — Quran 8:70 — in tall flowing calligraphy. A hopeful verse for a living room or office.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, office or bedroom.",
+    "motif": "quran-8-70",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/quran-8-70-better.webp"
+  },
+  {
+    "id": 68,
+    "title": "Date Palm Tree — Calligraphy Panel",
+    "slug": "date-palm-calligraphy",
+    "description": "A date palm whose fronds and trunk are woven from calligraphy. A tall, graceful piece for an entrance or living-room wall.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, living room or dining room.",
+    "motif": "palm",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/date-palm-calligraphy.webp"
+  },
+  {
+    "id": 69,
+    "title": "Zulfiqar Sword — S-Blade Calligraphy Panel",
+    "slug": "zulfiqar-sword-calligraphy",
+    "description": "A curved S-blade sword formed from bold calligraphy strokes. A striking statement piece for a study or living room.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Study, living room or entrance.",
+    "motif": "zulfiqar",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/zulfiqar-sword-calligraphy.webp"
+  },
+  {
+    "id": 70,
+    "title": "Teardrop Calligraphy — Allahu Akbar Panel",
+    "slug": "teardrop-calligraphy",
+    "description": "Allahu Akbar shaped into a teardrop, its strokes curling into the point. A compact, graceful piece for a prayer corner or bedside wall.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Prayer corner, bedroom or bedside wall.",
+    "motif": "teardrop",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/teardrop-calligraphy.webp"
+  },
+  {
+    "id": 71,
+    "title": "Allahu Akbar — Stacked Flowing Panel",
+    "slug": "allahu-akbar-stacked",
+    "description": "Allahu Akbar repeated in stacked, flowing layers, building into one tall composition. A bold rhythmic piece for a stairwell or entrance.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Stairwell, entrance or living room.",
+    "motif": "allahu-akbar",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/allahu-akbar-stacked.webp"
+  },
+  {
+    "id": 73,
+    "title": "Bismillah — Tall Flowing Panel",
+    "slug": "bismillah-tall-flowing",
+    "description": "Bismillah in tall flowing script with straight, upright alifs. A classic opening verse for an entrance or prayer corner.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, prayer corner or living room.",
+    "motif": "bismillah",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bismillah-tall-flowing.webp"
+  },
+  {
+    "id": 74,
+    "title": "Bismillah — Flowing Panel with Sweeping Tails",
+    "slug": "bismillah-flowing-tails",
+    "description": "Bismillah in flowing script with long sweeping tails. An elegant centrepiece for a living room or prayer corner.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, entrance or prayer corner.",
+    "motif": "bismillah",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bismillah-flowing-tails.webp"
+  },
+  {
+    "id": 75,
+    "title": "Calligraphy Dove in Flight Panel",
+    "slug": "calligraphy-dove",
+    "description": "A dove in flight, its body and raised wing drawn from calligraphy. A peaceful piece for a bedroom or living room.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, living room or prayer corner.",
+    "motif": "dove",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/calligraphy-dove.webp"
+  },
+  {
+    "id": 76,
+    "title": "Sword from Calligraphy Panel",
+    "slug": "sword-from-calligraphy",
+    "description": "A complete sword — hilt, guard and blade — formed entirely from dense calligraphy. A tall statement piece for a study or entrance.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Study, entrance or living room.",
+    "motif": "sword",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/sword-from-calligraphy.webp"
+  },
+  {
+    "id": 78,
+    "title": "Tree of Life — Allah in the Trunk Panel",
+    "slug": "tree-of-life-allah-full",
+    "description": "A full Tree of Life with roots and branches, the word Allah set in its trunk. A grounding centrepiece for a living room or entrance.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, entrance or prayer corner.",
+    "motif": "tree-of-life",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tree-of-life-allah-full.webp"
+  },
+  {
+    "id": 79,
+    "title": "Tree of Life — Fine-Leaf Canopy Panel",
+    "slug": "tree-of-life-allah-fine-leaf",
+    "description": "A Tree of Life with a fine-leaf canopy, its trunk formed from the word Allah. A lighter, more delicate tree for a bedroom or prayer corner.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 10200
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 14500
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 21000
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 27600
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, prayer corner or living room.",
+    "motif": "tree-of-life",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tree-of-life-allah-fine-leaf.webp"
+  },
+  {
+    "id": 80,
+    "title": "Allahu Akbar — Bold Modern Floral Panel",
+    "slug": "allahu-akbar-bold-floral",
+    "description": "Allahu Akbar in bold modern lettering with a small flower at its base. A clean, contemporary piece for a living room or office.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9000
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 12900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 18700
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, office or entrance.",
+    "motif": "allahu-akbar",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/allahu-akbar-bold-floral.webp"
+  },
+  {
+    "id": 81,
+    "title": "Bismillah — Elegant Tall Script Panel",
+    "slug": "bismillah-elegant-tall",
+    "description": "Bismillah in an elegant tall script, its letters rising in fine verticals. A refined opening verse for an entrance or prayer corner.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 12\" × 24\"",
+        "price": 9500
+      },
+      {
+        "label": "Medium 16\" × 36\"",
+        "price": 13500
+      },
+      {
+        "label": "Large 24\" × 48\"",
+        "price": 19600
+      },
+      {
+        "label": "XL 32\" × 60\"",
+        "price": 25700
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, prayer corner or living room.",
+    "motif": "bismillah",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bismillah-elegant-tall.webp"
+  },
+  {
+    "id": 82,
+    "title": "Allahu Akbar — Square Kufi Panel",
+    "slug": "allahu-akbar-square-kufi",
+    "description": "Allahu Akbar in square Kufi with a small floral ornament. A geometric, architectural piece for a modern living room or office.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room, office or entrance.",
+    "motif": "allahu-akbar",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/allahu-akbar-square-kufi.webp"
+  },
+  {
+    "id": 83,
+    "title": "Tawakkaltu Alallah Panel",
+    "slug": "tawakkaltu-alallah",
+    "description": "Tawakkaltu alallah — 'I put my trust in Allah' — in wide flowing script. A calm, reassuring piece for a bedroom, office or entrance.",
+    "category": "islamic-articles",
+    "collections": [
+      "Shop All",
+      "Islamic Calligraphy",
+      "Islamic Articles"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "Small 18\" × 12\"",
+        "price": 9700
+      },
+      {
+        "label": "Medium 24\" × 16\"",
+        "price": 13900
+      },
+      {
+        "label": "Large 36\" × 24\"",
+        "price": 20100
+      },
+      {
+        "label": "XL 48\" × 32\"",
+        "price": 26400
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, office or entrance.",
+    "motif": "tawakkul",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tawakkaltu-alallah.webp"
   }
 ]

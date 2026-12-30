@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
 const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
 const best5 = products.filter((p) => p.collections.includes('Best 5'));
-const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs'];
+const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles'];
 
 function photoHtml(p) {
   if (p.imageUrl) {
@@ -71,6 +71,9 @@ const circleCollections = [
   { name: 'Anime, Gaming & Pop Culture', rep: 13 }, // Samurai Circle
   { name: 'Motivational & Office', rep: 5 }, // City Skyline Silhouette
   { name: 'Living Room Statement Pieces', rep: 34 }, // Stag Under the Moon
+  { name: 'Cabin & Mountain', rep: 36 }, // Bear Fishing in Mountain River
+  { name: 'Mediterranean', rep: 46 }, // Olive Tree
+  { name: 'Islamic Articles', rep: 56 }, // Surah Al-Ikhlas — Circular Panel
 ];
 const circles = circleCollections.map((t) => {
   const p = products.find((x) => x.id === t.rep);
@@ -95,13 +98,13 @@ const tiles = tileCollections.map((t) => {
 }).join('\n');
 
 // New Arrivals: the 4 newest designs (highest ids).
-const newArrivals = [35, 34, 33, 32]
+const newArrivals = [83, 82, 81, 80]
   .map((id) => products.find((p) => p.id === id))
   .filter(Boolean);
 const newGrid = newArrivals.map(homeCard).join('\n');
 
 const grid = products.map(homeCard).join('\n');
-// Marquee: two identical sets of all 35 cards so the CSS loop is seamless.
+// Marquee: two identical sets of all 80 cards so the CSS loop is seamless.
 const marqueeSet = products.map(homeCard).join('\n');
 const marquee = '<div class="marquee-set">' + marqueeSet + '</div>\n<div class="marquee-set" aria-hidden="true">' + marqueeSet + '</div>';
 const best5grid = best5.map(homeCard).join('\n');

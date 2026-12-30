@@ -132,7 +132,7 @@ form{display:grid;gap:12px;margin-top:16px}
      minimum, capped at 1180px wide, larger rounded corners, and 24px
      of clear space above it too. */
   .hero{padding-bottom:56px;margin:24px auto 0;width:calc(100% - 48px);max-width:1180px;border-radius:24px}
-  .cat-circles{justify-content:center;overflow-x:visible;scroll-snap-type:none;gap:28px;margin-top:-52px;padding:0 24px 12px}
+  .cat-circles{justify-content:center;overflow-x:visible;scroll-snap-type:none;gap:28px;flex-wrap:wrap;margin-top:-52px;padding:0 24px 12px}
   .cat-circle{width:104px}
   .cat-circle-photo{width:104px;height:104px}
   .cat-circle-name{font-size:13px}
