@@ -613,6 +613,11 @@
   if (heroVideo) {
     if (window.matchMedia('(max-width: 768px)').matches) heroVideo.poster = 'https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/hero-poster-portrait.jpg';
     const noVideo = () => { const h = document.querySelector('.hero'); if (h) h.classList.add('hero-no-video'); };
+    // Nudge autoplay: muted + playsinline should auto-play, but some
+    // mobile browsers need an explicit play() once the video can play.
+    const tryPlay = () => { if (heroVideo.paused) heroVideo.play().catch(() => {}); };
+    heroVideo.addEventListener('canplay', tryPlay);
+    tryPlay();
     heroVideo.addEventListener('error', noVideo);
     const srcs = heroVideo.querySelectorAll('source');
     srcs.forEach((src, i) => src.addEventListener('error', () => { if (i === srcs.length - 1) noVideo(); }));
