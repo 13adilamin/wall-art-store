@@ -412,3 +412,27 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .hero-art{display:none}
 .hero-no-video .hero-art{display:block}
 .hero-no-video .hero-video,.hero-no-video .hero-veil{display:none}
+
+/* WhatsApp order button — floating, bottom-right, the ONLY fixed
+   element on the page (the sticky Shop Now / Cart bar stays removed).
+   Small 56px green circle, above page content (z-index 20) but below
+   the cart drawer (z-index 30) and the sticky header (z-index 10 is
+   below it, so it floats over the header while scrolling — intended). */
+.wa-float{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:20;text-decoration:none}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float:active{transform:scale(.95)}
+/* WhatsApp order buttons on the product detail and cart pages —
+   secondary to Buy Now / checkout, same green, never on small cards. */
+.wa-btn{width:100%;min-height:52px;background:#25D366;border:1.5px solid #25D366;color:#fff;font-size:16px}
+.wa-btn svg{width:20px;height:20px;fill:#fff;margin-right:8px;flex:0 0 auto}
+.wa-btn:active{background:#1eb856;border-color:#1eb856}
+.wa-order{display:grid;gap:10px;margin-top:12px}
+.wa-order label.tiny{color:#666;font-size:13px}
+.wa-pay-select{width:100%}
+/* Easypaisa / JazzCash in checkout — account box + copy + TID field */
+.wallet-box{background:#F5F1E8;border:1.5px solid #B39A4A;border-radius:16px;padding:14px;margin:2px 0 4px}
+.wallet-box[hidden]{display:none}
+.wallet-box p{margin:6px 0}
+.wallet-num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wallet-num strong{font-size:18px;letter-spacing:.5px}
+.copy-btn{background:#111;color:#fff;border:0;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;font-weight:700;font-size:13px;font-family:inherit}

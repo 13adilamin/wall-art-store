@@ -33,6 +33,21 @@
   ];
   const variantUrl = (p, variant) => (!variant || variant === 'black') ? p.imageUrl : 'variants/' + p.slug + '-gold.webp';
   const variantName = (variant) => (VARIANTS.find((v) => v.id === variant) || VARIANTS[0]).name;
+  // WhatsApp orders — the shop's number (user gave it 30 Dec 2026).
+  // Floating button + detail/cart buttons open wa.me with a prefilled
+  // order message; cards never get a WhatsApp button (whole-card click
+  // must open the detail page).
+  const WA_NUMBER = '923091707791';
+  const WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+  const waLink = (msg) => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  // Mobile wallets — both on the same number, title Adil Amin (user gave
+  // both 30 Dec 2026). Shown in checkout when picked; TID saved with the
+  // order (see placeOrder — the DB needs wallet-payment-methods.sql first).
+  const WALLET = {
+    easypaisa: { label: 'Easypaisa', number: '03091707791', title: 'Adil Amin' },
+    jazzcash: { label: 'JazzCash', number: '03091707791', title: 'Adil Amin' },
+  };
+  const PAY_LABELS = { cod: 'Cash on Delivery', bank_transfer: 'Bank Transfer', easypaisa: 'Easypaisa', jazzcash: 'JazzCash' };
   const ALL_COLLECTIONS = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Living Room Statement Pieces', 'Trees & Botanical', 'Terrace & Outdoor', 'Tall & Narrow — Entryway'];
 
   async function sb(path, opts) {
@@ -296,6 +311,7 @@
             <button class="btn buy-btn" type="button" id="detailAdd">Add to Cart</button>
           </div>
           <button class="btn buy-now" type="button" id="detailBuyNow">Buy Now</button>
+          <button class="btn wa-btn" type="button" id="detailWa">${WA_SVG} Order on WhatsApp</button>
         </div>
         <p class="tiny">Made to order in Pakistan · Cash on Delivery · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
       </div>
@@ -314,7 +330,7 @@
     </div>
     <div class="tab-panel" id="tab-delivery" hidden>
       <p><strong>Delivery:</strong> ${rs(settings.deliveryFee)} across Pakistan, free above ${rs(settings.freeDeliveryAbove)}. Your piece is made to order in ${p.leadTimeDays} days, then dispatched.</p>
-      <p><strong>Payment:</strong> Cash on Delivery, or bank transfer (details shared after you place the order).</p>
+      <p><strong>Payment:</strong> Cash on Delivery, bank transfer, Easypaisa or JazzCash (03091707791 — Adil Amin).</p>
       <p><strong>Returns:</strong> every piece is made to order for you, so please check the size and finish before ordering. If a piece arrives damaged, tell Wall Aura with photos and it will be remade.</p>
     </div>
     <div class="tab-panel" id="tab-faq" hidden>
@@ -364,6 +380,21 @@
       addToCart(p, detailSel.size, variantName(detailSel.variant), detailSel.qty);
       location.hash = '#checkout';
     });
+    // Order on WhatsApp: prefilled message with this product, the size
+    // and finish picked here, qty and total — opens wa.me in a new tab.
+    $('#detailWa').addEventListener('click', () => {
+      const fee = deliveryFeeFor(detailSel.size.price * detailSel.qty);
+      const msg = [
+        'Assalam-o-Alaikum Wall Aura!',
+        'I want to order:',
+        detailSel.p.title + ' — ' + detailSel.size.label + ', ' + variantName(detailSel.variant) + ' finish',
+        'Qty: ' + detailSel.qty + ' — ' + rs(detailSel.size.price * detailSel.qty),
+        'Delivery: ' + (fee === 0 ? 'FREE' : rs(fee)),
+        'Total: ' + rs(detailSel.size.price * detailSel.qty + fee),
+        'Please confirm my order. Thank you!',
+      ].join('\n');
+      window.open(waLink(msg), '_blank');
+    });
     document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
       b.classList.add('on');
@@ -379,7 +410,7 @@
       <p><span>Delivery Fee</span><strong>${fee === 0 ? 'FREE' : rs(fee)}</strong></p>
       <hr>
       <p class="total"><span>Total</span><strong>${rs(sub + fee)}</strong></p>
-      <p class="tiny">Cash on Delivery · Bank Transfer · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
+      <p class="tiny">Cash on Delivery · Bank Transfer · Easypaisa · JazzCash · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
     </div>`;
   }
   function renderCartPage() {
@@ -402,9 +433,41 @@
       }).join('')}</div>
       <div class="cart-summary">${summaryHtml(sub, fee)}
         <a class="btn big full" href="#checkout">Go to Checkout →</a>
+        <div class="wa-order">
+          <label class="tiny" for="waPayMethod">Paying by (for WhatsApp order)</label>
+          <select id="waPayMethod" class="wa-pay-select" aria-label="Payment method for WhatsApp order">
+            <option value="cod">Cash on Delivery</option>
+            <option value="bank_transfer">Bank Transfer</option>
+            <option value="easypaisa">Easypaisa</option>
+            <option value="jazzcash">JazzCash</option>
+          </select>
+          <button class="btn wa-btn full" type="button" id="cartWa">${WA_SVG} Order via WhatsApp</button>
+        </div>
         <p class="center"><a href="#shop">Continue Shopping</a></p>
       </div>
     </div>`;
+    $('#cartWa').addEventListener('click', () => window.open(waLink(cartWaMessage()), '_blank'));
+  }
+  // Cart WhatsApp message: every line item, subtotal, delivery, total and
+  // the payment method picked above. Name/phone come from the checkout
+  // form if the customer already typed them there; otherwise blank lines
+  // for them to fill in on WhatsApp.
+  function cartWaMessage() {
+    const sub = cartSubtotal();
+    const fee = deliveryFeeFor(sub);
+    const payVal = (document.getElementById('waPayMethod') || {}).value || 'cod';
+    const lines = ['Assalam-o-Alaikum Wall Aura!', 'I want to order:'];
+    cart.forEach((l, i) => lines.push((i + 1) + '. ' + l.title + ' — ' + l.size + ', ' + l.finish + ' × ' + l.qty + ' — ' + rs(l.unitPrice * l.qty)));
+    lines.push('Subtotal: ' + rs(sub));
+    lines.push('Delivery: ' + (fee === 0 ? 'FREE' : rs(fee)));
+    lines.push('Total: ' + rs(sub + fee));
+    lines.push('Payment: ' + (PAY_LABELS[payVal] || 'Cash on Delivery'));
+    const coName = document.querySelector('#checkoutForm input[name="name"]');
+    const coPhone = document.querySelector('#checkoutForm input[name="phone"]');
+    lines.push('Name: ' + (coName && coName.value.trim() ? coName.value.trim() : ''));
+    lines.push('Phone: ' + (coPhone && coPhone.value.trim() ? coPhone.value.trim() : ''));
+    lines.push('Please confirm my order. Thank you!');
+    return lines.join('\n');
   }
 
   // ---------- checkout page ----------
@@ -412,7 +475,7 @@
   function renderCheckout() {
     const body = $('#checkoutBody');
     if (lastOrderRef) {
-      body.innerHTML = `<div class="confirm"><h2>Thank you — your order is placed.</h2><p>Order ref: <strong>${esc(lastOrderRef)}</strong></p><p>Wall Aura will confirm on WhatsApp. Cash on Delivery or bank transfer, as you chose.</p><p class="center"><a class="btn big" href="#shop">Continue Shopping</a></p></div>`;
+      body.innerHTML = `<div class="confirm"><h2>Thank you — your order is placed.</h2><p>Order ref: <strong>${esc(lastOrderRef)}</strong></p><p>Wall Aura will confirm on WhatsApp. Payment as you chose.</p><p class="center"><a class="btn big" href="#shop">Continue Shopping</a></p></div>`;
       return;
     }
     if (!cart.length) {
@@ -431,6 +494,14 @@
         <h2>Payment method</h2>
         <label class="pay-card"><input type="radio" name="payment" value="cod" checked><span><strong>Cash on Delivery</strong><small>Pay when your piece arrives.</small></span></label>
         <label class="pay-card"><input type="radio" name="payment" value="bank_transfer"><span><strong>Bank Transfer</strong><small>Details shared after you place the order.</small></span></label>
+        <label class="pay-card"><input type="radio" name="payment" value="easypaisa"><span><strong>Easypaisa</strong><small>Send to 03091707791 (Adil Amin), then paste the TID below.</small></span></label>
+        <label class="pay-card"><input type="radio" name="payment" value="jazzcash"><span><strong>JazzCash</strong><small>Send to 03091707791 (Adil Amin), then paste the TID below.</small></span></label>
+        <div class="wallet-box" id="walletBox" hidden>
+          <p><strong id="walletName">Easypaisa</strong></p>
+          <p class="wallet-num"><strong>03091707791</strong><span>(Adil Amin)</span><button class="copy-btn" type="button" id="walletCopy">Copy number</button></p>
+          <input name="txn_id" id="txnId" placeholder="Transaction ID (TID) — paste after paying" autocomplete="off">
+          <p class="tiny">Pay first, then paste the TID here so we can match your payment.</p>
+        </div>
         <textarea name="notes" placeholder="Notes (optional)"></textarea>
         <button class="btn big full" type="submit">Place Order</button>
         <p id="orderMsg" class="msg"></p>
@@ -439,12 +510,45 @@
         <div class="summary-items">${cart.map((l) => `<p><span>${esc(l.title)} × ${l.qty}</span><strong>${rs(l.unitPrice * l.qty)}</strong></p>`).join('')}</div>
       </div>
     </div>`;
+    // Wallet payment box: shows the Easypaisa/JazzCash account when one
+    // of them is picked, with a copy button for the number.
+    const walletBox = body.querySelector('#walletBox');
+    const walletName = body.querySelector('#walletName');
+    const walletCopy = body.querySelector('#walletCopy');
+    const syncWallet = () => {
+      const pay = body.querySelector('input[name="payment"]:checked')?.value;
+      const w = WALLET[pay];
+      if (walletBox) walletBox.hidden = !w;
+      if (w && walletName) walletName.textContent = w.label;
+    };
+    body.querySelectorAll('input[name="payment"]').forEach((r) => r.addEventListener('change', syncWallet));
+    syncWallet();
+    if (walletCopy) walletCopy.addEventListener('click', async () => {
+      const num = '03091707791';
+      try { await navigator.clipboard.writeText(num); }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = num; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      walletCopy.textContent = 'Copied ✓';
+      setTimeout(() => { walletCopy.textContent = 'Copy number'; }, 2000);
+    });
   }
   async function placeOrder(form) {
     if (!cart.length) return;
     const f = new FormData(form);
     const sub = cartSubtotal();
     const fee = deliveryFeeFor(sub);
+    // Mobile wallets: the wallet method + TID always go in the notes, so
+    // they survive even if the DB does not have the txn_id column yet.
+    const payMethod = f.get('payment');
+    const txnId = (f.get('txn_id') || '').trim();
+    let orderNotes = f.get('notes') || '';
+    if (payMethod === 'easypaisa' || payMethod === 'jazzcash') {
+      const w = WALLET[payMethod];
+      orderNotes = (orderNotes ? orderNotes + ' | ' : '') + (txnId ? 'Paid via ' + w.label + ', TID: ' + txnId : 'Paying via ' + w.label + ' (TID to follow)');
+    }
     const order = {
       // Order number generated here, in the DB default's format:
       // anon may INSERT orders but may not SELECT them back, so asking
@@ -457,19 +561,35 @@
       customer_address: f.get('address'), customer_city: f.get('city'),
       items: cart.map((l) => ({ product_id: l.productId, title: l.title, size_label: l.size, finish: l.finish, quantity: l.qty, unit_price: l.unitPrice, line_total: l.unitPrice * l.qty })),
       subtotal: sub, delivery_fee: fee, total: sub + fee,
-      payment_method: f.get('payment'), notes: f.get('notes') || '',
+      payment_method: payMethod, notes: orderNotes,
+      ...(txnId ? { txn_id: txnId } : {}),
     };
     const msg = $('#orderMsg'); if (msg) msg.textContent = 'Placing your order…';
     if (supabase) {
       try {
         await sb('orders', { method: 'POST', body: JSON.stringify(order), headers: { Prefer: 'return=minimal' } });
-        lastOrderRef = order.order_number;
-        cart = []; saveCart(); renderCart(); renderCheckout(); window.scrollTo(0, 0);
-        return;
       } catch (err) {
-        if (msg) msg.textContent = 'Could not save the order online (' + err.message + '). Please DM / WhatsApp Wall Aura with your cart instead.';
-        return;
+        // Wallet methods need a wider payment_method check and a txn_id
+        // column in Supabase (see wallet-payment-methods.sql). Until that
+        // SQL runs, save as bank_transfer — the wallet method and TID are
+        // already in the order notes, so nothing is lost.
+        if (payMethod === 'easypaisa' || payMethod === 'jazzcash') {
+          const fallback = Object.assign({}, order, { payment_method: 'bank_transfer' });
+          delete fallback.txn_id;
+          try {
+            await sb('orders', { method: 'POST', body: JSON.stringify(fallback), headers: { Prefer: 'return=minimal' } });
+          } catch (err2) {
+            if (msg) msg.textContent = 'Could not save the order online (' + err2.message + '). Please DM / WhatsApp Wall Aura with your cart instead.';
+            return;
+          }
+        } else {
+          if (msg) msg.textContent = 'Could not save the order online (' + err.message + '). Please DM / WhatsApp Wall Aura with your cart instead.';
+          return;
+        }
       }
+      lastOrderRef = order.order_number;
+      cart = []; saveCart(); renderCart(); renderCheckout(); window.scrollTo(0, 0);
+      return;
     }
     lastOrderRef = order.order_number;
     const saved = JSON.parse(localStorage.getItem('wall-aura-orders') || '[]');
