@@ -12,12 +12,12 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top">WALL <span>AURA</span></a>
+    <a class="brand" href="#home">WALL <span>AURA</span></a>
     <nav aria-label="Main">
       <a href="#shop">Shop</a>
-      <a href="#bestsellers">Best Sellers</a>
-      <a href="#collections">Collections</a>
-      <a href="#custom">Custom</a>
+      <a href="#home-bestsellers">Best Sellers</a>
+      <a href="#home-collections">Collections</a>
+      <a href="#home-custom">Custom</a>
     </nav>
     <div class="search" role="search">
       <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
@@ -26,20 +26,20 @@
   </div>
 </header>
 
-<!-- Hero, Maishop-style: full-width photographic banner, dark overlay,
-     centred serif headline in capitals, subtext, one black CTA -->
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="hero-art" aria-hidden="true"><div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div></div>
-    <h1>Transforming Walls Into Art.</h1>
-    <p class="hero-sub">Steel CNC-cut wall art, made to order in Pakistan. __PRODUCT_COUNT__ designs, PKR prices, cash on delivery across Pakistan.</p>
-    <a class="btn big hero-cta" href="#shop">Shop Now</a>
-    <p class="hero-note">Delivery __DELIVERY_FEE__ — free above __FREE_ABOVE__</p>
-  </div>
-</section>
+<!-- ============ HOME VIEW (Maishop-style, unchanged) ============ -->
+<main id="view-home">
+  <section class="hero" id="top">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true"><source src="hero-video.mp4" type="video/mp4"></video>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-art" aria-hidden="true"><div class="disc"><span class="disc-moon"></span><span class="disc-mark">WA</span></div></div>
+      <h1>Transforming Walls Into Art.</h1>
+      <p class="hero-sub">Steel CNC-cut wall art, made to order in Pakistan. __PRODUCT_COUNT__ designs, PKR prices, cash on delivery across Pakistan.</p>
+      <a class="btn big hero-cta" href="#shop">Shop Now</a>
+      <p class="hero-note">Delivery __DELIVERY_FEE__ — free above __FREE_ABOVE__</p>
+    </div>
+  </section>
 
-<main>
-  <!-- New Arrivals, Maishop-style: centred serif heading, 4 cards, View All -->
   <section class="section wrap" id="new">
     <h2 class="section-title">New Arrivals</h2>
     <p class="sec-note">The newest steel designs, just cut.</p>
@@ -47,7 +47,6 @@
     <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
-  <!-- Top Selling = Best 5 -->
   <section class="section wrap" id="bestsellers">
     <h2 class="section-title">Top Selling</h2>
     <p class="sec-note">The pieces people ask for first.</p>
@@ -55,7 +54,6 @@
     <p class="center"><a class="btn outline" href="#shop">View All</a></p>
   </section>
 
-  <!-- Browse by Collection, Maishop-style mosaic -->
   <section class="section wrap" id="collections">
     <div class="browse-panel">
       <h2 class="section-title">Browse by Collection</h2>
@@ -64,15 +62,14 @@
     </div>
   </section>
 
-  <!-- All designs / shop -->
-  <section class="section wrap" id="shop">
+  <section class="section wrap" id="all-designs">
     <h2 class="section-title">All Designs — __PRODUCT_COUNT__</h2>
     <p class="sec-note">Every design, made to order in steel.</p>
     <div class="chips" id="chips">__CHIPS__</div>
     <div class="grid" id="productGrid">__PRODUCT_GRID__</div>
+    <p class="center"><a class="btn outline" href="#shop">Shop with filters</a></p>
   </section>
 
-  <!-- Custom Design (Figma-mix: full shop structure kept) -->
   <section id="custom" class="custom wrap">
     <p class="eyebrow">Custom Design Services</p>
     <h2>Something that exists nowhere else.</h2>
@@ -93,19 +90,93 @@
     </form>
     <p id="customMsg" class="msg"></p>
   </section>
-
-  <!-- Newsletter, Maishop-style: black rounded banner overlapping the footer -->
-  <section class="newsletter wrap" aria-label="Newsletter">
-    <div class="newsletter-in">
-      <h2>Stay up to date about our latest offers</h2>
-      <form id="newsForm">
-        <input name="email" type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
-        <button class="btn btn-light" type="submit">Subscribe to Newsletter</button>
-      </form>
-      <p id="newsMsg" class="msg"></p>
-    </div>
-  </section>
 </main>
+
+<!-- ============ SHOP / CATEGORY VIEW (Figma Category Page) ============ -->
+<main id="view-shop" hidden>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <span id="shopCrumb">Shop</span></nav>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" id="shopTitle">Shop</h1>
+        <p class="page-count" id="shopCount"></p>
+      </div>
+      <label class="sort">Sort
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="popular">Most Popular</option>
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn outline filters-btn" id="filtersBtn" type="button" aria-expanded="false">Filters</button>
+    <div class="shop-layout" id="shopLayout">
+      <aside class="filters" id="filtersPanel" aria-label="Filters">
+        <div class="filters-head"><h2>Filters</h2><button class="link-btn" id="clearFilters" type="button">Clear all</button></div>
+        <div class="filter-group">
+          <h3>Collection</h3>
+          <div id="filterCollections" class="filter-list"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Price</h3>
+          <label class="range-label">Up to <strong id="priceMaxLabel"></strong><input type="range" id="priceMax" min="5000" max="40000" step="500" value="40000"></label>
+          <p class="tiny" id="priceRangeNote"></p>
+        </div>
+        <div class="filter-group">
+          <h3>Finish</h3>
+          <div id="filterFinishes" class="swatches"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Size</h3>
+          <div id="filterSizes" class="pill-row"></div>
+        </div>
+        <button class="btn big apply-btn" id="applyFilters" type="button">Apply Filter</button>
+      </aside>
+      <div class="shop-results">
+        <div class="grid grid-3" id="shopGrid"></div>
+        <p id="shopEmpty" class="sec-note" hidden>No designs match these filters — try clearing them.</p>
+        <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PRODUCT DETAIL VIEW (Figma Product Detail Page) ============ -->
+<main id="view-detail" hidden>
+  <div class="wrap page" id="detailBody"></div>
+</main>
+
+<!-- ============ CART VIEW (Figma Cart Page) ============ -->
+<main id="view-cart" hidden>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <span>Cart</span></nav>
+    <h1 class="page-title">Your Cart</h1>
+    <div id="cartPageBody"></div>
+  </div>
+</main>
+
+<!-- ============ CHECKOUT VIEW (Figma-style, no Figma checkout frame exists) ============ -->
+<main id="view-checkout" hidden>
+  <div class="wrap page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <a href="#cart">Cart</a> <span>/</span> <span>Checkout</span></nav>
+    <h1 class="page-title">Checkout</h1>
+    <div id="checkoutBody"></div>
+  </div>
+</main>
+
+<!-- Newsletter + footer, shared on every page (Figma) -->
+<section class="newsletter wrap" aria-label="Newsletter">
+  <div class="newsletter-in">
+    <h2>Stay up to date about our latest offers</h2>
+    <form id="newsForm">
+      <input name="email" type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
+      <button class="btn btn-light" type="submit">Subscribe to Newsletter</button>
+    </form>
+    <p id="newsMsg" class="msg"></p>
+  </div>
+</section>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -115,10 +186,10 @@
     </div>
     <div class="foot-col">
       <h3>Shop</h3>
-      <p><a href="#new">New Arrivals</a></p>
-      <p><a href="#bestsellers">Top Selling</a></p>
-      <p><a href="#collections">Collections</a></p>
       <p><a href="#shop">All Designs</a></p>
+      <p><a href="#home-new">New Arrivals</a></p>
+      <p><a href="#home-bestsellers">Top Selling</a></p>
+      <p><a href="#home-collections">Collections</a></p>
     </div>
     <div class="foot-col">
       <h3>Help</h3>
@@ -129,7 +200,7 @@
     </div>
     <div class="foot-col">
       <h3>Custom</h3>
-      <p><a href="#custom">Custom Design</a></p>
+      <p><a href="#home-custom">Custom Design</a></p>
       <p>Personalised Names</p>
       <p>Address &amp; House Signs</p>
       <p>Proof before production</p>
@@ -147,17 +218,9 @@
   </div>
 </footer>
 
-<!-- Sticky thumb bar, mobile only -->
 <div class="mobile-bar" aria-label="Quick actions">
   <a class="btn" href="#shop">Shop Now</a>
   <button class="btn btn-light" id="cartBtn2" type="button">Cart (<span id="cartCount2">0</span>)</button>
-</div>
-
-<div class="modal" id="productModal" hidden>
-  <div class="modal-card">
-    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
-    <div id="modalBody"></div>
-  </div>
 </div>
 
 <div class="drawer" id="cartDrawer" hidden>
@@ -166,19 +229,7 @@
     <h2>Your cart</h2>
     <div id="cartItems"></div>
     <p id="cartTotals"></p>
-    <form id="checkoutForm">
-      <input name="name" required placeholder="Your name" autocomplete="name">
-      <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
-      <input name="address" required placeholder="Delivery address" autocomplete="street-address">
-      <input name="city" required placeholder="City" autocomplete="address-level2">
-      <select name="payment" aria-label="Payment method">
-        <option value="cod">Cash on Delivery</option>
-        <option value="bank_transfer">Bank Transfer</option>
-      </select>
-      <textarea name="notes" placeholder="Notes (optional)"></textarea>
-      <button class="btn big" type="submit">Place order</button>
-    </form>
-    <p id="orderMsg" class="msg"></p>
+    <p class="center"><a class="btn big" href="#cart" id="viewCartLink">View Cart</a> <a class="btn big outline" href="#checkout" id="drawerCheckoutLink">Go to Checkout →</a></p>
   </div>
 </div>
 

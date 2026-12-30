@@ -1386,5 +1386,166 @@
   "featured": false,
   "active": true,
   "imageUrl": null
+ },
+ {
+  "id": 32,
+  "title": "Pinecone & Pine Branches",
+  "slug": "pinecone-and-pine-branches",
+  "description": "A detailed pinecone framed by pine branches, cut as a single panel. A quiet forest piece for a living room or study.",
+  "category": "nature",
+  "collections": [
+   "Shop All",
+   "Nature & Landscape",
+   "Trees & Botanical"
+  ],
+  "material": "Mild steel",
+  "thickness": "2 mm",
+  "finishes": [
+   "Powder-coated Black",
+   "Copper"
+  ],
+  "sizes": [
+   {
+    "label": "24\" × 16\"",
+    "price": 7800
+   },
+   {
+    "label": "36\" × 24\"",
+    "price": 11500
+   },
+   {
+    "label": "48\" × 32\"",
+    "price": 16200
+   }
+  ],
+  "leadTimeDays": 5,
+  "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+  "placement": "Living room or study wall.",
+  "motif": "pinecone",
+  "personalised": false,
+  "featured": false,
+  "active": true,
+  "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/pinecone-and-pine-branches.webp"
+ },
+ {
+  "id": 33,
+  "title": "Mountain Lake Panorama",
+  "slug": "mountain-lake-panorama",
+  "description": "Layered ridges, pine trees and a rising sun reflected in a mountain lake, cut as a single wide panel.",
+  "category": "nature",
+  "collections": [
+   "Shop All",
+   "Nature & Landscape",
+   "Living Room Statement Pieces"
+  ],
+  "material": "Mild steel",
+  "thickness": "2 mm",
+  "finishes": [
+   "Powder-coated Black",
+   "Copper",
+   "Brushed Gold"
+  ],
+  "sizes": [
+   {
+    "label": "36\" × 14\"",
+    "price": 8900
+   },
+   {
+    "label": "48\" × 18\"",
+    "price": 12900
+   },
+   {
+    "label": "60\" × 22\"",
+    "price": 17500
+   }
+  ],
+  "leadTimeDays": 5,
+  "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+  "placement": "Above a sofa or bed — wide, low wall.",
+  "motif": "mountains",
+  "personalised": false,
+  "featured": false,
+  "active": true,
+  "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-lake-panorama.webp"
+ },
+ {
+  "id": 34,
+  "title": "Stag Under the Moon",
+  "slug": "stag-under-the-moon",
+  "description": "A stag with great antlers standing among pines under a full moon. A calm, storybook panel for a bedroom or reading corner.",
+  "category": "nature",
+  "collections": [
+   "Shop All",
+   "Nature & Landscape",
+   "Living Room Statement Pieces"
+  ],
+  "material": "Mild steel",
+  "thickness": "2 mm",
+  "finishes": [
+   "Powder-coated Black",
+   "Copper"
+  ],
+  "sizes": [
+   {
+    "label": "24\" × 16\"",
+    "price": 7800
+   },
+   {
+    "label": "36\" × 24\"",
+    "price": 11500
+   },
+   {
+    "label": "48\" × 32\"",
+    "price": 16200
+   }
+  ],
+  "leadTimeDays": 5,
+  "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+  "placement": "Bedroom or reading corner.",
+  "motif": "deer",
+  "personalised": false,
+  "featured": false,
+  "active": true,
+  "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/stag-under-the-moon.webp"
+ },
+ {
+  "id": 35,
+  "title": "Owl on Blossom Branch",
+  "slug": "owl-on-blossom-branch",
+  "description": "A wise owl perched on a blossoming branch, feathers and flowers in fine cut-out detail.",
+  "category": "nature",
+  "collections": [
+   "Shop All",
+   "Nature & Landscape",
+   "Trees & Botanical"
+  ],
+  "material": "Mild steel",
+  "thickness": "2 mm",
+  "finishes": [
+   "Powder-coated Black",
+   "Brushed Gold"
+  ],
+  "sizes": [
+   {
+    "label": "24\" × 16\"",
+    "price": 7800
+   },
+   {
+    "label": "36\" × 24\"",
+    "price": 11500
+   },
+   {
+    "label": "48\" × 32\"",
+    "price": 16200
+   }
+  ],
+  "leadTimeDays": 5,
+  "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+  "placement": "Bedroom, study or hallway.",
+  "motif": "owl",
+  "personalised": false,
+  "featured": false,
+  "active": true,
+  "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/owl-on-blossom-branch.webp"
  }
 ]

@@ -16,7 +16,9 @@ const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Land
 
 function photoHtml(p) {
   if (p.imageUrl) {
-    return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"></div>`;
+    // onerror: if a Supabase photo is not uploaded yet, fall back to the
+    // honest steel placeholder instead of a broken image.
+    return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
   }
   // No confident real photo exists for this product yet: an honest,
   // elegant steel placeholder on a light card — never a fake product photo.
@@ -36,7 +38,7 @@ function card(p) {
     <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din</p>
     <p class="sizes">${sizes}</p>
     <p class="finishes">Finishes: ${finishes}</p>
-    <button class="btn view" data-view="${p.id}">View &amp; add to cart</button>
+    <a class="btn view" href="#product-${esc(p.slug)}">View &amp; add to cart</a>
   </div>
 </article>`;
 }
@@ -52,8 +54,8 @@ const tiles = tileCollections.map((t) => {
   return `<button class="tile${t.wide ? ' tile-wide' : ''}" type="button" data-explore="${esc(t.name)}"><strong>${esc(t.name)}</strong><span>${n} designs</span></button>`;
 }).join('\n');
 
-// New Arrivals: the 3 newest designs (highest ids) + the next most recent.
-const newArrivals = [31, 30, 29, 28]
+// New Arrivals: the 4 newest designs (highest ids).
+const newArrivals = [35, 34, 33, 32]
   .map((id) => products.find((p) => p.id === id))
   .filter(Boolean);
 const newGrid = newArrivals.map(card).join('\n');

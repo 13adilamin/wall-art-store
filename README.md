@@ -17,6 +17,31 @@ checkout, delivery Rs 500, free above Rs 15,000.
   from-prices only.
 - Custom Design ("Something that exists nowhere else"), black newsletter
   banner, light-grey 5-column footer.
+- All other pages follow the Figma SHOP.CO template (layout/style only):
+  hash-routed views — Shop/Category page with a 295px filter sidebar
+  (collection, price up to, finish swatches, size, sort, 12 per page,
+  pagination; the sidebar is a filter drawer on mobile, matching the
+  Figma 390px mobile Frames: detail/cart stack, filters become a drawer),
+  Product Detail page (thumbnails, Choose Finish, Choose Size with real
+  PKR prices, quantity stepper, Add to Cart, Product Details / Delivery
+  & Returns / FAQs tabs, You Might Also Like), Cart page (line items with
+  quantity steppers, Order Summary with subtotal / delivery / total), and
+  a Checkout page in the same style (customer form, COD / Bank Transfer
+  cards, order summary, confirmation with order ref). No Figma checkout
+  frame exists — checkout was designed in the same style. No fake stars,
+  discounts, old prices, reviews or brands anywhere.
+- 35 products (31 + 4 new original nature designs, ids 32–35: Pinecone &
+  Pine Branches, Mountain Lake Panorama, Stag Under the Moon, Owl on
+  Blossom Branch). They are New Arrivals on the home page. Their photos
+  live in `images/<slug>.webp` in this repo and in the Supabase
+  `product-images` bucket; `products.json` points at the Supabase URLs.
+  If a Supabase photo is missing, the card falls back to the steel
+  placeholder instead of a broken image.
+- Hero video: `hero-video.mp4` (11s, 1280x720, our own 4 new designs,
+  slow zoom/fades) plays as the hero background — autoplay, muted, loop,
+  playsinline, preload="metadata", dark overlay so the headline stays
+  readable, `hero-poster.jpg` poster and a CSS-disc fallback if the video
+  fails to load. The Wild Haven video is NOT used anywhere.
 - Mobile-first: designed for 360–430px phones, 1-column cards on small
   phones / 2 on larger phones / 4 on desktop, min 44px tap targets,
   horizontally scrollable filters, full-screen product modal and cart
@@ -31,22 +56,21 @@ checkout, delivery Rs 500, free above Rs 15,000.
 ## How it works
 
 - `products.json` / `settings.json` are the catalogue copied from
-  `workspace/wall-aura-supabase/seed.sql` (31 products, 1 settings row).
+  `workspace/wall-aura-supabase/seed.sql` (35 products, 1 settings row;
+  ids 32–35 are in `workspace/wall-aura-photos/supabase-new-designs.sql`
+  for the live Supabase table).
   `build.js` renders them into `index.html` at build time, so the shop
   opens fast and shows all 31 products even before Supabase is connected.
 - At runtime, `app.js` tries Supabase first (if configured) and re-renders
   from live data. Orders and custom requests POST to Supabase when
   configured; otherwise they are saved on the customer's device and the
   customer is told to confirm by DM/WhatsApp.
-- No product photos yet: all 31 `image_url` values are NULL in the seed
-  (17 photos need re-upload, 14 products have no photo). The shop shows an
+- Photos: 17 of the original 31 products have real photos in Supabase
+  (`product-images` bucket, `image_url` set); the other 14 show an
   elegant steel placeholder (initial + "CNC-cut steel"), never a fake
-  product photo. The workspace photos were inspected on 30 Dec 2026 and
-  none matched a product confidently: the 1–20 JPEGs are unlisted Islamic
-  review designs, the three web-picks are a neon sign / framed poster /
-  floral bulb image, and the Tree of Life wall shot is AI-generated — so
-  none of them is used as a product photo or hero image. The hero visual
-  is CSS-only (steel disc motif), not a photo.
+  product photo. The 4 new designs (32–35) have photos in the same bucket.
+  The hero is our own video (see above), with a CSS-only steel disc
+  motif as its fallback.
 
 ## Environment variables (Vercel > Project > Settings > Environment Variables)
 

@@ -1,5 +1,7 @@
-// Wall Aura shop — reads live data from Supabase when configured,
-// otherwise uses the embedded catalogue (seed.sql, 31 products).
+// Wall Aura shop — hash-routed pages in the Figma SHOP.CO template style.
+// Home stays Maishop-style. Other pages (Shop/Category, Product Detail,
+// Cart, Checkout) follow the Figma template layout, adapted to Wall Aura:
+// no fake stars, discounts, old prices, reviews or brands.
 // Orders / custom requests POST to Supabase when configured; otherwise
 // they are saved on this device and the customer is told to confirm by DM.
 (function () {
@@ -14,6 +16,15 @@
   const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
+  const SIZE_NAMES = ['Small', 'Medium', 'Large', 'XL'];
+  const FINISH_COLOURS = {
+    'Powder-coated Black': '#111111', 'Brushed Gold': '#c9a227', 'Copper': '#b87333',
+    'Stainless Steel': '#c0c0c0', 'Matte White': '#f5f5f4',
+  };
+  const ALL_FINISHES = ['Powder-coated Black', 'Brushed Gold', 'Copper', 'Stainless Steel', 'Matte White'];
+  const ALL_COLLECTIONS = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Living Room Statement Pieces', 'Trees & Botanical', 'Terrace & Outdoor', 'Tall & Narrow — Entryway'];
 
   async function sb(path, opts) {
     const o = opts || {};
@@ -60,130 +71,317 @@
     }
   }
 
+  // ---------- shared bits ----------
+  function photoHtml(p, cls) {
+    if (p.imageUrl) {
+      return `<div class="photo ${cls || ''}"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
+    }
+    return `<div class="photo ${cls || ''}" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
+  }
   function card(p) {
     const sizes = p.sizes.map((s) => esc(s.label) + ' — ' + rs(s.price)).join(' · ');
     const badge = p.collections.includes('Best 5') ? '<span class="badge">★ Best 5</span>' : '';
-    const photo = p.imageUrl
-      ? `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy"></div>`
-      : `<div class="photo" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
     return `<article class="card" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}">
-      ${photo}
+      ${photoHtml(p)}
       <div class="card-body"><h3>${esc(p.title)} ${badge}</h3>
       <p class="desc">${esc(p.description)}</p>
-      <p class="price">from ${rs(Math.min(...p.sizes.map((s) => s.price)))}</p>
+      <p class="price">from ${rs(fromPrice(p))}</p>
       <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din</p>
       <p class="sizes">${sizes}</p>
       <p class="finishes">Finishes: ${esc(p.finishes.join(', '))}</p>
-      <button class="btn view" data-view="${p.id}">View &amp; add to cart</button></div></article>`;
+      <a class="btn view" href="#product-${esc(p.slug)}">View &amp; add to cart</a></div></article>`;
   }
-  function renderAll() {
+  function renderHomeGrids() {
     const best5 = products.filter((p) => p.collections.includes('Best 5'));
-    const newIds = [31, 30, 29, 28];
-    const newGrid = document.getElementById('newGrid');
-    if (newGrid) newGrid.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(card).join('');
+    const newIds = [35, 34, 33, 32];
+    const ng = $('#newGrid');
+    if (ng) ng.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(card).join('');
     $('#best5Grid').innerHTML = best5.map(card).join('');
     $('#productGrid').innerHTML = products.map(card).join('');
-    applyFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
-    applySearch();
+    applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
+    applyHomeSearch();
   }
-  function applySearch() {
-    const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-    document.querySelectorAll('#productGrid .card').forEach((el) => {
-      if (!q) return;
-      const title = (el.querySelector('h3')?.textContent || '').toLowerCase();
-      if (!title.includes(q)) el.style.display = 'none';
-    });
-  }
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) searchInput.addEventListener('input', () => {
-    applyFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
-    applySearch();
-    if (searchInput.value.trim()) document.getElementById('shop').scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  });
-  // Newsletter: local thank-you only (no list exists yet).
-  const newsForm = document.getElementById('newsForm');
-  if (newsForm) newsForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('newsMsg').textContent = 'Thank you — you are subscribed. Wall Aura will share new designs here first.';
-    e.target.reset();
-  });
-  function applyFilter(name) {
+  function applyHomeFilter(name) {
     document.querySelectorAll('#productGrid .card').forEach((el) => {
       const cols = (el.dataset.collections || '').split('|');
       el.style.display = (name === 'Shop All' || cols.includes(name)) ? '' : 'none';
     });
   }
-  document.getElementById('chips').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    document.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
-    b.classList.add('on'); applyFilter(b.dataset.filter);
-  });
-  // Collection tiles + "Explore Living Room Art" filter the showcase.
-  document.body.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-explore]'); if (!b) return;
-    const name = b.dataset.explore;
-    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.filter === name));
-    applyFilter(name);
-    document.getElementById('shop').scrollIntoView?.({ behavior: 'smooth' });
-  });
+  function applyHomeSearch() {
+    const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    if (!q) return;
+    document.querySelectorAll('#productGrid .card').forEach((el) => {
+      const title = (el.querySelector('h3')?.textContent || '').toLowerCase();
+      if (!title.includes(q)) el.style.display = 'none';
+    });
+  }
 
-  // ---- cart ----
+  // ---------- cart ----------
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem('wall-aura-cart') || '[]'); } catch (e) { cart = []; }
   const saveCart = () => localStorage.setItem('wall-aura-cart', JSON.stringify(cart));
   const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
   const cartSubtotal = () => cart.reduce((a, l) => a + l.unitPrice * l.qty, 0);
+  const deliveryFeeFor = (sub) => (sub >= settings.freeDeliveryAbove || sub === 0 ? 0 : settings.deliveryFee);
+  function addToCart(p, size, finish, qty) {
+    const ex = cart.find((l) => l.productId === p.id && l.size === size.label && l.finish === finish);
+    if (ex) ex.qty += qty; else cart.push({ productId: p.id, title: p.title, slug: p.slug, size: size.label, finish, unitPrice: size.price, qty });
+    saveCart(); renderCart();
+  }
   function renderCart() {
     $('#cartCount').textContent = cartCount();
     const c2 = $('#cartCount2'); if (c2) c2.textContent = cartCount();
     const box = $('#cartItems');
+    if (!box) return;
     if (!cart.length) { box.innerHTML = '<p>Your cart is empty.</p>'; $('#cartTotals').textContent = ''; return; }
-    box.innerHTML = cart.map((l, i) => `<div class="cart-line"><span>${esc(l.title)} — ${esc(l.size)} · ${esc(l.finish)} × ${l.qty}</span><span>${rs(l.unitPrice * l.qty)} <button data-rm="${i}">×</button></span></div>`).join('');
+    box.innerHTML = cart.map((l, i) => `<div class="cart-line"><span>${esc(l.title)} — ${esc(l.size)} · ${esc(l.finish)} × ${l.qty}</span><span>${rs(l.unitPrice * l.qty)} <button data-rm="${i}" type="button">×</button></span></div>`).join('');
     const sub = cartSubtotal();
-    const fee = sub >= settings.freeDeliveryAbove ? 0 : settings.deliveryFee;
+    const fee = deliveryFeeFor(sub);
     $('#cartTotals').textContent = `Subtotal ${rs(sub)} · Delivery ${fee === 0 ? 'FREE' : rs(fee)} · Total ${rs(sub + fee)}`;
   }
-  $('#cartItems').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-rm]'); if (!b) return;
-    cart.splice(Number(b.dataset.rm), 1); saveCart(); renderCart();
-  });
-  $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
-  const cb2 = $('#cartBtn2'); if (cb2) cb2.addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
-  $('#cartClose').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
 
-  // ---- product modal ----
-  let sel = null;
-  document.body.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-view]'); if (!b) return;
-    const p = products.find((x) => x.id === Number(b.dataset.view)); if (!p) return;
-    sel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], finish: p.finishes[0] || '' };
-    $('#modalBody').innerHTML = `
-      <h2>${esc(p.title)}</h2><p class="desc">${esc(p.description)}</p>
-      <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din · ${esc(p.placement || '')}</p>
-      <label>Size<br><select id="mSize">${p.sizes.map((s) => `<option value="${s.price}">${esc(s.label)} — ${rs(s.price)}</option>`).join('')}</select></label>
-      <label>Finish<br><select id="mFinish">${p.finishes.map((f) => `<option>${esc(f)}</option>`).join('')}</select></label>
-      <p class="price" id="mPrice"></p>
-      <button class="btn big" id="mAdd">Add to cart</button>`;
-    const upd = () => { sel.size = p.sizes.find((s) => String(s.price) === $('#mSize').value) || p.sizes[0]; $('#mPrice').textContent = rs(sel.size.price); };
-    $('#mSize').addEventListener('change', upd);
-    $('#mFinish').addEventListener('change', () => { sel.finish = $('#mFinish').value; });
-    $('#mSize').value = String(sel.size.price); upd();
-    $('#mAdd').addEventListener('click', () => {
-      cart.push({ productId: p.id, title: p.title, size: sel.size.label, finish: sel.finish, unitPrice: sel.size.price, qty: 1 });
-      saveCart(); renderCart(); $('#productModal').hidden = true;
-      $('#cartDrawer').hidden = false;
+  // ---------- shop / category view ----------
+  const PER_PAGE = 12;
+  const shopState = { collection: 'Shop All', finishes: new Set(), sizes: new Set(), priceMax: 40000, sort: 'popular', page: 1, q: '' };
+  function sizeIndexOf(p, sizeLabel) { return p.sizes.findIndex((s) => s.label === sizeLabel); }
+  function filteredProducts() {
+    let list = products.filter((p) => {
+      if (shopState.collection !== 'Shop All' && !p.collections.includes(shopState.collection)) return false;
+      if (shopState.finishes.size && ![...shopState.finishes].some((f) => p.finishes.includes(f))) return false;
+      if (shopState.sizes.size && ![...shopState.sizes].some((name) => {
+        const idx = SIZE_NAMES.indexOf(name);
+        return idx >= 0 && idx < p.sizes.length;
+      })) return false;
+      if (fromPrice(p) > shopState.priceMax) return false;
+      if (shopState.q && !p.title.toLowerCase().includes(shopState.q)) return false;
+      return true;
     });
-    $('#productModal').hidden = false;
-  });
-  $('#modalClose').addEventListener('click', () => { $('#productModal').hidden = true; });
+    if (shopState.sort === 'price-asc') list = [...list].sort((a, b) => fromPrice(a) - fromPrice(b));
+    else if (shopState.sort === 'price-desc') list = [...list].sort((a, b) => fromPrice(b) - fromPrice(a));
+    else if (shopState.sort === 'name') list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+    else if (shopState.sort === 'newest') list = [...list].sort((a, b) => b.id - a.id);
+    else list = [...list].sort((a, b) => (b.collections.includes('Best 5') - a.collections.includes('Best 5')) || (a.id - b.id));
+    return list;
+  }
+  function renderShopFilters() {
+    $('#filterCollections').innerHTML = ALL_COLLECTIONS.map((c) =>
+      `<button class="filter-item${shopState.collection === c ? ' on' : ''}" type="button" data-collection="${esc(c)}">${esc(c)}</button>`).join('');
+    $('#filterFinishes').innerHTML = ALL_FINISHES.map((f) =>
+      `<button class="swatch${shopState.finishes.has(f) ? ' on' : ''}" type="button" data-finish="${esc(f)}" title="${esc(f)}" aria-label="${esc(f)}"><span style="background:${FINISH_COLOURS[f] || '#999'}"></span>${esc(f)}</button>`).join('');
+    $('#filterSizes').innerHTML = SIZE_NAMES.map((s) =>
+      `<button class="pill${shopState.sizes.has(s) ? ' on' : ''}" type="button" data-size="${esc(s)}">${esc(s)}</button>`).join('');
+    $('#priceMax').value = shopState.priceMax;
+    $('#priceMaxLabel').textContent = rs(shopState.priceMax);
+    const minP = Math.min(...products.map(fromPrice));
+    $('#priceRangeNote').textContent = 'Prices from ' + rs(minP) + ' — showing designs from ' + rs(minP) + ' up to your limit.';
+  }
+  function renderShop() {
+    renderShopFilters();
+    const list = filteredProducts();
+    const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    if (shopState.page > pages) shopState.page = pages;
+    const start = (shopState.page - 1) * PER_PAGE;
+    const pageItems = list.slice(start, start + PER_PAGE);
+    $('#shopTitle').textContent = shopState.collection === 'Shop All' ? 'Shop' : shopState.collection;
+    $('#shopCrumb').textContent = shopState.collection;
+    $('#shopCount').textContent = list.length
+      ? `Showing ${start + 1}–${start + pageItems.length} of ${list.length} products`
+      : 'Showing 0 of 0 products';
+    $('#shopGrid').innerHTML = pageItems.map(card).join('');
+    $('#shopEmpty').hidden = list.length > 0;
+    let pg = '';
+    if (pages > 1) {
+      pg += `<button class="page-btn" type="button" data-page="${shopState.page - 1}" ${shopState.page === 1 ? 'disabled' : ''}>‹ Prev</button>`;
+      for (let i = 1; i <= pages; i++) pg += `<button class="page-btn${i === shopState.page ? ' on' : ''}" type="button" data-page="${i}">${i}</button>`;
+      pg += `<button class="page-btn" type="button" data-page="${shopState.page + 1}" ${shopState.page === pages ? 'disabled' : ''}>Next ›</button>`;
+    }
+    $('#pagination').innerHTML = pg;
+  }
 
-  // ---- checkout ----
-  $('#checkoutForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!cart.length) { $('#orderMsg').textContent = 'Your cart is empty.'; return; }
-    const f = new FormData(e.target);
+  // ---------- product detail view ----------
+  let detailSel = null; // {p, size, finish, qty, thumb}
+  function renderDetail(slug) {
+    const p = products.find((x) => x.slug === slug);
+    const body = $('#detailBody');
+    if (!p) {
+      body.innerHTML = `<nav class="crumbs"><a href="#home">Home</a> <span>/</span> <span>Product not found</span></nav><p class="sec-note">That design is not listed. <a href="#shop">Browse all designs</a>.</p>`;
+      return;
+    }
+    detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], finish: p.finishes[0] || '', qty: 1, thumb: 0 };
+    const primary = p.collections.find((c) => c !== 'Shop All' && c !== 'Best 5') || 'Shop All';
+    const also = products.filter((x) => x.id !== p.id && x.collections.includes(primary));
+    while (also.length < 4) { const next = products.find((x) => x.id !== p.id && !also.includes(x)); if (!next) break; also.push(next); }
+    body.innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <a href="#shop">Shop</a> <span>/</span> <a href="#collection-${slugify(primary)}">${esc(primary)}</a> <span>/</span> <span>${esc(p.title)}</span></nav>
+    <div class="buy-box">
+      <div class="buy-media">
+        <div class="thumbs" id="detailThumbs">
+          <button type="button" class="thumb on" data-thumb="0" aria-label="Product image">${photoThumb(p)}</button>
+          <button type="button" class="thumb" data-thumb="1" aria-label="Finish detail"><span class="thumb-finish" style="background:${FINISH_COLOURS[p.finishes[0]] || '#111'}"></span><small>Finish</small></button>
+          <button type="button" class="thumb" data-thumb="2" aria-label="Size guide"><span class="thumb-size">↔</span><small>Sizes</small></button>
+        </div>
+        <div class="main-photo" id="detailMain">${detailMainHtml(p, 0)}</div>
+      </div>
+      <div class="buy-info">
+        <h1 class="detail-title">${esc(p.title.toUpperCase())}</h1>
+        <p class="price detail-price" id="detailPrice">${rs(detailSel.size.price)}</p>
+        <p class="desc">${esc(p.description)}</p>
+        <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din to make · ${esc(p.placement || '')}</p>
+        <div class="opt-group"><h3>Choose Finish</h3><div class="pill-row" id="detailFinishes">
+          ${p.finishes.map((f) => `<button class="pill finish-pill${f === detailSel.finish ? ' on' : ''}" type="button" data-finish="${esc(f)}"><span class="dot" style="background:${FINISH_COLOURS[f] || '#999'}"></span>${esc(f)}</button>`).join('')}
+        </div></div>
+        <div class="opt-group"><h3>Choose Size</h3><div class="pill-row" id="detailSizes">
+          ${p.sizes.map((s) => `<button class="pill size-pill${s.label === detailSel.size.label ? ' on' : ''}" type="button" data-size="${esc(s.label)}">${esc(s.label)} — ${rs(s.price)}</button>`).join('')}
+        </div></div>
+        <div class="buy-actions">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button><span id="qtyVal">1</span><button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn big buy-btn" type="button" id="detailAdd">Add to Cart</button>
+        </div>
+        <p class="tiny">Made to order in Pakistan · Cash on Delivery · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" type="button" data-tab="details" role="tab">Product Details</button>
+      <button class="tab" type="button" data-tab="delivery" role="tab">Delivery &amp; Returns</button>
+      <button class="tab" type="button" data-tab="faq" role="tab">FAQs</button>
+    </div>
+    <div class="tab-panel" id="tab-details">
+      <p><strong>Material:</strong> ${esc(p.material)} · <strong>Thickness:</strong> ${esc(p.thickness)}</p>
+      <p><strong>Mounting:</strong> ${esc(p.mounting || 'Hardware included.')}</p>
+      <p><strong>Where it works:</strong> ${esc(p.placement || '')}</p>
+      <p><strong>Lead time:</strong> ${p.leadTimeDays} din — every piece is cut to order, never from a shelf.</p>
+      <p><strong>Finishes:</strong> ${esc(p.finishes.join(', '))}</p>
+    </div>
+    <div class="tab-panel" id="tab-delivery" hidden>
+      <p><strong>Delivery:</strong> ${rs(settings.deliveryFee)} across Pakistan, free above ${rs(settings.freeDeliveryAbove)}. Your piece is made to order in ${p.leadTimeDays} din, then dispatched.</p>
+      <p><strong>Payment:</strong> Cash on Delivery, or bank transfer (details shared after you place the order).</p>
+      <p><strong>Returns:</strong> every piece is made to order for you, so please check the size and finish before ordering. If a piece arrives damaged, tell Wall Aura with photos and it will be remade.</p>
+    </div>
+    <div class="tab-panel" id="tab-faq" hidden>
+      <p><strong>Can I get a different size?</strong> Yes — pick the closest size above, or send a custom request with the size you need.</p>
+      <p><strong>Do you share a proof first?</strong> For custom and personalised pieces, yes — production starts only after you approve the proof.</p>
+      <p><strong>How does it hang?</strong> ${esc(p.mounting || 'Hardware included.')}</p>
+      <p><strong>No reviews yet.</strong> Wall Aura has no customer reviews for this piece yet.</p>
+    </div>
+    <section class="section"><h2 class="section-title">You Might Also Like</h2><div class="grid grid-4">${also.slice(0, 4).map(card).join('')}</div></section>`;
+    wireDetail();
+  }
+  function photoThumb(p) {
+    if (p.imageUrl) return `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}">`;
+    return `<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span>`;
+  }
+  function detailMainHtml(p, thumb) {
+    if (thumb === 0) return photoHtml(p, 'main');
+    if (thumb === 1) return `<div class="photo main"><span>${esc(p.finishes[0] ? p.finishes[0].slice(0, 1) : 'S')}</span><small>${esc(p.finishes.join(' · '))}</small></div>`;
+    return `<div class="photo main"><span>↔</span><small>${esc(p.sizes.map((s) => s.label).join(' · '))}</small></div>`;
+  }
+  function wireDetail() {
+    const p = detailSel.p;
+    document.querySelectorAll('#detailThumbs .thumb').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#detailThumbs .thumb').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      detailSel.thumb = Number(b.dataset.thumb);
+      $('#detailMain').innerHTML = detailMainHtml(p, detailSel.thumb);
+    }));
+    document.querySelectorAll('#detailFinishes .finish-pill').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#detailFinishes .finish-pill').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); detailSel.finish = b.dataset.finish;
+    }));
+    document.querySelectorAll('#detailSizes .size-pill').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#detailSizes .size-pill').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      detailSel.size = p.sizes.find((s) => s.label === b.dataset.size) || p.sizes[0];
+      $('#detailPrice').textContent = rs(detailSel.size.price);
+    }));
+    $('#qtyMinus').addEventListener('click', () => { detailSel.qty = Math.max(1, detailSel.qty - 1); $('#qtyVal').textContent = detailSel.qty; });
+    $('#qtyPlus').addEventListener('click', () => { detailSel.qty = Math.min(9, detailSel.qty + 1); $('#qtyVal').textContent = detailSel.qty; });
+    $('#detailAdd').addEventListener('click', () => {
+      addToCart(p, detailSel.size, detailSel.finish, detailSel.qty);
+      location.hash = '#cart';
+    });
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      ['details', 'delivery', 'faq'].forEach((t) => { $('#tab-' + t).hidden = t !== b.dataset.tab; });
+    }));
+  }
+
+  // ---------- cart page ----------
+  function summaryHtml(sub, fee) {
+    return `<div class="summary">
+      <h2>Order Summary</h2>
+      <p><span>Subtotal</span><strong>${rs(sub)}</strong></p>
+      <p><span>Delivery Fee</span><strong>${fee === 0 ? 'FREE' : rs(fee)}</strong></p>
+      <hr>
+      <p class="total"><span>Total</span><strong>${rs(sub + fee)}</strong></p>
+      <p class="tiny">Cash on Delivery · Bank Transfer · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
+    </div>`;
+  }
+  function renderCartPage() {
+    const body = $('#cartPageBody');
+    if (!cart.length) {
+      body.innerHTML = `<p class="sec-note">Your cart is empty.</p><p class="center"><a class="btn big" href="#shop">Continue Shopping</a></p>`;
+      return;
+    }
     const sub = cartSubtotal();
-    const fee = sub >= settings.freeDeliveryAbove ? 0 : settings.deliveryFee;
+    const fee = deliveryFeeFor(sub);
+    body.innerHTML = `<div class="cart-layout">
+      <div class="cart-items">${cart.map((l, i) => {
+        const p = products.find((x) => x.id === l.productId);
+        return `<div class="cart-item">
+          <a class="cart-thumb" href="#product-${esc(l.slug || (p && p.slug) || '')}">${p ? photoThumb(p) : '<span>·</span>'}</a>
+          <div class="cart-item-info"><h3>${esc(l.title)}</h3><p class="meta">${esc(l.size)} · ${esc(l.finish)}</p>
+          <div class="qty small"><button type="button" data-qty="${i}|-1" aria-label="Decrease quantity">−</button><span>${l.qty}</span><button type="button" data-qty="${i}|1" aria-label="Increase quantity">+</button></div></div>
+          <div class="cart-item-right"><strong>${rs(l.unitPrice * l.qty)}</strong><button class="bin" type="button" data-rm="${i}" aria-label="Remove ${esc(l.title)}">🗑</button></div>
+        </div>`;
+      }).join('')}</div>
+      <div class="cart-summary">${summaryHtml(sub, fee)}
+        <a class="btn big full" href="#checkout">Go to Checkout →</a>
+        <p class="center"><a href="#shop">Continue Shopping</a></p>
+      </div>
+    </div>`;
+  }
+
+  // ---------- checkout page ----------
+  let lastOrderRef = '';
+  function renderCheckout() {
+    const body = $('#checkoutBody');
+    if (lastOrderRef) {
+      body.innerHTML = `<div class="confirm"><h2>Thank you — your order is placed.</h2><p>Order ref: <strong>${esc(lastOrderRef)}</strong></p><p>Wall Aura will confirm on WhatsApp. Cash on Delivery or bank transfer, as you chose.</p><p class="center"><a class="btn big" href="#shop">Continue Shopping</a></p></div>`;
+      return;
+    }
+    if (!cart.length) {
+      body.innerHTML = `<p class="sec-note">Your cart is empty — add a design first.</p><p class="center"><a class="btn big" href="#shop">Shop Designs</a></p>`;
+      return;
+    }
+    const sub = cartSubtotal();
+    const fee = deliveryFeeFor(sub);
+    body.innerHTML = `<div class="checkout-layout">
+      <form id="checkoutForm" class="checkout-form">
+        <h2>Your details</h2>
+        <input name="name" required placeholder="Your name" autocomplete="name">
+        <input name="phone" required placeholder="Phone / WhatsApp" autocomplete="tel" inputmode="tel">
+        <input name="address" required placeholder="Delivery address" autocomplete="street-address">
+        <input name="city" required placeholder="City" autocomplete="address-level2">
+        <h2>Payment method</h2>
+        <label class="pay-card"><input type="radio" name="payment" value="cod" checked><span><strong>Cash on Delivery</strong><small>Pay when your piece arrives.</small></span></label>
+        <label class="pay-card"><input type="radio" name="payment" value="bank_transfer"><span><strong>Bank Transfer</strong><small>Details shared after you place the order.</small></span></label>
+        <textarea name="notes" placeholder="Notes (optional)"></textarea>
+        <button class="btn big full" type="submit">Place Order</button>
+        <p id="orderMsg" class="msg"></p>
+      </form>
+      <div class="cart-summary">${summaryHtml(sub, fee)}
+        <div class="summary-items">${cart.map((l) => `<p><span>${esc(l.title)} × ${l.qty}</span><strong>${rs(l.unitPrice * l.qty)}</strong></p>`).join('')}</div>
+      </div>
+    </div>`;
+  }
+  async function placeOrder(form) {
+    if (!cart.length) return;
+    const f = new FormData(form);
+    const sub = cartSubtotal();
+    const fee = deliveryFeeFor(sub);
     const order = {
       customer_name: f.get('name'), customer_phone: f.get('phone'),
       customer_address: f.get('address'), customer_city: f.get('city'),
@@ -191,54 +389,176 @@
       subtotal: sub, delivery_fee: fee, total: sub + fee,
       payment_method: f.get('payment'), notes: f.get('notes') || '',
     };
-    $('#orderMsg').textContent = 'Placing your order…';
+    const msg = $('#orderMsg'); if (msg) msg.textContent = 'Placing your order…';
     if (supabase) {
       try {
         const saved = await sb('orders', { method: 'POST', body: JSON.stringify(order), headers: { Prefer: 'return=representation' } });
-        const num = (saved && saved[0] && saved[0].order_number) || 'saved';
-        cart = []; saveCart(); renderCart();
-        $('#orderMsg').textContent = 'Order placed — ' + num + '. Wall Aura will confirm on WhatsApp. Thank you!';
+        lastOrderRef = (saved && saved[0] && saved[0].order_number) || 'saved';
+        cart = []; saveCart(); renderCart(); renderCheckout(); window.scrollTo(0, 0);
         return;
       } catch (err) {
-        $('#orderMsg').textContent = 'Could not save the order online (' + err.message + '). Please DM / WhatsApp Wall Aura with your cart instead.';
+        if (msg) msg.textContent = 'Could not save the order online (' + err.message + '). Please DM / WhatsApp Wall Aura with your cart instead.';
         return;
       }
     }
-    const ref = 'WA-LOCAL-' + Date.now().toString().slice(-6);
+    lastOrderRef = 'WA-LOCAL-' + Date.now().toString().slice(-6);
     const saved = JSON.parse(localStorage.getItem('wall-aura-orders') || '[]');
-    saved.push(Object.assign({ ref, at: new Date().toISOString() }, order));
+    saved.push(Object.assign({ ref: lastOrderRef, at: new Date().toISOString() }, order));
     localStorage.setItem('wall-aura-orders', JSON.stringify(saved));
-    cart = []; saveCart(); renderCart();
-    $('#orderMsg').textContent = 'Order noted — ref ' + ref + '. Online order saving is not connected yet, so please DM / WhatsApp Wall Aura with this ref to confirm.';
-  });
+    cart = []; saveCart(); renderCart(); renderCheckout(); window.scrollTo(0, 0);
+  }
 
-  // ---- custom request ----
-  $('#customForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const req = {
-      customer_name: f.get('name'), customer_phone: f.get('phone'),
-      category: f.get('category'), concept: f.get('concept'),
-      dimensions: f.get('dimensions') || '', placement: f.get('placement') || '',
-    };
-    $('#customMsg').textContent = 'Sending…';
-    if (supabase) {
-      try {
-        const saved = await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=representation' } });
-        const num = (saved && saved[0] && saved[0].request_number) || 'saved';
-        $('#customMsg').textContent = 'Request sent — ' + num + '. Wall Aura will reply with a proof and a quote.';
-        e.target.reset(); return;
-      } catch (err) {
-        $('#customMsg').textContent = 'Could not send online (' + err.message + '). Please DM / WhatsApp Wall Aura instead.';
-        return;
-      }
+  // ---------- router ----------
+  const VIEWS = { home: 'view-home', shop: 'view-shop', detail: 'view-detail', cart: 'view-cart', checkout: 'view-checkout' };
+  function showView(name) {
+    Object.entries(VIEWS).forEach(([k, id]) => { document.getElementById(id).hidden = k !== name; });
+    $('#cartDrawer').hidden = true;
+  }
+  function route() {
+    const hash = location.hash || '#home';
+    if (hash.startsWith('#product-')) {
+      showView('detail'); renderDetail(decodeURIComponent(hash.slice(9))); document.title = 'Wall Aura — Product';
+      window.scrollTo(0, 0); return;
     }
-    $('#customMsg').textContent = 'Request noted on this device — online saving is not connected yet, so please DM / WhatsApp Wall Aura with your idea to confirm.';
+    if (hash === '#cart') { showView('cart'); renderCartPage(); window.scrollTo(0, 0); return; }
+    if (hash === '#checkout') { showView('checkout'); renderCheckout(); window.scrollTo(0, 0); return; }
+    if (hash === '#shop' || hash.startsWith('#collection-')) {
+      if (hash.startsWith('#collection-')) {
+        const slug = decodeURIComponent(hash.slice(12));
+        const found = ALL_COLLECTIONS.find((c) => slugify(c) === slug);
+        shopState.collection = found || 'Shop All';
+      } else if (hash === '#shop') { shopState.collection = 'Shop All'; }
+      shopState.page = 1;
+      showView('shop'); renderShop(); window.scrollTo(0, 0); return;
+    }
+    // Home (including in-page anchors #home-new, #home-bestsellers, #home-collections, #home-custom)
+    showView('home');
+    const anchor = hash.startsWith('#home-') ? hash.slice(6) : (hash === '#home' || hash === '#top' ? null : hash.slice(1));
+    if (anchor) {
+      const el = document.getElementById(anchor);
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 50);
+    } else if (hash === '#home' || hash === '' || hash === '#top') {
+      window.scrollTo(0, 0);
+    }
+  }
+  function renderAll() {
+    renderHomeGrids();
+    const hash = location.hash || '#home';
+    if (hash.startsWith('#product-')) renderDetail(decodeURIComponent(hash.slice(9)));
+    else if (hash === '#cart') renderCartPage();
+    else if (hash === '#checkout') renderCheckout();
+    else if (hash === '#shop' || hash.startsWith('#collection-')) renderShop();
+    renderCart();
+  }
+
+  // ---------- static wiring ----------
+  document.getElementById('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
+    b.classList.add('on'); applyHomeFilter(b.dataset.filter);
+  });
+  document.body.addEventListener('click', (e) => {
+    const ex = e.target.closest('[data-explore]'); if (ex) { location.hash = '#collection-' + slugify(ex.dataset.explore); return; }
+    const rm = e.target.closest('[data-rm]'); if (rm) { cart.splice(Number(rm.dataset.rm), 1); saveCart(); renderCart(); renderCartPage(); return; }
+    const q = e.target.closest('[data-qty]');
+    if (q) {
+      const [i, d] = q.dataset.qty.split('|').map(Number);
+      cart[i].qty = Math.max(1, Math.min(9, cart[i].qty + d));
+      saveCart(); renderCart(); renderCartPage(); return;
+    }
+    const pg = e.target.closest('[data-page]'); if (pg && !pg.disabled) { shopState.page = Number(pg.dataset.page); renderShop(); return; }
+    // Shop-filter controls only — the detail page reuses data-size /
+    // data-finish attributes for its own pills, so scope to the panel.
+    const inFilters = !!e.target.closest('#filtersPanel');
+    const col = inFilters && e.target.closest('[data-collection]'); if (col) { shopState.collection = col.dataset.collection; shopState.page = 1; renderShop(); return; }
+    const fin = inFilters && e.target.closest('[data-finish]'); if (fin) {
+      const f = fin.dataset.finish;
+      shopState.finishes.has(f) ? shopState.finishes.delete(f) : shopState.finishes.add(f);
+      shopState.page = 1; renderShop(); return;
+    }
+    const sz = inFilters && e.target.closest('[data-size]'); if (sz) {
+      const s = sz.dataset.size;
+      shopState.sizes.has(s) ? shopState.sizes.delete(s) : shopState.sizes.add(s);
+      shopState.page = 1; renderShop(); return;
+    }
+  });
+  $('#sortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; shopState.page = 1; renderShop(); });
+  $('#priceMax').addEventListener('input', (e) => { $('#priceMaxLabel').textContent = rs(Number(e.target.value)); });
+  $('#priceMax').addEventListener('change', (e) => { shopState.priceMax = Number(e.target.value); shopState.page = 1; renderShop(); });
+  $('#clearFilters').addEventListener('click', () => {
+    shopState.collection = 'Shop All'; shopState.finishes.clear(); shopState.sizes.clear();
+    shopState.priceMax = 40000; shopState.sort = 'popular'; shopState.page = 1; shopState.q = '';
+    $('#sortSelect').value = 'popular'; renderShop();
+  });
+  $('#applyFilters').addEventListener('click', () => { renderShop(); $('#shopLayout').classList.remove('filters-open'); $('#filtersBtn').setAttribute('aria-expanded', 'false'); });
+  $('#filtersBtn').addEventListener('click', () => {
+    const open = $('#shopLayout').classList.toggle('filters-open');
+    $('#filtersBtn').setAttribute('aria-expanded', String(open));
+  });
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    shopState.q = q; shopState.page = 1;
+    if (q) { if (!location.hash.startsWith('#shop') && !location.hash.startsWith('#collection-')) location.hash = '#shop'; else renderShop(); }
+    applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
+    applyHomeSearch();
+  });
+  const newsForm = document.getElementById('newsForm');
+  if (newsForm) newsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('newsMsg').textContent = 'Thank you — you are subscribed. Wall Aura will share new designs here first.';
+    e.target.reset();
+  });
+  // Note: [data-rm] removal is handled once by the delegated body
+  // click handler above (which also refreshes the cart page); no
+  // separate #cartItems listener, or items would be removed twice.
+  $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
+  const cb2 = $('#cartBtn2'); if (cb2) cb2.addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
+  $('#cartClose').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
+  $('#viewCartLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
+  $('#drawerCheckoutLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
+
+  // Forms: custom (static) and checkout (rendered dynamically) — delegate submit.
+  document.addEventListener('submit', async (e) => {
+    if (e.target.id === 'checkoutForm') { e.preventDefault(); await placeOrder(e.target); return; }
+    if (e.target.id === 'customForm') {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const req = {
+        customer_name: f.get('name'), customer_phone: f.get('phone'),
+        category: f.get('category'), concept: f.get('concept'),
+        dimensions: f.get('dimensions') || '', placement: f.get('placement') || '',
+      };
+      $('#customMsg').textContent = 'Sending…';
+      if (supabase) {
+        try {
+          const saved = await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=representation' } });
+          const num = (saved && saved[0] && saved[0].request_number) || 'saved';
+          $('#customMsg').textContent = 'Request sent — ' + num + '. Wall Aura will reply with a proof and a quote.';
+          e.target.reset(); return;
+        } catch (err) {
+          $('#customMsg').textContent = 'Could not send online (' + err.message + '). Please DM / WhatsApp Wall Aura instead.';
+          return;
+        }
+      }
+      $('#customMsg').textContent = 'Request noted on this device — online saving is not connected yet, so please DM / WhatsApp Wall Aura with your idea to confirm.';
+    }
   });
 
+  // Hero video fallback: if our own video cannot load, show the CSS disc hero.
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    const noVideo = () => { const h = document.querySelector('.hero'); if (h) h.classList.add('hero-no-video'); };
+    heroVideo.addEventListener('error', noVideo);
+    const src = heroVideo.querySelector('source'); if (src) src.addEventListener('error', noVideo);
+    setTimeout(() => { if (heroVideo.readyState < 2 && heroVideo.networkState === 3) noVideo(); }, 4000);
+  }
+  window.addEventListener('hashchange', route);
   $('#dataSource').textContent = supabase
     ? 'Live data: Supabase — ' + products.length + ' designs.'
     : 'Catalogue: seed data (31 designs) — prices are the store prices.';
+  renderHomeGrids();
   renderCart();
+  route();
   loadLive();
 })();
