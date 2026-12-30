@@ -98,7 +98,7 @@ const tiles = tileCollections.map((t) => {
 }).join('\n');
 
 // New Arrivals: the 4 newest designs (highest ids).
-const newArrivals = [83, 82, 81, 80]
+const newArrivals = [35, 34, 33, 32]
   .map((id) => products.find((p) => p.id === id))
   .filter(Boolean);
 const newGrid = newArrivals.map(homeCard).join('\n');
