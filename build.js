@@ -59,6 +59,25 @@ function homeCard(p) {
 </article>`;
 }
 
+const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Circle category row under the hero — Wall Aura's own collections only,
+// each circle a real photo of a product from that collection.
+const circleCollections = [
+  { name: 'Islamic Calligraphy', rep: 1 }, // Bismillah Calligraphy Panel
+  { name: 'Nature & Landscape', rep: 6 }, // Mountain Ridge Panorama
+  { name: 'Trees & Botanical', rep: 7 }, // Tree of Life
+  { name: 'Abstract & Modern', rep: 3 }, // Arabesque Star Lattice
+  { name: 'Anime, Gaming & Pop Culture', rep: 13 }, // Samurai Circle
+  { name: 'Motivational & Office', rep: 5 }, // City Skyline Silhouette
+  { name: 'Living Room Statement Pieces', rep: 34 }, // Stag Under the Moon
+];
+const circles = circleCollections.map((t) => {
+  const p = products.find((x) => x.id === t.rep);
+  const img = p && p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(t.name)}" loading="lazy">` : '';
+  return `<a class="cat-circle" href="#collection-${slugify(t.name)}"><span class="cat-circle-photo">${img}</span><span class="cat-circle-name">${esc(t.name)}</span></a>`;
+}).join('\n');
+
 const tileCollections = [
   { name: 'Islamic Calligraphy', wide: true },
   { name: 'Nature & Landscape', wide: false },
@@ -67,7 +86,12 @@ const tileCollections = [
 ];
 const tiles = tileCollections.map((t) => {
   const n = products.filter((p) => p.collections.includes(t.name)).length;
-  return `<button class="tile${t.wide ? ' tile-wide' : ''}" type="button" data-explore="${esc(t.name)}"><strong>${esc(t.name)}</strong><span>${n} designs</span></button>`;
+  // Same representative photo as the circle row where it fits.
+  const circleRep = circleCollections.find((c) => c.name === t.name);
+  const rep = (circleRep && products.find((p) => p.id === circleRep.rep)) ||
+    products.find((p) => p.collections.includes(t.name) && p.imageUrl);
+  const img = rep ? `<img class="tile-photo" src="${esc(rep.imageUrl)}" alt="" loading="lazy">` : '';
+  return `<button class="tile${t.wide ? ' tile-wide' : ''}" type="button" data-explore="${esc(t.name)}">${img}<strong>${esc(t.name)}</strong><span>${n} designs</span></button>`;
 }).join('\n');
 
 // New Arrivals: the 4 newest designs (highest ids).
@@ -94,6 +118,7 @@ html = html
   .replaceAll('__FREE_ABOVE__', rs(settings.freeDeliveryAbove))
   .replaceAll('__PRODUCT_COUNT__', String(products.length))
   .replaceAll('__CHIPS__', chips)
+  .replaceAll('__CIRCLE_CATEGORIES__', circles)
   .replaceAll('__COLLECTION_TILES__', tiles)
   .replaceAll('__NEW_GRID__', newGrid)
   .replaceAll('__BEST5_GRID__', best5grid)
