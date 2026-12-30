@@ -131,7 +131,16 @@
       <textarea name="concept" required placeholder="Your idea — what should it say or show?"></textarea>
       <input name="dimensions" placeholder="Size (e.g. 36 x 24 in)">
       <input name="placement" placeholder="Where will it hang?">
-      <button class="btn big" type="submit">Send custom request</button>
+      <div class="custom-upload">
+        <label class="custom-upload-label" for="customImages">Add your picture <span class="optional">(optional)</span></label>
+        <p class="custom-upload-hint">Your own photo or design idea — JPG, PNG or WebP, up to 3 pictures, max 5MB each.</p>
+        <label class="custom-upload-btn" for="customImages">＋ Add pictures</label>
+        <input id="customImages" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="custom-previews" id="customPreviews" aria-live="polite"></div>
+        <p class="custom-upload-msg tiny" id="customUploadMsg" hidden></p>
+      </div>
+      <button class="btn big" type="submit" id="customSubmit">Send custom request</button>
+      <button class="btn outline" type="button" id="customSendWithout" hidden>Send without pictures →</button>
     </form>
     <p id="customMsg" class="msg"></p>
   </section>

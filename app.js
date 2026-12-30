@@ -45,7 +45,10 @@
         o.headers || {}
       ),
     });
-    if (!r.ok) throw new Error('Supabase ' + r.status);
+    if (!r.ok) {
+      const t = await r.text();
+      throw new Error('Supabase ' + r.status + (t ? ': ' + t.slice(0, 300) : ''));
+    }
     // return=minimal POSTs answer 201 with an empty body — no JSON to parse.
     const text = await r.text();
     return text ? JSON.parse(text) : null;
@@ -599,6 +602,79 @@
   $('#viewCartLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
   $('#drawerCheckoutLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
 
+  // Custom Design picture upload (optional): up to 3 images, JPG/PNG/WebP,
+  // max 5MB each. Pictures go to the public `custom-requests` Storage
+  // bucket and their URLs are saved on the custom request
+  // (reference_image_urls; reference_image_url keeps the first one, which
+  // the Manager view already shows). Upload needs the bucket + an anon
+  // insert policy in Supabase (see custom-requests-images.sql) — until
+  // that is in place the upload fails and the customer can still send the
+  // request without pictures; the request itself never breaks.
+  const CUSTOM_IMG = { bucket: 'custom-requests', maxFiles: 3, maxBytes: 5 * 1024 * 1024, types: ['image/jpeg', 'image/png', 'image/webp'] };
+  let customFiles = [];
+  let customSendWithoutImages = false;
+
+  function renderCustomPreviews() {
+    const box = $('#customPreviews'); if (!box) return;
+    box.innerHTML = '';
+    customFiles.forEach((file, i) => {
+      const d = document.createElement('span');
+      d.className = 'custom-preview';
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + file.name);
+      rm.textContent = '×';
+      rm.addEventListener('click', () => { customFiles.splice(i, 1); renderCustomPreviews(); });
+      d.appendChild(img); d.appendChild(rm);
+      box.appendChild(d);
+    });
+  }
+
+  function customUploadNote(msg) {
+    const el = $('#customUploadMsg'); if (!el) return;
+    el.hidden = !msg; el.textContent = msg || '';
+  }
+
+  function addCustomFiles(list) {
+    const notes = [];
+    for (const file of list) {
+      if (!CUSTOM_IMG.types.includes(file.type)) { notes.push(file.name + ': only JPG, PNG or WebP.'); continue; }
+      if (file.size > CUSTOM_IMG.maxBytes) { notes.push(file.name + ': bigger than 5MB.'); continue; }
+      if (customFiles.length >= CUSTOM_IMG.maxFiles) { notes.push('Only 3 pictures — the rest were skipped.'); break; }
+      customFiles.push(file);
+    }
+    customSendWithoutImages = false;
+    const sw = $('#customSendWithout'); if (sw) sw.hidden = true;
+    customUploadNote(notes.join(' '));
+    renderCustomPreviews();
+  }
+
+  async function uploadCustomImages(ref) {
+    const urls = [];
+    for (let i = 0; i < customFiles.length; i++) {
+      const file = customFiles[i];
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const path = ref + '/' + Date.now() + '-' + (i + 1) + '.' + ext;
+      const r = await fetch(supabase.url + '/storage/v1/object/' + CUSTOM_IMG.bucket + '/' + path, {
+        method: 'POST',
+        headers: { apikey: supabase.key, Authorization: 'Bearer ' + supabase.key, 'Content-Type': file.type || 'image/jpeg' },
+        body: file,
+      });
+      if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('Supabase ' + r.status + (t ? ': ' + t.slice(0, 200) : '')); }
+      urls.push(supabase.url + '/storage/v1/object/public/' + CUSTOM_IMG.bucket + '/' + path);
+    }
+    return urls;
+  }
+
+  // Custom Design picture picker.
+  const customImagesInput = $('#customImages');
+  if (customImagesInput) customImagesInput.addEventListener('change', () => { addCustomFiles(customImagesInput.files); customImagesInput.value = ''; });
+  const customSendWithoutBtn = $('#customSendWithout');
+  if (customSendWithoutBtn) customSendWithoutBtn.addEventListener('click', () => { customSendWithoutImages = true; customSendWithoutBtn.hidden = true; $('#customForm').requestSubmit(); });
+
   // Forms: custom (static) and checkout (rendered dynamically) — delegate submit.
   document.addEventListener('submit', async (e) => {
     if (e.target.id === 'checkoutForm') { e.preventDefault(); await placeOrder(e.target); return; }
@@ -610,6 +686,8 @@
         category: f.get('category'), concept: f.get('concept'),
         dimensions: f.get('dimensions') || '', placement: f.get('placement') || '',
       };
+      const submitBtn = $('#customSubmit');
+      if (submitBtn) submitBtn.disabled = true;
       $('#customMsg').textContent = 'Sending…';
       if (supabase) {
         try {
@@ -617,15 +695,44 @@
           // read them back, so return=representation fails with 401.
           // Generate the request number here and use return=minimal.
           req.request_number = genRef('CR');
-          await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=minimal' } });
+          if (!customSendWithoutImages && customFiles.length) {
+            $('#customMsg').textContent = 'Uploading your picture(s)…';
+            let imageUrls = [];
+            try {
+              imageUrls = await uploadCustomImages(req.request_number);
+            } catch (upErr) {
+              // Pictures failed, but the request itself must still be
+              // sendable: let the customer retry, or send without pictures.
+              $('#customMsg').textContent = 'Your picture could not be uploaded (' + upErr.message + '). You can tap Send again to retry, or send the request without pictures.';
+              $('#customSendWithout').hidden = false;
+              if (submitBtn) submitBtn.disabled = false;
+              return;
+            }
+            if (imageUrls.length) { req.reference_image_url = imageUrls[0]; req.reference_image_urls = imageUrls; }
+          }
+          try {
+            await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=minimal' } });
+          } catch (insErr) {
+            // reference_image_urls is new — if the database does not have
+            // the column yet, retry with just the first picture URL.
+            if (req.reference_image_urls && String(insErr.message).includes('reference_image_urls')) {
+              delete req.reference_image_urls;
+              await sb('custom_requests', { method: 'POST', body: JSON.stringify(req), headers: { Prefer: 'return=minimal' } });
+            } else throw insErr;
+          }
           $('#customMsg').textContent = 'Request sent — ' + req.request_number + '. Wall Aura will reply with a proof and a quote.';
-          e.target.reset(); return;
+          e.target.reset(); customFiles = []; renderCustomPreviews(); customUploadNote(''); customSendWithoutImages = false;
+          const sw = $('#customSendWithout'); if (sw) sw.hidden = true;
+          if (submitBtn) submitBtn.disabled = false;
+          return;
         } catch (err) {
           $('#customMsg').textContent = 'Could not send online (' + err.message + '). Please DM / WhatsApp Wall Aura instead.';
+          if (submitBtn) submitBtn.disabled = false;
           return;
         }
       }
       $('#customMsg').textContent = 'Request noted on this device — online saving is not connected yet, so please DM / WhatsApp Wall Aura with your idea to confirm.';
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 
