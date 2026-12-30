@@ -6,7 +6,7 @@
 // they are saved on this device and the customer is told to confirm by DM.
 (function () {
   const embedded = JSON.parse(document.getElementById('embedded-data').textContent);
-  let products = embedded.products;
+  let products = embedded.products.filter((p) => p.active !== false);
   let settings = embedded.settings;
   let supabase = null;
   const cfg = window.WALL_AURA_CONFIG || {};
@@ -104,6 +104,54 @@
     }
   }
 
+
+  // ---------- Home Page Editor (Manager homepage.json) ----------
+  // The Manager's Home Page Editor publishes a layout to Supabase
+  // Storage (wall-aura-media/homepage.json). When it exists, the home
+  // sections follow it — order, show/hide, titles, and which products
+  // in which order. When it is missing or invalid, the hardcoded home
+  // below is used exactly as before, so the site never breaks.
+  const HOMEPAGE_URL = 'https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/homepage.json';
+  const CIRCLE_REPS = { 'Islamic Calligraphy': 1, 'Nature & Landscape': 6, 'Trees & Botanical': 7, 'Abstract & Modern': 3, 'Anime, Gaming & Pop Culture': 13, 'Motivational & Office': 5, 'Living Room Statement Pieces': 34, 'Cabin & Mountain': 36, 'Mediterranean': 46, 'Islamic Articles': 56 };
+  let homepageConfig = null;
+  const dynamicSections = new Map();
+  const normName = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const activeProducts = () => products.filter((p) => p.active !== false);
+  const byIds = (ids) => (Array.isArray(ids) ? ids : []).map((id) => activeProducts().find((p) => p.id === Number(id))).filter(Boolean);
+  const byCollection = (name) => activeProducts().filter((p) => (p.collections || []).some((c) => normName(c) === normName(name)));
+
+  async function loadHomepage() {
+    try {
+      const r = await fetch(HOMEPAGE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const cfg = await r.json();
+      if (!cfg || cfg.version !== 1 || !Array.isArray(cfg.sections) || !cfg.sections.length) return;
+      homepageConfig = cfg;
+      renderHomeGrids();
+    } catch (e) { /* no homepage.json yet — keep the hardcoded home */ }
+  }
+
+  function renderCircles() {
+    const nav = document.querySelector('.cat-circles');
+    if (!nav || !homepageConfig || !Array.isArray(homepageConfig.circles)) return;
+    const seen = new Set();
+    let html = '';
+    homepageConfig.circles.forEach((c) => {
+      if (!c || !c.collection || c.visible === false) return;
+      const key = normName(c.collection);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const name = c.collection;
+      const repEntry = Object.entries(CIRCLE_REPS).find(([k]) => normName(k) === key);
+      const rep = (repEntry && activeProducts().find((p) => p.id === repEntry[1])) || byCollection(name).find((p) => p.imageUrl) || byCollection(name)[0];
+      const img = rep && rep.imageUrl ? `<img src="${esc(rep.imageUrl)}" alt="${esc(name)}" loading="lazy">` : '';
+      html += `<a class="cat-circle" href="#collection-${slugify(name)}"><span class="cat-circle-photo">${img}</span><span class="cat-circle-name">${esc(name)}</span></a>
+`;
+    });
+    nav.innerHTML = html;
+    nav.style.display = html ? '' : 'none';
+  }
+
   // ---------- shared bits ----------
   function photoHtml(p, cls) {
     if (p.imageUrl) {
@@ -157,26 +205,121 @@
   function renderMarquee() {
     const track = $('#marqueeTrack');
     if (!track) return;
-    const set = products.map(homeCard).join('');
+    const set = activeProducts().map(homeCard).join('');
     track.innerHTML = '<div class="marquee-set">' + set + '</div><div class="marquee-set" aria-hidden="true">' + set + '</div>';
   }
   function renderHomeGrids() {
-    const best5 = products.filter((p) => p.collections.includes('Best 5'));
-    const islamic = products.filter((p) => p.collections.includes('Islamic Calligraphy'));
-    const nature = products.filter((p) => p.collections.includes('Nature & Landscape'));
-    const newIds = [35, 34, 33, 32];
     const set = (sel, list) => { const el = $(sel); if (el) el.innerHTML = list.map(homeCard).join(''); };
-    set('#islamicGrid', islamic);
-    set('#best5Grid', best5);
-    set('#natureGrid', nature.slice(0, 4));
-    set('#best5Grid2', best5);
-    const ng = $('#newGrid');
-    if (ng) ng.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(homeCard).join('');
-    set('#productGrid', products);
-    renderMarquee();
+    const active = activeProducts();
+
+    // No homepage.json yet (or it failed to load): the hardcoded home,
+    // exactly as before — but only active products, so an OFF product
+    // never shows, even when the live catalogue falls back to seed data.
+    if (!homepageConfig) {
+      const best5 = active.filter((p) => p.collections.includes('Best 5'));
+      const islamic = active.filter((p) => p.collections.includes('Islamic Calligraphy'));
+      const nature = active.filter((p) => p.collections.includes('Nature & Landscape'));
+      const newIds = [35, 34, 33, 32];
+      set('#islamicGrid', islamic);
+      set('#best5Grid', best5);
+      set('#natureGrid', nature.slice(0, 4));
+      set('#best5Grid2', best5);
+      const ng = $('#newGrid');
+      if (ng) ng.innerHTML = newIds.map((id) => active.find((p) => p.id === id)).filter(Boolean).map(homeCard).join('');
+      set('#productGrid', active);
+      renderMarquee();
+      applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
+      applyHomeSearch();
+      return;
+    }
+
+    // Homepage.json layout from the Manager: sections in its order.
+    renderCircles();
+    const home = document.getElementById('view-home');
+    const anchor = document.getElementById('custom');
+    const ordered = [];
+    const usedKeys = new Set();
+
+    const resolveList = (sec) => {
+      let list = [];
+      if (Array.isArray(sec.productIds) && sec.productIds.length) list = byIds(sec.productIds);
+      else if (sec.type === 'collection' && sec.collection) list = byCollection(sec.collection);
+      else if (sec.type === 'best5') list = active.filter((p) => p.collections.includes('Best 5') || p.featured);
+      else if (sec.type === 'new') list = [...active].sort((a, b) => b.id - a.id).slice(0, 4);
+      else if (sec.type === 'marquee' || sec.type === 'all') list = active;
+      else if (sec.type === 'custom') list = byIds(sec.productIds);
+      if (typeof sec.limit === 'number' && sec.limit >= 0) list = list.slice(0, sec.limit);
+      return list;
+    };
+
+    // Map a Manager section onto a home section: first by its title
+    // (the Manager titles are the home titles), then by type.
+    const known = [
+      { match: (sec) => sec.type === 'marquee', section: '#marquee-section', grid: null },
+      { match: (sec) => normName(sec.title) === normName('Islamic Calligraphy') || (sec.type === 'collection' && normName(sec.collection) === normName('Islamic Calligraphy')), section: '#islamic', grid: '#islamicGrid' },
+      { match: (sec) => normName(sec.title) === normName('Top Selling'), section: '#bestsellers', grid: '#best5Grid' },
+      { match: (sec) => normName(sec.title) === normName('Nature & Landscape') || (sec.type === 'collection' && normName(sec.collection) === normName('Nature & Landscape')), section: '#nature', grid: '#natureGrid' },
+      { match: (sec) => normName(sec.title) === normName('Best 5'), section: '#best5', grid: '#best5Grid2' },
+      { match: (sec) => normName(sec.title) === normName('New Arrivals'), section: '#new', grid: '#newGrid' },
+      { match: (sec) => sec.type === 'browse', section: '#collections', grid: null },
+      { match: (sec) => sec.type === 'all', section: '#all-designs', grid: '#productGrid' },
+    ];
+
+    const dynamicFor = (sec) => {
+      const key = String(sec.id || sec.title || sec.type);
+      usedKeys.add(key);
+      let el = dynamicSections.get(key);
+      if (!el) {
+        el = document.createElement('section');
+        el.className = 'section wrap';
+        el.innerHTML = `<h2 class="section-title"></h2><p class="sec-note"></p><div class="grid grid-4"></div><p class="center"><a class="btn outline" href="#shop">View All</a></p>`;
+        dynamicSections.set(key, el);
+      }
+      return el;
+    };
+
+    homepageConfig.sections.forEach((sec) => {
+      if (!sec || typeof sec !== 'object') return;
+      let knownEntry = null;
+      try { knownEntry = known.find((k) => k.match(sec)) || null; } catch (e) { knownEntry = null; }
+      let sectionEl = knownEntry ? document.querySelector(knownEntry.section) : null;
+      let gridEl = null;
+      if (!sectionEl) {
+        sectionEl = dynamicFor(sec);
+        gridEl = sectionEl.querySelector('.grid');
+        const link = sectionEl.querySelector('.center a');
+        if (link) link.href = sec.collection ? '#collection-' + slugify(sec.collection) : '#shop';
+      } else if (knownEntry.grid) {
+        gridEl = document.querySelector(knownEntry.grid);
+      }
+      if (!sectionEl) return;
+      sectionEl.hidden = sec.visible === false;
+      const h2 = sectionEl.querySelector('h2.section-title, h2');
+      if (h2 && sec.title) h2.textContent = sec.title;
+      if (sec.type === 'all' && h2 && sec.title) h2.textContent = sec.title + ' — ' + active.length;
+      const note = sectionEl.querySelector('p.sec-note');
+      if (note && sec.subtitle) note.textContent = sec.subtitle;
+      if (sec.type === 'marquee') renderMarquee();
+      else if (sec.type !== 'browse' && gridEl) gridEl.innerHTML = resolveList(sec).map(homeCard).join('');
+      if (home && anchor) home.insertBefore(sectionEl, anchor);
+      else if (home) home.appendChild(sectionEl);
+      ordered.push(sectionEl);
+    });
+
+    // Sections the layout does not list stay hidden; stale custom
+    // sections from an older layout are removed.
+    ['#marquee-section', '#islamic', '#bestsellers', '#nature', '#best5', '#new', '#collections', '#all-designs'].forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !ordered.includes(el)) el.hidden = true;
+    });
+    [...dynamicSections.entries()].forEach(([key, el]) => {
+      if (!usedKeys.has(key)) { el.remove(); dynamicSections.delete(key); }
+    });
+
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   }
+
   function applyHomeFilter(name) {
     document.querySelectorAll('#productGrid .card').forEach((el) => {
       const cols = (el.dataset.collections || '').split('|');
@@ -879,4 +1022,5 @@
   renderCart();
   route();
   loadLive();
+  loadHomepage();
 })();
