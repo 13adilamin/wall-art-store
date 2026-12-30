@@ -71,8 +71,12 @@ form{display:grid;gap:12px;margin-top:16px}
   .custom-banner-sub{display:none}
 }
 
-/* Hero — full-width dark photographic-style banner, centred white serif */
-.hero{background:radial-gradient(120% 100% at 50% 0%,#3a332a 0%,#1a1712 55%,#0d0d0d 100%);color:#fff;text-align:center;padding:48px 0 44px;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+/* Hero — a CENTRED inset card, not full-bleed: clear white space on the
+   left and right on every screen (16px on phones, 24px+ on desktop,
+   max 1180px wide), rounded corners, so the video never touches the
+   screen edges — like the screenshot. The video is clipped to the
+   rounded card by .hero{overflow:hidden} below. */
+.hero{background:radial-gradient(120% 100% at 50% 0%,#3a332a 0%,#1a1712 55%,#0d0d0d 100%);color:#fff;text-align:center;padding:48px 0 44px;min-height:100vh;min-height:100svh;display:flex;align-items:center;margin:0 16px;border-radius:20px}
 /* On phones the announcement bar, sticky header and slim Custom Design
    strip (~124px together) sit above the hero, so a 100svh hero would push
    the Shop Now button below the fold. Shrink the hero by that amount so
@@ -113,7 +117,9 @@ form{display:grid;gap:12px;margin-top:16px}
    to keep straddling the hero edge. The hero keeps 56px of bottom
    padding here so the delivery note is never covered by the overlap. */
 @media(min-width:720px){
-  .hero{padding-bottom:56px}
+  /* Desktop hero: centred card, 24px of clear space on each side at
+     minimum, capped at 1180px wide, larger rounded corners. */
+  .hero{padding-bottom:56px;margin:0 auto;width:calc(100% - 48px);max-width:1180px;border-radius:24px}
   .cat-circles{justify-content:center;overflow-x:visible;scroll-snap-type:none;gap:28px;margin-top:-52px;padding:0 24px 12px}
   .cat-circle{width:104px}
   .cat-circle-photo{width:104px;height:104px}
