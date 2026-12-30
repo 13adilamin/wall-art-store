@@ -1,62 +1,37 @@
-# Wall Art Store — Steel CNC Wall Art (Amplify-ready, static)
+# Wall Aura — Vercel shop (Supabase-backed)
 
-A static storefront for steel CNC wall art. No build step, no backend, no external images.
-Products, cart and checkout all run in the browser. The cart is saved in `localStorage`.
+Steel CNC wall art shop. 31 designs, PKR prices, cart, COD + bank transfer
+checkout, delivery Rs 500, free above Rs 15,000.
 
-## What's in this repo
+## How it works
 
-- `index.html` — storefront, product grid, name builder, cart drawer, checkout
-- `styles.css` — all styling
-- `app.js` — search / filter / sort, product detail, finish & size pickers, name builder, cart, checkout
-- `products.js` — the catalogue. **Edit this file to add your own products.**
-  Each product has: `name`, `category`, `basePrice` (PKR, Medium size), `material`, `thickness`, `mounting`, `description`, `art` / `artText` (for the SVG preview)
-- `amplify.yml` — static-site config for AWS Amplify (`baseDirectory: .`, no build command)
-- `README.md` — this file
+- `products.json` / `settings.json` are the catalogue copied from
+  `workspace/wall-aura-supabase/seed.sql` (31 products, 1 settings row).
+  `build.js` renders them into `index.html` at build time, so the shop
+  opens fast and shows all 31 products even before Supabase is connected.
+- At runtime, `app.js` tries Supabase first (if configured) and re-renders
+  from live data. Orders and custom requests POST to Supabase when
+  configured; otherwise they are saved on the customer's device and the
+  customer is told to confirm by DM/WhatsApp.
+- No product photos yet: all 31 `image_url` values are NULL in the seed
+  (17 photos need re-upload, 14 products have no photo). The shop shows a
+  plain steel placeholder, never a fake product photo.
 
-## Starter catalogue (11 pieces)
+## Environment variables (Vercel > Project > Settings > Environment Variables)
 
-Islamic Calligraphy: Bismillah Calligraphy, Ayatul Kursi Panel, Mashallah Calligraphy, Allah Calligraphy
-Abstract & Modern: Geometric Hexagon, Flowing Waves, Minimalist Arch
-Nature & Landscape: Mountain Range, Tree of Life, Birds at Sunset
-Personalised: Custom Family Name (plus the name builder on the page)
-
-Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White
-Sizes: Small 18 × 12 in, Medium 24 × 16 in, Large 36 × 24 in, XL 48 × 32 in
-Payment: Cash on delivery or bank transfer. Delivery Rs 500, free over Rs 30,000.
-
-## Deploy on AWS Amplify (exact steps)
-
-1. Push this folder to GitHub as repo **`13adilamin/wall-art-store`**, branch **`main`**.
-   (Or create the repo in GitHub first, then push these files to `main`.)
-2. Sign in to the AWS Console and open **AWS Amplify**.
-3. Click **New app → Host web app**.
-4. Choose **GitHub**, authorise AWS to read your GitHub account, and pick:
-   - Repository: **`13adilamin/wall-art-store`**
-   - Branch: **`main`**
-5. On the build settings page, leave the detected settings as they are.
-   This site needs no build — `amplify.yml` in the repo already sets
-   `baseDirectory: .` with no build command.
-6. Click **Save and deploy**.
-7. When the build finishes, Amplify gives you a live URL like
-   `https://main.xxxxx.amplifyapp.com`. Open it and check the shop, cart and checkout.
-8. Optional — your own domain: in Amplify, **Domain management → Add domain**,
-   then add the DNS records Amplify shows at your domain registrar.
-
-## Run it locally
-
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
+```
+NEXT_PUBLIC_SUPABASE_URL=https://vjdbirdrxrjbegqrjtaj.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key — Dashboard > Project Settings > API>
 ```
 
-Or open `index.html` directly in a browser (cart uses `localStorage`, which works from `file://` in most browsers, but serving it locally is more reliable).
+Only the anon/public key goes here. **Never** put the `service_role` key in
+this repo, in Vercel, or in any client-side code — it bypasses all Row
+Level Security.
 
-## Limitations vs the full Muse store
+## Build
 
-- **No owner Manage panel** — there is no login or admin area in this static version.
-  To change products, edit `products.js` and push the change to GitHub; Amplify redeploys automatically.
-- **No saved orders on a server** — checkout shows an on-screen order confirmation
-  (order number, total, payment method) but does not send the order anywhere.
-  For real orders, take the customer's details from the confirmation flow and
-  follow up by phone / WhatsApp, or add a form/backend later.
-- **No saved products on a server** — the catalogue lives in `products.js` in this repo.
+```
+node build.js   # generates index.html + config.js
+```
+
+Vercel runs the same command (`vercel.json`).

@@ -1,137 +1,539 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wall Art Store — Steel CNC Wall Art</title>
-<meta name="description" content="Steel CNC wall art in Pakistan — Islamic calligraphy, abstract, nature and personalised name pieces. Cash on delivery and bank transfer. Prices in PKR.">
+<title>Wall Aura — Transforming Walls Into Art</title>
+<meta name="description" content="Wall Aura — steel CNC-cut wall art, made to order in Pakistan. Cash on delivery and bank transfer.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <div class="wrap top-inner">
-    <div class="brand">Wall Art Store<small>STEEL CNC WALL ART • PAKISTAN</small></div>
-    <nav class="main">
-      <a href="#shop">Shop</a>
-      <a href="#builder">Name Builder</a>
-      <a href="#about">About</a>
-    </nav>
-    <button class="btn" id="cartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
+  <div class="wrap top-in">
+    <div class="brand">WALL <span>AURA</span></div>
+    <nav><a href="#shop">Shop</a><a href="#best5">Best 5</a><a href="#custom">Custom Design</a></nav>
+    <button class="btn cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
   </div>
+  <p class="announce">Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available</p>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Steel wall art, cut to last.</h1>
-    <p>CNC-cut steel wall art — Islamic calligraphy, abstract and modern designs, nature panels, and personalised names. Choose your finish and size, pay by cash on delivery or bank transfer.</p>
-    <div class="cta-row">
-      <a href="#shop"><button class="btn gold" type="button">Shop the collection</button></a>
-      <a href="#builder"><button class="btn light" type="button">Make a custom name piece</button></a>
-    </div>
-    <p class="hero-note">2 mm mild steel • Powder-coated, gold, copper &amp; stainless finishes • Delivery Rs 500, free over Rs 30,000</p>
+<section class="hero">
+  <div class="wrap">
+    <h1>Transforming Walls Into Art.</h1>
+    <p>Steel CNC-cut wall art, made to order. 31 designs, PKR prices, cash on delivery across Pakistan.</p>
+    <a class="btn big" href="#shop">Find your piece</a>
+    <p class="hero-note">Delivery Rs 500 — free above Rs 15,000</p>
+  </div>
+</section>
+
+<main class="wrap" id="shop">
+  <section id="best5">
+    <h2>★ Best 5</h2>
+    <p class="sec-note">The pieces people ask for first.</p>
+    <div class="grid" id="best5Grid"><article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Skull &amp; Roses <span class="badge">★ Best 5</span></h3>
+    <p class="desc">Skull framed by roses and thorns, CNC-cut from a single steel sheet. A bold gothic centrepiece for a living room or bedroom.</p>
+    <p class="price">from Rs 11,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,800 · Medium — 24 × 16 in — Rs 16,900 · Large — 36 × 24 in — Rs 24,500 · XL — 48 × 32 in — Rs 32,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="12">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Samurai Circle <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A samurai under a full moon, with pine trees, mountains and a pagoda — a round scene CNC-cut in steel.</p>
+    <p class="price">from Rs 12,300</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 12,300 · Medium — 24 × 16 in — Rs 17,500 · Large — 36 × 24 in — Rs 25,400 · XL — 48 × 32 in — Rs 33,300</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="13">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Dragon &amp; Sword <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A dragon coiled around a sword, wings spread. A bold fantasy centrepiece, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 13,000</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 13,000 · Medium — 24 × 16 in — Rs 18,500 · Large — 36 × 24 in — Rs 26,800 · XL — 48 × 32 in — Rs 35,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="14">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Naruto &amp; Sasuke Duo <span class="badge">★ Best 5</span></h3>
+    <p class="desc">Naruto and Sasuke side by side, split-face design. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 11,600</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,600 · Medium — 24 × 16 in — Rs 16,500 · Large — 36 × 24 in — Rs 23,900 · XL — 48 × 32 in — Rs 31,400</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="16">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Zebra — Striped Panel <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A zebra's head in flowing stripes, on a tall backlit-style panel. CNC-cut steel, striking over a dining table or fireplace.</p>
+    <p class="price">from Rs 12,500</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 12,500 · Medium — 24 × 16 in — Rs 17,900 · Large — 36 × 24 in — Rs 26,000 · XL — 48 × 32 in — Rs 34,000</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="22">View &amp; add to cart</button>
+  </div>
+</article></div>
   </section>
 
-  <section id="shop">
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Search wall art — e.g. Bismillah, mountain, tree…" aria-label="Search products">
-      <select id="sort" aria-label="Sort products">
-        <option value="featured">Sort: Featured</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
-        <option value="name">Name: A to Z</option>
+  <section>
+    <h2>All designs — __PRODUCT_COUNT__</h2>
+    <div class="chips" id="chips"><button class="chip on" data-filter="Shop All">Shop All</button>
+<button class="chip" data-filter="Best 5">Best 5</button>
+<button class="chip" data-filter="Islamic Calligraphy">Islamic Calligraphy</button>
+<button class="chip" data-filter="Nature &amp; Landscape">Nature &amp; Landscape</button>
+<button class="chip" data-filter="Abstract &amp; Modern">Abstract &amp; Modern</button>
+<button class="chip" data-filter="Anime, Gaming &amp; Pop Culture">Anime, Gaming &amp; Pop Culture</button>
+<button class="chip" data-filter="Motivational &amp; Office">Motivational &amp; Office</button>
+<button class="chip" data-filter="Personalised &amp; House Signs">Personalised &amp; House Signs</button></div>
+    <div class="grid" id="productGrid"><article class="card" data-id="1" data-collections="Shop All|Islamic Calligraphy">
+  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Bismillah Calligraphy Panel </h3>
+    <p class="desc">Flowing Arabic calligraphy, CNC-cut from a single sheet of steel so every stroke holds its line. A centrepiece for an entrance or prayer corner.</p>
+    <p class="price">from Rs 9,500</p>
+    <p class="meta">Mild steel · 2 mm · 6 din</p>
+    <p class="sizes">24&quot; × 16&quot; — Rs 9,500 · 36&quot; × 24&quot; — Rs 14,500 · 48&quot; × 32&quot; — Rs 21,000</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper</p>
+    <button class="btn view" data-view="1">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="2" data-collections="Shop All|Islamic Calligraphy">
+  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>MashaAllah Medallion </h3>
+    <p class="desc">Calligraphy set inside a geometric medallion ring. Cut as one piece, finished by hand, and sealed so it keeps its sheen indoors.</p>
+    <p class="price">from Rs 7,500</p>
+    <p class="meta">Mild steel · 2 mm · 6 din</p>
+    <p class="sizes">18&quot; round — Rs 7,500 · 24&quot; round — Rs 10,500 · 36&quot; round — Rs 16,500</p>
+    <p class="finishes">Finishes: Brushed Gold, Powder-coated Black, Stainless Steel</p>
+    <button class="btn view" data-view="2">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="3" data-collections="Shop All|Islamic Calligraphy|Abstract &amp; Modern">
+  <div class="photo" aria-label="Photo coming soon"><span>A</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Arabesque Star Lattice </h3>
+    <p class="desc">An eight-point star lattice that throws patterned shadows as the light moves. Works as a single panel or repeated across a long wall.</p>
+    <p class="price">from Rs 8,500</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">24&quot; × 24&quot; — Rs 8,500 · 36&quot; × 36&quot; — Rs 13,500 · 48&quot; × 48&quot; — Rs 19,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Matte White, Brushed Gold</p>
+    <button class="btn view" data-view="3">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="4" data-collections="Shop All|Abstract &amp; Modern">
+  <div class="photo" aria-label="Photo coming soon"><span>F</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Flowing Lines Abstract </h3>
+    <p class="desc">One continuous line, cut in steel. Minimal enough for a hallway, bold enough to carry a plain living-room wall on its own.</p>
+    <p class="price">from Rs 6,500</p>
+    <p class="meta">Mild steel · 1.5 mm · 4 din</p>
+    <p class="sizes">24&quot; × 16&quot; — Rs 6,500 · 36&quot; × 24&quot; — Rs 9,800 · 48&quot; × 32&quot; — Rs 14,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Copper, Matte White</p>
+    <button class="btn view" data-view="4">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="5" data-collections="Shop All|Abstract &amp; Modern|Motivational &amp; Office">
+  <div class="photo" aria-label="Photo coming soon"><span>S</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>City Skyline Silhouette </h3>
+    <p class="desc">A modern skyline in layered steel, with lit windows cut through the towers. Made for offices, studios, and city apartments.</p>
+    <p class="price">from Rs 8,200</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">36&quot; × 12&quot; — Rs 8,200 · 48&quot; × 16&quot; — Rs 11,800 · 60&quot; × 20&quot; — Rs 15,900</p>
+    <p class="finishes">Finishes: Powder-coated Black, Stainless Steel</p>
+    <button class="btn view" data-view="5">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="6" data-collections="Shop All|Nature &amp; Landscape|Living Room Statement Pieces|Terrace &amp; Outdoor">
+  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Mountain Ridge Panorama </h3>
+    <p class="desc">Three ridgelines receding into the distance, cut as a single wide panel. The negative space does the work — your wall becomes the sky.</p>
+    <p class="price">from Rs 8,900</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">36&quot; × 14&quot; — Rs 8,900 · 48&quot; × 18&quot; — Rs 12,900 · 60&quot; × 22&quot; — Rs 17,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Copper, Brushed Gold</p>
+    <button class="btn view" data-view="6">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="7" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>T</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Tree of Life </h3>
+    <p class="desc">Branches and roots in balance inside a perfect circle. Every leaf is cut, not printed, so the piece changes with the light through the day.</p>
+    <p class="price">from Rs 9,200</p>
+    <p class="meta">Mild steel · 2 mm · 6 din</p>
+    <p class="sizes">24&quot; round — Rs 9,200 · 36&quot; round — Rs 14,200 · 48&quot; round — Rs 19,800</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Matte White</p>
+    <button class="btn view" data-view="7">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="8" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <div class="photo" aria-label="Photo coming soon"><span>D</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Deer in the Pines </h3>
+    <p class="desc">A stag standing in a pine forest at dusk, moon overhead. A quiet, storybook panel for a bedroom or reading corner.</p>
+    <p class="price">from Rs 7,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">24&quot; × 16&quot; — Rs 7,800 · 36&quot; × 24&quot; — Rs 11,500 · 48&quot; × 32&quot; — Rs 16,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Copper</p>
+    <button class="btn view" data-view="8">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="9" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
+  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Birds on a Branch </h3>
+    <p class="desc">Five birds resting on a blossom branch. Light, airy, and easy to place above a sofa, bed, or console table.</p>
+    <p class="price">from Rs 5,900</p>
+    <p class="meta">Mild steel · 1.5 mm · 4 din</p>
+    <p class="sizes">24&quot; × 16&quot; — Rs 5,900 · 36&quot; × 24&quot; — Rs 8,600 · 48&quot; × 32&quot; — Rs 12,400</p>
+    <p class="finishes">Finishes: Powder-coated Black, Matte White, Brushed Gold</p>
+    <button class="btn view" data-view="9">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="10" data-collections="Shop All|Nature &amp; Landscape|Terrace &amp; Outdoor">
+  <div class="photo" aria-label="Photo coming soon"><span>W</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Ocean Waves &amp; Sun </h3>
+    <p class="desc">Layered waves under a rising sun, cut with clean geometric curves. Brings movement to bathrooms, kitchens, and coastal rooms.</p>
+    <p class="price">from Rs 9,800</p>
+    <p class="meta">Stainless steel 304 · 1.5 mm · 6 din</p>
+    <p class="sizes">24&quot; round — Rs 9,800 · 36&quot; round — Rs 14,800 · 48&quot; round — Rs 20,500</p>
+    <p class="finishes">Finishes: Stainless Steel, Powder-coated Black, Copper</p>
+    <button class="btn view" data-view="10">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="11" data-collections="Shop All|Personalised &amp; House Signs">
+  <div class="photo" aria-label="Photo coming soon"><span>M</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Family Name Monogram </h3>
+    <p class="desc">Your family name cut into a laurel wreath monogram. Add the name exactly as you want it to appear — we cut it to order and share a proof before production.</p>
+    <p class="price">from Rs 10,500</p>
+    <p class="meta">Mild steel · 2 mm · 7 din</p>
+    <p class="sizes">24&quot; round — Rs 10,500 · 36&quot; round — Rs 15,500 · 48&quot; round — Rs 21,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Matte White</p>
+    <button class="btn view" data-view="11">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="12" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Skull &amp; Roses <span class="badge">★ Best 5</span></h3>
+    <p class="desc">Skull framed by roses and thorns, CNC-cut from a single steel sheet. A bold gothic centrepiece for a living room or bedroom.</p>
+    <p class="price">from Rs 11,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,800 · Medium — 24 × 16 in — Rs 16,900 · Large — 36 × 24 in — Rs 24,500 · XL — 48 × 32 in — Rs 32,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="12">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="13" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Samurai Circle <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A samurai under a full moon, with pine trees, mountains and a pagoda — a round scene CNC-cut in steel.</p>
+    <p class="price">from Rs 12,300</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 12,300 · Medium — 24 × 16 in — Rs 17,500 · Large — 36 × 24 in — Rs 25,400 · XL — 48 × 32 in — Rs 33,300</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="13">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="14" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Dragon &amp; Sword <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A dragon coiled around a sword, wings spread. A bold fantasy centrepiece, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 13,000</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 13,000 · Medium — 24 × 16 in — Rs 18,500 · Large — 36 × 24 in — Rs 26,800 · XL — 48 × 32 in — Rs 35,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="14">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="15" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Sasuke &amp; Crows </h3>
+    <p class="desc">Sasuke in profile with crows flying around a full moon, in a tall vertical panel. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 11,100</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,100 · Medium — 24 × 16 in — Rs 15,900 · Large — 36 × 24 in — Rs 23,100 · XL — 48 × 32 in — Rs 30,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="15">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="16" data-collections="Shop All|Best 5|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Naruto &amp; Sasuke Duo <span class="badge">★ Best 5</span></h3>
+    <p class="desc">Naruto and Sasuke side by side, split-face design. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 11,600</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,600 · Medium — 24 × 16 in — Rs 16,500 · Large — 36 × 24 in — Rs 23,900 · XL — 48 × 32 in — Rs 31,400</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="16">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="17" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Cats Climbing Tree </h3>
+    <p class="desc">Four playful cats climbing a tree trunk, with a little mouse watching below. CNC-cut steel, fun for a living room or kids' room.</p>
+    <p class="price">from Rs 10,900</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 10,900 · Medium — 24 × 16 in — Rs 15,500 · Large — 36 × 24 in — Rs 22,500 · XL — 48 × 32 in — Rs 29,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="17">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="18" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Naruto &amp; Kurama </h3>
+    <p class="desc">Naruto with Kurama, the nine-tailed fox, curled around him. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 11,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,800 · Medium — 24 × 16 in — Rs 16,900 · Large — 36 × 24 in — Rs 24,500 · XL — 48 × 32 in — Rs 32,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="18">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="19" data-collections="Shop All|Anime, Gaming &amp; Pop Culture|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Naruto — Striped Panel </h3>
+    <p class="desc">Naruto in profile on a tall striped panel. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 10,400</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 10,400 · Medium — 24 × 16 in — Rs 14,900 · Large — 36 × 24 in — Rs 21,600 · XL — 48 × 32 in — Rs 28,300</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="19">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="20" data-collections="Shop All|Nature &amp; Landscape|Trees &amp; Botanical|Terrace &amp; Outdoor">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Tree of Life Screen Panel </h3>
+    <p class="desc">A large rectangular Tree of Life panel — use it as wall art, a room divider or a garden screen. CNC-cut steel, light and shadow through the branches.</p>
+    <p class="price">from Rs 13,700</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 13,700 · Medium — 24 × 16 in — Rs 19,500 · Large — 36 × 24 in — Rs 28,300 · XL — 48 × 32 in — Rs 37,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="20">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="21" data-collections="Shop All|Nature &amp; Landscape">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Geometric Deer </h3>
+    <p class="desc">A geometric deer head with large antlers, made of sharp faceted lines. CNC-cut steel, modern and bold on a plain wall.</p>
+    <p class="price">from Rs 10,900</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 10,900 · Medium — 24 × 16 in — Rs 15,500 · Large — 36 × 24 in — Rs 22,500 · XL — 48 × 32 in — Rs 29,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="21">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="22" data-collections="Shop All|Best 5|Nature &amp; Landscape|Tall &amp; Narrow — Entryway|Living Room Statement Pieces">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Zebra — Striped Panel <span class="badge">★ Best 5</span></h3>
+    <p class="desc">A zebra's head in flowing stripes, on a tall backlit-style panel. CNC-cut steel, striking over a dining table or fireplace.</p>
+    <p class="price">from Rs 12,500</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 12,500 · Medium — 24 × 16 in — Rs 17,900 · Large — 36 × 24 in — Rs 26,000 · XL — 48 × 32 in — Rs 34,000</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="22">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="23" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Joker </h3>
+    <p class="desc">The Joker in profile, with his painted smile and messy hair. CNC-cut steel for a movie or gaming room.</p>
+    <p class="price">from Rs 11,600</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,600 · Medium — 24 × 16 in — Rs 16,500 · Large — 36 × 24 in — Rs 23,900 · XL — 48 × 32 in — Rs 31,400</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="23">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="24" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Venom Spider-Man </h3>
+    <p class="desc">Spider-Man's mask half taken over by Venom, with web detail. CNC-cut steel for a superhero or gaming room.</p>
+    <p class="price">from Rs 11,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,800 · Medium — 24 × 16 in — Rs 16,900 · Large — 36 × 24 in — Rs 24,500 · XL — 48 × 32 in — Rs 32,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="24">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="25" data-collections="Shop All|Anime, Gaming &amp; Pop Culture">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Kurama — Nine-Tailed Fox </h3>
+    <p class="desc">Kurama, the nine-tailed fox, with all nine tails spread. CNC-cut steel for an anime or gaming room.</p>
+    <p class="price">from Rs 12,300</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 12,300 · Medium — 24 × 16 in — Rs 17,500 · Large — 36 × 24 in — Rs 25,400 · XL — 48 × 32 in — Rs 33,300</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="25">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="26" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Peeking Eye Panel </h3>
+    <p class="desc">A woman's eye peeking through parted hands, in a tall vertical panel. CNC-cut steel, mysterious and modern.</p>
+    <p class="price">from Rs 10,200</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 10,200 · Medium — 24 × 16 in — Rs 14,500 · Large — 36 × 24 in — Rs 21,000 · XL — 48 × 32 in — Rs 27,600</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="26">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="27" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Motorbike Rider </h3>
+    <p class="desc">A motorbike rider leaning into a turn, in flowing wavy lines on a tall panel. CNC-cut steel for a biker or garage room.</p>
+    <p class="price">from Rs 11,800</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,800 · Medium — 24 × 16 in — Rs 16,900 · Large — 36 × 24 in — Rs 24,500 · XL — 48 × 32 in — Rs 32,100</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="27">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="28" data-collections="Shop All|Abstract &amp; Modern|Tall &amp; Narrow — Entryway">
+  <div class="photo" aria-label="Photo coming soon"><span>G</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Face in Branches </h3>
+    <p class="desc">A face emerging from tangled branches, on a tall backlit-style panel. CNC-cut steel, dramatic over a sofa or in a hallway.</p>
+    <p class="price">from Rs 11,100</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 11,100 · Medium — 24 × 16 in — Rs 15,900 · Large — 36 × 24 in — Rs 23,100 · XL — 48 × 32 in — Rs 30,200</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="28">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="29" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Photo coming soon"><span>I</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Possible Impossible </h3>
+    <p class="desc">Motivational 'Impossible' / 'I'm Possible' decor for an office or study room, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 7,600</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 7,600 · Medium — 24 × 16 in — Rs 10,900 · Large — 36 × 24 in — Rs 15,800 · XL — 48 × 32 in — Rs 20,700</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="29">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="30" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Photo coming soon"><span>W</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Hardcore Gamer — WASD Keys </h3>
+    <p class="desc">WASD keyboard keys sign for a gamer room. CNC-cut steel, bold and clean above a gaming desk.</p>
+    <p class="price">from Rs 8,300</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 8,300 · Medium — 24 × 16 in — Rs 11,900 · Large — 36 × 24 in — Rs 17,300 · XL — 48 × 32 in — Rs 22,600</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="30">View &amp; add to cart</button>
+  </div>
+</article>
+<article class="card" data-id="31" data-collections="Shop All|Motivational &amp; Office">
+  <div class="photo" aria-label="Photo coming soon"><span>B</span><small>Photo coming soon</small></div>
+  <div class="card-body">
+    <h3>Think Big — Light Bulb Idea </h3>
+    <p class="desc">A light bulb idea with 'Think Big' — motivational decor for an office or study room, CNC-cut from a single steel sheet.</p>
+    <p class="price">from Rs 9,000</p>
+    <p class="meta">Mild steel · 2 mm · 5 din</p>
+    <p class="sizes">Small — 18 × 12 in — Rs 9,000 · Medium — 24 × 16 in — Rs 12,900 · Large — 36 × 24 in — Rs 18,700 · XL — 48 × 32 in — Rs 24,500</p>
+    <p class="finishes">Finishes: Powder-coated Black, Brushed Gold, Copper, Stainless Steel, Matte White</p>
+    <button class="btn view" data-view="31">View &amp; add to cart</button>
+  </div>
+</article></div>
+  </section>
+
+  <section id="custom" class="custom">
+    <h2>Custom Design — Something Uniquely Yours</h2>
+    <p>Tell us your idea, name or sign and we will cut it in steel. We share a proof before production.</p>
+    <form id="customForm">
+      <input name="name" required placeholder="Your name">
+      <input name="phone" required placeholder="Phone / WhatsApp">
+      <select name="category">
+        <option>Custom Wall Art</option>
+        <option>Personalised Names &amp; Monograms</option>
+        <option>Address &amp; Property Signs</option>
+        <option>Commercial &amp; Hospitality</option>
       </select>
-    </div>
-    <div class="pills" id="filters" role="group" aria-label="Filter by collection"></div>
-    <div class="grid" id="grid" style="margin-top:16px"></div>
-    <p class="empty" id="noResults" hidden>No pieces match that search. Try a different word or collection.</p>
-  </section>
-
-  <section class="section" id="builder">
-    <h2>Personalised name builder</h2>
-    <p class="sub">Type a name, pick a finish and size, and see it in steel. Then add it to your cart.</p>
-    <div class="builder">
-      <div>
-        <label for="builderName">Name or words</label>
-        <input id="builderName" type="text" value="Family" maxlength="30" placeholder="e.g. Ahmed Family">
-        <label>Finish</label>
-        <div class="swatches" id="builderFinishes"></div>
-        <label for="builderSize">Size</label>
-        <select id="builderSize"></select>
-        <p style="margin-top:16px"><strong id="builderPrice">Rs 14,900</strong> <span style="color:#6b6259">+ Rs 500 delivery</span></p>
-        <button class="btn" id="builderAdd" type="button">Add custom piece to cart</button>
-      </div>
-      <div class="builder-preview" id="builderPreview" aria-live="polite">
-        <div>
-          <div class="name" id="builderPreviewName">Family</div>
-          <div style="color:#6b6259;font-size:13px;margin-top:8px" id="builderPreviewMeta">Powder-coated Black • Medium — 24 × 16 in</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <h2>About the pieces</h2>
-    <p class="sub">Every piece is CNC-cut from mild steel, finished by hand, and supplied with hidden wall standoffs and screws. Sizes are shown on each product — Medium is 24 × 16 in unless you choose another size. Colours on screen are a guide; the finish picker shows the closest steel tone.</p>
-    <p class="sub">Payment: cash on delivery or bank transfer. Bank details are shared after you place an order. Delivery is Rs 500 across Pakistan, free on orders over Rs 30,000.</p>
+      <textarea name="concept" required placeholder="Your idea — what should it say or show?"></textarea>
+      <input name="dimensions" placeholder="Size (e.g. 36 x 24 in)">
+      <input name="placement" placeholder="Where will it hang?">
+      <button class="btn big" type="submit">Send custom request</button>
+    </form>
+    <p id="customMsg" class="msg"></p>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <strong>Wall Art Store</strong> — Steel CNC wall art.<br>
-    Checkout is cash on delivery or bank transfer. This is a static storefront: orders are confirmed on screen and are not saved to a server.
-  </div>
+<footer class="wrap foot">
+  <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
+  <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__</p>
+  <p id="dataSource" class="tiny"></p>
 </footer>
 
-<div class="overlay" id="overlay"></div>
-
-<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <button class="close-x" id="modalClose" type="button" aria-label="Close">×</button>
-  <div class="modal-grid">
-    <div class="preview" id="modalPreview" style="height:280px;border-radius:12px"></div>
-    <div>
-      <div class="cat" id="modalCat"></div>
-      <h2 id="modalTitle"></h2>
-      <p class="muted" id="modalDesc"></p>
-      <p class="muted" id="modalSpecs"></p>
-      <div class="field"><label for="modalFinish">Finish</label><select id="modalFinish"></select></div>
-      <div class="field"><label for="modalSize">Size</label><select id="modalSize"></select></div>
-      <div class="field"><label for="modalQty">Quantity</label><select id="modalQty"><option>1</option><option>2</option><option>3</option></select></div>
-      <p><strong id="modalPrice"></strong></p>
-      <button class="btn" id="modalAdd" type="button">Add to cart</button>
-    </div>
+<div class="modal" id="productModal" hidden>
+  <div class="modal-card">
+    <button class="close" id="modalClose">×</button>
+    <div id="modalBody"></div>
   </div>
 </div>
 
-<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
-  <button class="close-x" id="cartClose" type="button" aria-label="Close cart">×</button>
-  <h2>Your cart</h2>
-  <div id="cartItems"></div>
-  <div class="totals" id="cartTotals" hidden>
-    <div><span>Subtotal</span><span id="cartSubtotal"></span></div>
-    <div><span>Delivery</span><span id="cartDelivery"></span></div>
-    <div class="grand"><span>Total</span><span id="cartTotal"></span></div>
+<div class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-card">
+    <button class="close" id="cartClose">×</button>
+    <h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <p id="cartTotals"></p>
+    <form id="checkoutForm">
+      <input name="name" required placeholder="Your name">
+      <input name="phone" required placeholder="Phone / WhatsApp">
+      <input name="address" required placeholder="Delivery address">
+      <input name="city" required placeholder="City">
+      <select name="payment">
+        <option value="cod">Cash on Delivery</option>
+        <option value="bank_transfer">Bank Transfer</option>
+      </select>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button class="btn big" type="submit">Place order</button>
+    </form>
+    <p id="orderMsg" class="msg"></p>
   </div>
-  <div id="checkoutArea" hidden>
-    <h3 style="margin-top:20px">Checkout</h3>
-    <div class="field"><label for="custName">Full name</label><input id="custName" type="text" placeholder="Your name" autocomplete="name"></div>
-    <div class="field"><label for="custPhone">Phone / WhatsApp</label><input id="custPhone" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel"></div>
-    <div class="field"><label for="custCity">City</label><input id="custCity" type="text" placeholder="e.g. Lahore"></div>
-    <div class="field"><label for="custAddress">Delivery address</label><input id="custAddress" type="text" placeholder="House, street, area"></div>
-    <div class="field"><label>Payment method</label>
-      <label style="font-weight:400"><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label><br>
-      <label style="font-weight:400"><input type="radio" name="pay" value="Bank transfer"> Bank transfer</label>
-    </div>
-    <p id="checkoutError" style="color:#a00" hidden>Please fill in your name, phone, city and address.</p>
-    <button class="btn gold" id="placeOrder" type="button">Place order</button>
-  </div>
-  <div id="orderDone" hidden>
-    <div class="notice"><strong>Order placed — thank you!</strong><br><span id="orderText"></span></div>
-    <button class="btn light" id="continueShopping" type="button">Continue shopping</button>
-  </div>
-</aside>
+</div>
 
-<script src="products.js"></script>
+<script id="embedded-data" type="application/json">{"products":[{"id":1,"title":"Bismillah Calligraphy Panel","slug":"bismillah-calligraphy-panel","description":"Flowing Arabic calligraphy, CNC-cut from a single sheet of steel so every stroke holds its line. A centrepiece for an entrance or prayer corner.","category":"calligraphy","collections":["Shop All","Islamic Calligraphy"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper"],"sizes":[{"label":"24\" × 16\"","price":9500},{"label":"36\" × 24\"","price":14500},{"label":"48\" × 32\"","price":21000}],"leadTimeDays":6,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Entrance, prayer corner or living-room centrepiece.","motif":"bismillah","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":2,"title":"MashaAllah Medallion","slug":"mashaallah-medallion","description":"Calligraphy set inside a geometric medallion ring. Cut as one piece, finished by hand, and sealed so it keeps its sheen indoors.","category":"calligraphy","collections":["Shop All","Islamic Calligraphy"],"material":"Mild steel","thickness":"2 mm","finishes":["Brushed Gold","Powder-coated Black","Stainless Steel"],"sizes":[{"label":"18\" round","price":7500},{"label":"24\" round","price":10500},{"label":"36\" round","price":16500}],"leadTimeDays":6,"mounting":"Hidden keyhole hangers on the back — hangs flush, hardware included","placement":"Entrance, living room or prayer corner.","motif":"mashallah","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":3,"title":"Arabesque Star Lattice","slug":"arabesque-star-lattice","description":"An eight-point star lattice that throws patterned shadows as the light moves. Works as a single panel or repeated across a long wall.","category":"abstract","collections":["Shop All","Islamic Calligraphy","Abstract & Modern"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Matte White","Brushed Gold"],"sizes":[{"label":"24\" × 24\"","price":8500},{"label":"36\" × 36\"","price":13500},{"label":"48\" × 48\"","price":19500}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Single panel, or repeated across a long wall.","motif":"arabesque","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":4,"title":"Flowing Lines Abstract","slug":"flowing-lines-abstract","description":"One continuous line, cut in steel. Minimal enough for a hallway, bold enough to carry a plain living-room wall on its own.","category":"abstract","collections":["Shop All","Abstract & Modern"],"material":"Mild steel","thickness":"1.5 mm","finishes":["Powder-coated Black","Copper","Matte White"],"sizes":[{"label":"24\" × 16\"","price":6500},{"label":"36\" × 24\"","price":9800},{"label":"48\" × 32\"","price":14200}],"leadTimeDays":4,"mounting":"Hidden keyhole hangers on the back — hangs flush, hardware included","placement":"Hallway or a plain living-room wall.","motif":"flowlines","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":5,"title":"City Skyline Silhouette","slug":"city-skyline-silhouette","description":"A modern skyline in layered steel, with lit windows cut through the towers. Made for offices, studios, and city apartments.","category":"abstract","collections":["Shop All","Abstract & Modern","Motivational & Office"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Stainless Steel"],"sizes":[{"label":"36\" × 12\"","price":8200},{"label":"48\" × 16\"","price":11800},{"label":"60\" × 20\"","price":15900}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Office, studio or city apartment.","motif":"skyline","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":6,"title":"Mountain Ridge Panorama","slug":"mountain-ridge-panorama","description":"Three ridgelines receding into the distance, cut as a single wide panel. The negative space does the work — your wall becomes the sky.","category":"nature","collections":["Shop All","Nature & Landscape","Living Room Statement Pieces","Terrace & Outdoor"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Copper","Brushed Gold"],"sizes":[{"label":"36\" × 14\"","price":8900},{"label":"48\" × 18\"","price":12900},{"label":"60\" × 22\"","price":17500}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Above a sofa or bed — wide, low wall.","motif":"mountains","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":7,"title":"Tree of Life","slug":"tree-of-life","description":"Branches and roots in balance inside a perfect circle. Every leaf is cut, not printed, so the piece changes with the light through the day.","category":"nature","collections":["Shop All","Nature & Landscape","Trees & Botanical","Living Room Statement Pieces"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Matte White"],"sizes":[{"label":"24\" round","price":9200},{"label":"36\" round","price":14200},{"label":"48\" round","price":19800}],"leadTimeDays":6,"mounting":"Hidden keyhole hangers on the back — hangs flush, hardware included","placement":"Living-room centrepiece, above a sofa.","motif":"tree","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":8,"title":"Deer in the Pines","slug":"deer-in-the-pines","description":"A stag standing in a pine forest at dusk, moon overhead. A quiet, storybook panel for a bedroom or reading corner.","category":"nature","collections":["Shop All","Nature & Landscape","Trees & Botanical"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Copper"],"sizes":[{"label":"24\" × 16\"","price":7800},{"label":"36\" × 24\"","price":11500},{"label":"48\" × 32\"","price":16200}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Bedroom or reading corner.","motif":"deer","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":9,"title":"Birds on a Branch","slug":"birds-on-a-branch","description":"Five birds resting on a blossom branch. Light, airy, and easy to place above a sofa, bed, or console table.","category":"nature","collections":["Shop All","Nature & Landscape","Trees & Botanical","Terrace & Outdoor"],"material":"Mild steel","thickness":"1.5 mm","finishes":["Powder-coated Black","Matte White","Brushed Gold"],"sizes":[{"label":"24\" × 16\"","price":5900},{"label":"36\" × 24\"","price":8600},{"label":"48\" × 32\"","price":12400}],"leadTimeDays":4,"mounting":"Hidden keyhole hangers on the back — hangs flush, hardware included","placement":"Above a sofa, bed or console table.","motif":"birds","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":10,"title":"Ocean Waves & Sun","slug":"ocean-waves-sun","description":"Layered waves under a rising sun, cut with clean geometric curves. Brings movement to bathrooms, kitchens, and coastal rooms.","category":"nature","collections":["Shop All","Nature & Landscape","Terrace & Outdoor"],"material":"Stainless steel 304","thickness":"1.5 mm","finishes":["Stainless Steel","Powder-coated Black","Copper"],"sizes":[{"label":"24\" round","price":9800},{"label":"36\" round","price":14800},{"label":"48\" round","price":20500}],"leadTimeDays":6,"mounting":"Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall","placement":"Bathroom, kitchen or coastal room.","motif":"waves","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":11,"title":"Family Name Monogram","slug":"family-name-monogram","description":"Your family name cut into a laurel wreath monogram. Add the name exactly as you want it to appear — we cut it to order and share a proof before production.","category":"personalised","collections":["Shop All","Personalised & House Signs"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Matte White"],"sizes":[{"label":"24\" round","price":10500},{"label":"36\" round","price":15500},{"label":"48\" round","price":21500}],"leadTimeDays":7,"mounting":"Hidden keyhole hangers on the back — hangs flush, hardware included","placement":"Entrance, living room or above a doorway.","motif":"monogram","personalised":true,"featured":true,"active":true,"imageUrl":null},{"id":12,"title":"Skull & Roses","slug":"skull-roses","description":"Skull framed by roses and thorns, CNC-cut from a single steel sheet. A bold gothic centrepiece for a living room or bedroom.","category":"abstract","collections":["Shop All","Best 5","Anime, Gaming & Pop Culture","Living Room Statement Pieces"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11800},{"label":"Medium — 24 × 16 in","price":16900},{"label":"Large — 36 × 24 in","price":24500},{"label":"XL — 48 × 32 in","price":32100}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Living room or bedroom centrepiece.","motif":"geometric","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":13,"title":"Samurai Circle","slug":"samurai-circle","description":"A samurai under a full moon, with pine trees, mountains and a pagoda — a round scene CNC-cut in steel.","category":"abstract","collections":["Shop All","Best 5","Anime, Gaming & Pop Culture","Living Room Statement Pieces"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":12300},{"label":"Medium — 24 × 16 in","price":17500},{"label":"Large — 36 × 24 in","price":25400},{"label":"XL — 48 × 32 in","price":33300}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Living room or anime / gaming room centrepiece.","motif":"geometric","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":14,"title":"Dragon & Sword","slug":"dragon-sword","description":"A dragon coiled around a sword, wings spread. A bold fantasy centrepiece, CNC-cut from a single steel sheet.","category":"abstract","collections":["Shop All","Best 5","Anime, Gaming & Pop Culture","Living Room Statement Pieces"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":13000},{"label":"Medium — 24 × 16 in","price":18500},{"label":"Large — 36 × 24 in","price":26800},{"label":"XL — 48 × 32 in","price":35200}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Living room or fantasy room centrepiece.","motif":"geometric","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":15,"title":"Sasuke & Crows","slug":"sasuke-crows","description":"Sasuke in profile with crows flying around a full moon, in a tall vertical panel. CNC-cut steel for an anime or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture","Tall & Narrow — Entryway"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11100},{"label":"Medium — 24 × 16 in","price":15900},{"label":"Large — 36 × 24 in","price":23100},{"label":"XL — 48 × 32 in","price":30200}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Anime or gaming room; tall, narrow wall.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":16,"title":"Naruto & Sasuke Duo","slug":"naruto-sasuke-duo","description":"Naruto and Sasuke side by side, split-face design. CNC-cut steel for an anime or gaming room.","category":"abstract","collections":["Shop All","Best 5","Anime, Gaming & Pop Culture"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11600},{"label":"Medium — 24 × 16 in","price":16500},{"label":"Large — 36 × 24 in","price":23900},{"label":"XL — 48 × 32 in","price":31400}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Anime or gaming room.","motif":"geometric","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":17,"title":"Cats Climbing Tree","slug":"cats-climbing-tree","description":"Four playful cats climbing a tree trunk, with a little mouse watching below. CNC-cut steel, fun for a living room or kids' room.","category":"nature","collections":["Shop All","Nature & Landscape","Trees & Botanical"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":10900},{"label":"Medium — 24 × 16 in","price":15500},{"label":"Large — 36 × 24 in","price":22500},{"label":"XL — 48 × 32 in","price":29500}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Living room or kids' room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":18,"title":"Naruto & Kurama","slug":"naruto-kurama","description":"Naruto with Kurama, the nine-tailed fox, curled around him. CNC-cut steel for an anime or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11800},{"label":"Medium — 24 × 16 in","price":16900},{"label":"Large — 36 × 24 in","price":24500},{"label":"XL — 48 × 32 in","price":32100}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Anime or gaming room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":19,"title":"Naruto — Striped Panel","slug":"naruto-striped-panel","description":"Naruto in profile on a tall striped panel. CNC-cut steel for an anime or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture","Tall & Narrow — Entryway"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":10400},{"label":"Medium — 24 × 16 in","price":14900},{"label":"Large — 36 × 24 in","price":21600},{"label":"XL — 48 × 32 in","price":28300}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Anime or gaming room; tall, narrow wall.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":20,"title":"Tree of Life Screen Panel","slug":"tree-of-life-screen-panel","description":"A large rectangular Tree of Life panel — use it as wall art, a room divider or a garden screen. CNC-cut steel, light and shadow through the branches.","category":"nature","collections":["Shop All","Nature & Landscape","Trees & Botanical","Terrace & Outdoor"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":13700},{"label":"Medium — 24 × 16 in","price":19500},{"label":"Large — 36 × 24 in","price":28300},{"label":"XL — 48 × 32 in","price":37100}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Wall art, room divider or garden screen.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":21,"title":"Geometric Deer","slug":"geometric-deer","description":"A geometric deer head with large antlers, made of sharp faceted lines. CNC-cut steel, modern and bold on a plain wall.","category":"nature","collections":["Shop All","Nature & Landscape"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":10900},{"label":"Medium — 24 × 16 in","price":15500},{"label":"Large — 36 × 24 in","price":22500},{"label":"XL — 48 × 32 in","price":29500}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Plain wall, living room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":22,"title":"Zebra — Striped Panel","slug":"zebra-striped-panel","description":"A zebra's head in flowing stripes, on a tall backlit-style panel. CNC-cut steel, striking over a dining table or fireplace.","category":"nature","collections":["Shop All","Best 5","Nature & Landscape","Tall & Narrow — Entryway","Living Room Statement Pieces"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":12500},{"label":"Medium — 24 × 16 in","price":17900},{"label":"Large — 36 × 24 in","price":26000},{"label":"XL — 48 × 32 in","price":34000}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Over a dining table or fireplace; tall wall.","motif":"geometric","personalised":false,"featured":true,"active":true,"imageUrl":null},{"id":23,"title":"Joker","slug":"joker","description":"The Joker in profile, with his painted smile and messy hair. CNC-cut steel for a movie or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11600},{"label":"Medium — 24 × 16 in","price":16500},{"label":"Large — 36 × 24 in","price":23900},{"label":"XL — 48 × 32 in","price":31400}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Movie or gaming room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":24,"title":"Venom Spider-Man","slug":"venom-spider-man","description":"Spider-Man's mask half taken over by Venom, with web detail. CNC-cut steel for a superhero or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11800},{"label":"Medium — 24 × 16 in","price":16900},{"label":"Large — 36 × 24 in","price":24500},{"label":"XL — 48 × 32 in","price":32100}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Superhero or gaming room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":25,"title":"Kurama — Nine-Tailed Fox","slug":"kurama-nine-tailed-fox","description":"Kurama, the nine-tailed fox, with all nine tails spread. CNC-cut steel for an anime or gaming room.","category":"abstract","collections":["Shop All","Anime, Gaming & Pop Culture"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":12300},{"label":"Medium — 24 × 16 in","price":17500},{"label":"Large — 36 × 24 in","price":25400},{"label":"XL — 48 × 32 in","price":33300}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Anime or gaming room.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":26,"title":"Peeking Eye Panel","slug":"peeking-eye-panel","description":"A woman's eye peeking through parted hands, in a tall vertical panel. CNC-cut steel, mysterious and modern.","category":"abstract","collections":["Shop All","Abstract & Modern","Tall & Narrow — Entryway"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":10200},{"label":"Medium — 24 × 16 in","price":14500},{"label":"Large — 36 × 24 in","price":21000},{"label":"XL — 48 × 32 in","price":27600}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Hallway or living room; tall, narrow wall.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":27,"title":"Motorbike Rider","slug":"motorbike-rider","description":"A motorbike rider leaning into a turn, in flowing wavy lines on a tall panel. CNC-cut steel for a biker or garage room.","category":"abstract","collections":["Shop All","Abstract & Modern","Tall & Narrow — Entryway"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11800},{"label":"Medium — 24 × 16 in","price":16900},{"label":"Large — 36 × 24 in","price":24500},{"label":"XL — 48 × 32 in","price":32100}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Biker or garage room; tall wall.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":28,"title":"Face in Branches","slug":"face-in-branches","description":"A face emerging from tangled branches, on a tall backlit-style panel. CNC-cut steel, dramatic over a sofa or in a hallway.","category":"abstract","collections":["Shop All","Abstract & Modern","Tall & Narrow — Entryway"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":11100},{"label":"Medium — 24 × 16 in","price":15900},{"label":"Large — 36 × 24 in","price":23100},{"label":"XL — 48 × 32 in","price":30200}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Over a sofa or in a hallway.","motif":"geometric","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":29,"title":"Possible Impossible","slug":"possible-impossible","description":"Motivational 'Impossible' / 'I'm Possible' decor for an office or study room, CNC-cut from a single steel sheet.","category":"abstract","collections":["Shop All","Motivational & Office"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":7600},{"label":"Medium — 24 × 16 in","price":10900},{"label":"Large — 36 × 24 in","price":15800},{"label":"XL — 48 × 32 in","price":20700}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Office or study room.","motif":"impossible","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":30,"title":"Hardcore Gamer — WASD Keys","slug":"hardcore-gamer-wasd-keys","description":"WASD keyboard keys sign for a gamer room. CNC-cut steel, bold and clean above a gaming desk.","category":"abstract","collections":["Shop All","Motivational & Office"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":8300},{"label":"Medium — 24 × 16 in","price":11900},{"label":"Large — 36 × 24 in","price":17300},{"label":"XL — 48 × 32 in","price":22600}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Above a gaming desk.","motif":"wasd","personalised":false,"featured":false,"active":true,"imageUrl":null},{"id":31,"title":"Think Big — Light Bulb Idea","slug":"think-big-light-bulb-idea","description":"A light bulb idea with 'Think Big' — motivational decor for an office or study room, CNC-cut from a single steel sheet.","category":"abstract","collections":["Shop All","Motivational & Office"],"material":"Mild steel","thickness":"2 mm","finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"sizes":[{"label":"Small — 18 × 12 in","price":9000},{"label":"Medium — 24 × 16 in","price":12900},{"label":"Large — 36 × 24 in","price":18700},{"label":"XL — 48 × 32 in","price":24500}],"leadTimeDays":5,"mounting":"Pre-drilled holes with wall spacers and screws included","placement":"Office or study room.","motif":"bulb","personalised":false,"featured":false,"active":true,"imageUrl":null}],"settings":{"id":1,"storeName":"Wall Aura","announcement":"Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available","deliveryFee":500,"freeDeliveryAbove":15000,"finishes":["Powder-coated Black","Brushed Gold","Copper","Stainless Steel","Matte White"],"customNameSizes":[{"label":"24\" wide","price":8500},{"label":"36\" wide","price":12500},{"label":"48\" wide","price":17500}]}}</script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

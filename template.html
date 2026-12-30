@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall Aura — Transforming Walls Into Art</title>
+<meta name="description" content="Wall Aura — steel CNC-cut wall art, made to order in Pakistan. Cash on delivery and bank transfer.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">WALL <span>AURA</span></div>
+    <nav><a href="#shop">Shop</a><a href="#best5">Best 5</a><a href="#custom">Custom Design</a></nav>
+    <button class="btn cart-btn" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+  <p class="announce">__ANNOUNCEMENT__</p>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Transforming Walls Into Art.</h1>
+    <p>Steel CNC-cut wall art, made to order. __PRODUCT_COUNT__ designs, PKR prices, cash on delivery across Pakistan.</p>
+    <a class="btn big" href="#shop">Find your piece</a>
+    <p class="hero-note">Delivery __DELIVERY_FEE__ — free above __FREE_ABOVE__</p>
+  </div>
+</section>
+
+<main class="wrap" id="shop">
+  <section id="best5">
+    <h2>★ Best 5</h2>
+    <p class="sec-note">The pieces people ask for first.</p>
+    <div class="grid" id="best5Grid">__BEST5_GRID__</div>
+  </section>
+
+  <section>
+    <h2>All designs — __PRODUCT_COUNT__</h2>
+    <div class="chips" id="chips">__CHIPS__</div>
+    <div class="grid" id="productGrid">__PRODUCT_GRID__</div>
+  </section>
+
+  <section id="custom" class="custom">
+    <h2>Custom Design — Something Uniquely Yours</h2>
+    <p>Tell us your idea, name or sign and we will cut it in steel. We share a proof before production.</p>
+    <form id="customForm">
+      <input name="name" required placeholder="Your name">
+      <input name="phone" required placeholder="Phone / WhatsApp">
+      <select name="category">
+        <option>Custom Wall Art</option>
+        <option>Personalised Names &amp; Monograms</option>
+        <option>Address &amp; Property Signs</option>
+        <option>Commercial &amp; Hospitality</option>
+      </select>
+      <textarea name="concept" required placeholder="Your idea — what should it say or show?"></textarea>
+      <input name="dimensions" placeholder="Size (e.g. 36 x 24 in)">
+      <input name="placement" placeholder="Where will it hang?">
+      <button class="btn big" type="submit">Send custom request</button>
+    </form>
+    <p id="customMsg" class="msg"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong>Wall Aura</strong> — Transforming Walls Into Art.</p>
+  <p>Cash on Delivery · Bank transfer (details shared after you place the order) · Delivery __DELIVERY_FEE__, free above __FREE_ABOVE__</p>
+  <p id="dataSource" class="tiny"></p>
+</footer>
+
+<div class="modal" id="productModal" hidden>
+  <div class="modal-card">
+    <button class="close" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-card">
+    <button class="close" id="cartClose">×</button>
+    <h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <p id="cartTotals"></p>
+    <form id="checkoutForm">
+      <input name="name" required placeholder="Your name">
+      <input name="phone" required placeholder="Phone / WhatsApp">
+      <input name="address" required placeholder="Delivery address">
+      <input name="city" required placeholder="City">
+      <select name="payment">
+        <option value="cod">Cash on Delivery</option>
+        <option value="bank_transfer">Bank Transfer</option>
+      </select>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button class="btn big" type="submit">Place order</button>
+    </form>
+    <p id="orderMsg" class="msg"></p>
+  </div>
+</div>
+
+<script id="embedded-data" type="application/json">__EMBEDDED_DATA__</script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+ "id": 1,
+ "storeName": "Wall Aura",
+ "announcement": "Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available",
+ "deliveryFee": 500,
+ "freeDeliveryAbove": 15000,
+ "finishes": [
+  "Powder-coated Black",
+  "Brushed Gold",
+  "Copper",
+  "Stainless Steel",
+  "Matte White"
+ ],
+ "customNameSizes": [
+  {
+   "label": "24\" wide",
+   "price": 8500
+  },
+  {
+   "label": "36\" wide",
+   "price": 12500
+  },
+  {
+   "label": "48\" wide",
+   "price": 17500
+  }
+ ]
+}
