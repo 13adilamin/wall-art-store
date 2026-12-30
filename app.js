@@ -203,7 +203,7 @@
 
   $('#dataSource').textContent = supabase
     ? 'Live data: Supabase — ' + products.length + ' designs.'
-    : 'Catalogue: seed data (31 designs) — live Supabase connection is being set up; prices are the store prices.';
+    : 'Catalogue: seed data (31 designs) — prices are the store prices.';
   renderCart();
   loadLive();
 })();

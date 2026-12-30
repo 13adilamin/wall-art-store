@@ -37,16 +37,23 @@ const best5grid = best5.map(card).join('\n');
 const chips = collections.map((c, i) => `<button class="chip${i === 0 ? ' on' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('\n');
 
 let html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+// Use replaceAll: several placeholders (notably __PRODUCT_COUNT__) occur
+// more than once in template.html, and String.replace() only replaces the
+// first occurrence, leaving a literal "__PRODUCT_COUNT__" in the live page.
 html = html
-  .replace('__STORE_NAME__', esc(settings.storeName))
-  .replace('__ANNOUNCEMENT__', esc(settings.announcement))
-  .replace('__DELIVERY_FEE__', rs(settings.deliveryFee))
-  .replace('__FREE_ABOVE__', rs(settings.freeDeliveryAbove))
-  .replace('__PRODUCT_COUNT__', String(products.length))
-  .replace('__CHIPS__', chips)
-  .replace('__BEST5_GRID__', best5grid)
-  .replace('__PRODUCT_GRID__', grid)
-  .replace('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));
+  .replaceAll('__STORE_NAME__', esc(settings.storeName))
+  .replaceAll('__ANNOUNCEMENT__', esc(settings.announcement))
+  .replaceAll('__DELIVERY_FEE__', rs(settings.deliveryFee))
+  .replaceAll('__FREE_ABOVE__', rs(settings.freeDeliveryAbove))
+  .replaceAll('__PRODUCT_COUNT__', String(products.length))
+  .replaceAll('__CHIPS__', chips)
+  .replaceAll('__BEST5_GRID__', best5grid)
+  .replaceAll('__PRODUCT_GRID__', grid)
+  .replaceAll('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));
+if (html.includes('__')) {
+  const leftover = [...new Set(html.match(/__[A-Z0-9_]+__/g) || [])];
+  if (leftover.length) throw new Error('Unreplaced placeholders in index.html: ' + leftover.join(', '));
+}
 fs.writeFileSync(path.join(__dirname, 'index.html'), html);
 
 const cfg = {
