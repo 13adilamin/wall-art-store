@@ -48,13 +48,17 @@
         sb('settings?id=eq.1&select=*'),
       ]);
       if (Array.isArray(ps) && ps.length) {
+        // Keep the embedded photo when Supabase has none for a product
+        // (the 14 previews are hosted with the site until their Supabase
+        // image_url is set) — otherwise the card falls back to a letter.
+        const embeddedById = Object.fromEntries(embedded.products.map((x) => [x.id, x]));
         products = ps.map((p) => ({
           id: p.legacy_id, title: p.title, slug: p.slug, description: p.description,
           category: p.category, collections: p.collections || [], material: p.material,
           thickness: p.thickness, finishes: p.finishes || [], sizes: p.sizes || [],
           leadTimeDays: p.lead_time_days, mounting: p.mounting, placement: p.placement_line,
           motif: p.motif, personalised: p.personalised, featured: p.featured,
-          active: p.active, imageUrl: p.image_url,
+          active: p.active, imageUrl: p.image_url || (embeddedById[p.legacy_id] && embeddedById[p.legacy_id].imageUrl) || null,
         }));
       }
       if (Array.isArray(st) && st.length) {
@@ -86,18 +90,32 @@
       <div class="card-body"><h3>${esc(p.title)} ${badge}</h3>
       <p class="desc">${esc(p.description)}</p>
       <p class="price">from ${rs(fromPrice(p))}</p>
-      <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din</p>
+      <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} days</p>
       <p class="sizes">${sizes}</p>
       <p class="finishes">Finishes: ${esc(p.finishes.join(', '))}</p>
       <a class="btn view" href="#product-${esc(p.slug)}">View &amp; add to cart</a></div></article>`;
   }
+  // Home cards: photo + name + price only; the whole card is one link
+  // to the product page (details live there, not on the card).
+  function homeCard(p) {
+    return `<a class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}" href="#product-${esc(p.slug)}">
+      ${photoHtml(p)}
+      <div class="card-body"><h3>${esc(p.title)}</h3>
+      <p class="price">from ${rs(fromPrice(p))}</p></div></a>`;
+  }
   function renderHomeGrids() {
     const best5 = products.filter((p) => p.collections.includes('Best 5'));
+    const islamic = products.filter((p) => p.collections.includes('Islamic Calligraphy'));
+    const nature = products.filter((p) => p.collections.includes('Nature & Landscape'));
     const newIds = [35, 34, 33, 32];
+    const set = (sel, list) => { const el = $(sel); if (el) el.innerHTML = list.map(homeCard).join(''); };
+    set('#islamicGrid', islamic);
+    set('#best5Grid', best5);
+    set('#natureGrid', nature.slice(0, 4));
+    set('#best5Grid2', best5);
     const ng = $('#newGrid');
-    if (ng) ng.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(card).join('');
-    $('#best5Grid').innerHTML = best5.map(card).join('');
-    $('#productGrid').innerHTML = products.map(card).join('');
+    if (ng) ng.innerHTML = newIds.map((id) => products.find((p) => p.id === id)).filter(Boolean).map(homeCard).join('');
+    set('#productGrid', products);
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   }
@@ -226,7 +244,7 @@
         <h1 class="detail-title">${esc(p.title.toUpperCase())}</h1>
         <p class="price detail-price" id="detailPrice">${rs(detailSel.size.price)}</p>
         <p class="desc">${esc(p.description)}</p>
-        <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din to make · ${esc(p.placement || '')}</p>
+        <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} days to make · ${esc(p.placement || '')}</p>
         <div class="opt-group"><h3>Choose Finish</h3><div class="pill-row" id="detailFinishes">
           ${p.finishes.map((f) => `<button class="pill finish-pill${f === detailSel.finish ? ' on' : ''}" type="button" data-finish="${esc(f)}"><span class="dot" style="background:${FINISH_COLOURS[f] || '#999'}"></span>${esc(f)}</button>`).join('')}
         </div></div>
@@ -251,11 +269,11 @@
       <p><strong>Material:</strong> ${esc(p.material)} · <strong>Thickness:</strong> ${esc(p.thickness)}</p>
       <p><strong>Mounting:</strong> ${esc(p.mounting || 'Hardware included.')}</p>
       <p><strong>Where it works:</strong> ${esc(p.placement || '')}</p>
-      <p><strong>Lead time:</strong> ${p.leadTimeDays} din — every piece is cut to order, never from a shelf.</p>
+      <p><strong>Lead time:</strong> ${p.leadTimeDays} days — every piece is cut to order, never from a shelf.</p>
       <p><strong>Finishes:</strong> ${esc(p.finishes.join(', '))}</p>
     </div>
     <div class="tab-panel" id="tab-delivery" hidden>
-      <p><strong>Delivery:</strong> ${rs(settings.deliveryFee)} across Pakistan, free above ${rs(settings.freeDeliveryAbove)}. Your piece is made to order in ${p.leadTimeDays} din, then dispatched.</p>
+      <p><strong>Delivery:</strong> ${rs(settings.deliveryFee)} across Pakistan, free above ${rs(settings.freeDeliveryAbove)}. Your piece is made to order in ${p.leadTimeDays} days, then dispatched.</p>
       <p><strong>Payment:</strong> Cash on Delivery, or bank transfer (details shared after you place the order).</p>
       <p><strong>Returns:</strong> every piece is made to order for you, so please check the size and finish before ordering. If a piece arrives damaged, tell Wall Aura with photos and it will be remade.</p>
     </div>
@@ -412,6 +430,7 @@
   const VIEWS = { home: 'view-home', shop: 'view-shop', detail: 'view-detail', cart: 'view-cart', checkout: 'view-checkout' };
   function showView(name) {
     Object.entries(VIEWS).forEach(([k, id]) => { document.getElementById(id).hidden = k !== name; });
+    document.body.classList.toggle('is-home', name === 'home');
     $('#cartDrawer').hidden = true;
   }
   function route() {
@@ -548,9 +567,11 @@
   // Hero video fallback: if our own video cannot load, show the CSS disc hero.
   const heroVideo = document.querySelector('.hero-video');
   if (heroVideo) {
+    if (window.matchMedia('(max-width: 768px)').matches) heroVideo.poster = 'hero-poster-portrait.jpg';
     const noVideo = () => { const h = document.querySelector('.hero'); if (h) h.classList.add('hero-no-video'); };
     heroVideo.addEventListener('error', noVideo);
-    const src = heroVideo.querySelector('source'); if (src) src.addEventListener('error', noVideo);
+    const srcs = heroVideo.querySelectorAll('source');
+    srcs.forEach((src, i) => src.addEventListener('error', () => { if (i === srcs.length - 1) noVideo(); }));
     setTimeout(() => { if (heroVideo.readyState < 2 && heroVideo.networkState === 3) noVideo(); }, 4000);
   }
   window.addEventListener('hashchange', route);

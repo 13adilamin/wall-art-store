@@ -35,12 +35,23 @@ function card(p) {
     <h3>${esc(p.title)} ${badge}</h3>
     <p class="desc">${esc(p.description)}</p>
     <p class="price">from ${rs(fromPrice(p))}</p>
-    <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} din</p>
+    <p class="meta">${esc(p.material)} · ${esc(p.thickness)} · ${p.leadTimeDays} days</p>
     <p class="sizes">${sizes}</p>
     <p class="finishes">Finishes: ${finishes}</p>
     <a class="btn view" href="#product-${esc(p.slug)}">View &amp; add to cart</a>
   </div>
 </article>`;
+}
+
+// Home cards: photo + name + price only; the whole card links to the product.
+function homeCard(p) {
+  return `<a class="card card-home" data-id="${p.id}" data-collections="${esc(p.collections.join('|'))}" href="#product-${esc(p.slug)}">
+  ${photoHtml(p)}
+  <div class="card-body">
+    <h3>${esc(p.title)}</h3>
+    <p class="price">from ${rs(fromPrice(p))}</p>
+  </div>
+</a>`;
 }
 
 const tileCollections = [
@@ -58,10 +69,13 @@ const tiles = tileCollections.map((t) => {
 const newArrivals = [35, 34, 33, 32]
   .map((id) => products.find((p) => p.id === id))
   .filter(Boolean);
-const newGrid = newArrivals.map(card).join('\n');
+const newGrid = newArrivals.map(homeCard).join('\n');
 
-const grid = products.map(card).join('\n');
-const best5grid = best5.map(card).join('\n');
+const grid = products.map(homeCard).join('\n');
+const best5grid = best5.map(homeCard).join('\n');
+const islamicGrid = products.filter((p) => p.collections.includes('Islamic Calligraphy')).map(homeCard).join('\n');
+const natureGrid = products.filter((p) => p.collections.includes('Nature & Landscape')).slice(0, 4).map(homeCard).join('\n');
+const best5grid2 = best5.map(homeCard).join('\n');
 const chips = collections.map((c, i) => `<button class="chip${i === 0 ? ' on' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('\n');
 
 let html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
@@ -78,6 +92,9 @@ html = html
   .replaceAll('__COLLECTION_TILES__', tiles)
   .replaceAll('__NEW_GRID__', newGrid)
   .replaceAll('__BEST5_GRID__', best5grid)
+  .replaceAll('__ISLAMIC_GRID__', islamicGrid)
+  .replaceAll('__NATURE_GRID__', natureGrid)
+  .replaceAll('__BEST5_GRID2__', best5grid2)
   .replaceAll('__PRODUCT_GRID__', grid)
   .replaceAll('__EMBEDDED_DATA__', JSON.stringify({ products, settings }));
 if (html.includes('__')) {
