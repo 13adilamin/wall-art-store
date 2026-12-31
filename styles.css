@@ -31,7 +31,7 @@ form{display:grid;gap:12px;margin-top:16px}
    text sliding in/out at the edges look like a ticker, not a cut-off line. */
 .announce{text-align:left;color:#111;font-size:11px;margin:0;padding:8px 0;background:#fff;border-bottom:1px solid #eee;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .announce a{font-weight:700;text-decoration:underline}
-.announce-track{display:inline-block;white-space:nowrap;animation:announce-scroll 18s linear infinite;will-change:transform}
+.announce-track{display:inline-block;white-space:nowrap;animation:announce-scroll 40s linear infinite;will-change:transform}
 @keyframes announce-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.announce-track{animation:none}}
 
@@ -231,7 +231,7 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .marquee-section{padding:36px 0 8px;overflow:hidden}
 .marquee-section .section-title{margin-bottom:8px}
 .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.marquee-track{display:flex;width:max-content;animation:marquee-scroll 60s linear infinite;will-change:transform}
+.marquee-track{display:flex;width:max-content;animation:marquee-scroll 120s linear infinite;will-change:transform}
 .marquee-set{display:flex;gap:12px;padding-right:12px}
 .marquee .card{flex:0 0 168px}
 .marquee .card-home h3{font-size:13px}
