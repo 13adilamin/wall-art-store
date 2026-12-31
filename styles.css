@@ -4,6 +4,14 @@
    space, large rounded corners. Mobile-first (360px), system fonts only,
    no external requests except Supabase. */
 *{box-sizing:border-box}
+/* Ek hi rule, sab jagah — panel khulte hi navbar pill bane to:
+   --pill-drop = pill aur upar (screen top / announcement) ke beech
+   ka gap, pill kabhi upar se touch nahi karta;
+   --panel-gap = pill ke neeche aur panel ke upar ke beech ka gap.
+   CSS (.top.scrolled) aur JS (panel ki top naap) dono yahi do
+   values padhte hain, taaki har page, har scroll position par
+   ek hi format rahe. */
+:root{--pill-drop:12px;--panel-gap:8px}
 html{scroll-behavior:smooth}
 /* overflow-x:clip (not hidden): overflow-x:hidden on html/body breaks
    position:sticky in Chrome/Android, so the header scrolled away with
@@ -58,7 +66,7 @@ form{display:grid;gap:12px;margin-top:16px}
    background, shadow, blur — transitions together on one .45s
    ease-out curve, so nothing snaps or pops mid-morph. */
 .top{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(5px) saturate(1.6);backdrop-filter:blur(5px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px rgba(17,17,17,.08);position:sticky;top:0;z-index:10;will-change:transform;transition:margin .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),border-radius .45s cubic-bezier(.22,1,.36,1),background-color .45s ease,box-shadow .45s ease,border-color .45s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease}
-.top.scrolled{margin:0 12px;transform:translateY(12px);border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(5px) saturate(1.7);backdrop-filter:blur(5px) saturate(1.7);box-shadow:0 12px 32px rgba(17,17,17,.16)}
+.top.scrolled{margin:0 12px;transform:translateY(var(--pill-drop,12px));border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(5px) saturate(1.7);backdrop-filter:blur(5px) saturate(1.7);box-shadow:0 12px 32px rgba(17,17,17,.16)}
 /* In-header search: tapping the search icon turns the navbar itself
    into the search bar (no separate bar below, no scroll jump); Enter,
    the × button, or tapping the icon again turns it back into the

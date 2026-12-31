@@ -1262,10 +1262,19 @@
   // click handler above (which also refreshes the cart page); no
   // separate #cartItems listener, or items would be removed twice.
   $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
-  // Side panel — 3-line button (right, after Cart) slides the panel
-  // in from the LEFT and turns into an ×; tapping the × again, the
-  // dimmed overlay, a category link, or Esc closes it. The panel
-  // locks background scrolling while open.
+  // Background scroll lock — overflow:hidden on html/body NAHI lagana:
+  // Chrome/Android mein html ya body par overflow:hidden lagte hi
+  // sticky navbar kaam karna band kar deta hai — page thoda neeche
+  // scroll karke panel kholo to navbar upar se gayab ho jata hai
+  // (user ki screenshot wali shikayat). Is liye scroll ko touchmove /
+  // wheel events rok kar band karte hain: panel ke andar se aane wale
+  // event ko chhod dete hain (uski list scroll hoti rahe), baaki har
+  // jagah se aane wala scroll rok dete hain.
+  const panelScrollLock = (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest('#sidePanel')) return;
+    e.preventDefault();
+  };
   const menuBtn = $('#menuBtn');
   const sidePanel = $('#sidePanel');
   const sideOverlay = $('#sidePanelOverlay');
@@ -1278,8 +1287,8 @@
     menuBtn.setAttribute('aria-label', 'Open categories menu');
     sideOverlay.classList.remove('show');
     setTimeout(() => { sideOverlay.hidden = true; }, 350);
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
+    document.removeEventListener('touchmove', panelScrollLock, { passive: false });
+    document.removeEventListener('wheel', panelScrollLock, { passive: false });
     document.body.classList.remove('side-panel-open');
     // Panel ki inline top/height wapas CSS wali default par.
     sidePanel.style.top = '';
@@ -1298,12 +1307,11 @@
     menuBtn.setAttribute('aria-label', 'Close categories menu');
     sideOverlay.hidden = false;
     requestAnimationFrame(() => sideOverlay.classList.add('show'));
-    // Neeche wala (page peeche wala) scroll ruk jaye jab panel khula ho:
-    // sirf body par overflow:hidden phone par kaafi nahi hota, is liye
-    // html par bhi lagana parta hai. Panel ki apni list phir bhi scroll
-    // hoti hai (uski nav ka overflow-y:auto alag hai).
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
+    // Neeche wala (page peeche wala) scroll ruk jaye jab panel khula
+    // ho — event rok kar, overflow:hidden lagaye baghair (wohi
+    // overflow navbar ko gayab kar deta tha).
+    document.addEventListener('touchmove', panelScrollLock, { passive: false });
+    document.addEventListener('wheel', panelScrollLock, { passive: false });
     document.body.classList.add('side-panel-open');
     // Panel open hote hi navbar pill ban jaye — chahe page upar hi ho:
     // pill floating lagegi, panel uske neeche se khulega.
@@ -1313,12 +1321,18 @@
     // neeche categories panel, har jagah ek hi format. Pill ki final
     // position se naapa jata hai: page upar ho to announcement bar ki
     // height bhi judti hai (scroll karne par wo upar chala jata hai),
-    // phir pill ka 12px drop + navbar ki height + 8px gap. CSS wala
-    // top (108px/116px) fallback rehta hai agar ye na chal paye.
+    // phir pill ka drop + navbar ki height + panel gap. Drop aur gap
+    // dono CSS wali ek hi rule (:root --pill-drop / --panel-gap) se
+    // padhe jate hain — yahan hardcode nahi, taaki format kabhi
+    // alag na ho. CSS wala top (108px/116px) fallback rehta hai agar
+    // ye na chal paye.
     const topEl = document.querySelector('.top');
     const announceEl = document.querySelector('.announce');
     const announceH = window.scrollY <= 0 && announceEl ? announceEl.offsetHeight : 0;
-    const panelTop = Math.ceil(announceH + 12 + topEl.offsetHeight + 8);
+    const rootStyle = getComputedStyle(document.documentElement);
+    const pillDrop = parseFloat(rootStyle.getPropertyValue('--pill-drop')) || 12;
+    const panelGap = parseFloat(rootStyle.getPropertyValue('--panel-gap')) || 8;
+    const panelTop = Math.ceil(announceH + pillDrop + topEl.offsetHeight + panelGap);
     sidePanel.style.top = panelTop + 'px';
     sidePanel.style.height = 'calc(100dvh - ' + panelTop + 'px - 16px)';
   };
