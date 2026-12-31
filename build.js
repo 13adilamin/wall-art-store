@@ -118,7 +118,10 @@ let html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 // Use replaceAll: several placeholders (notably __PRODUCT_COUNT__) occur
 // more than once in template.html, and String.replace() only replaces the
 // first occurrence, leaving a literal "__PRODUCT_COUNT__" in the live page.
+// Ticker text: the Manager's announcement setting + the delivery line.
+const announceMsg = (settings.announcement ? settings.announcement + ' · ' : '') + 'Delivery ' + rs(settings.deliveryFee) + ', free above ' + rs(settings.freeDeliveryAbove);
 html = html
+  .replaceAll('__ANNOUNCE_TEXT__', esc(announceMsg))
   .replaceAll('__STORE_NAME__', esc(settings.storeName))
   .replaceAll('__ANNOUNCEMENT__', esc(settings.announcement))
   .replaceAll('__DELIVERY_FEE__', rs(settings.deliveryFee))

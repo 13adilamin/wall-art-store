@@ -162,10 +162,12 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .card-home .card-body{padding:10px 12px}
 .card-home h3{font-size:14px}
 .card-home .price{font-size:16px;margin:0}
-.photo{aspect-ratio:4/3;background:#F5F1E8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B39A4A;gap:4px}
+.photo{aspect-ratio:1/1;background:#F5F1E8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B39A4A;gap:4px}
 .photo span{font-family:Georgia,serif;font-size:64px;font-weight:700;line-height:1;color:#b39a4a}
 .photo small{color:#8a8272;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* Full picture, never cropped: contain shows the whole design in the
+   square box (tall, square or wide) instead of cutting its edges. */
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
 .card-body{padding:16px;display:flex;flex-direction:column;flex:1}
 .card-body h3{margin:0 0 6px;font-size:17px;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .badge{color:#B39A4A;font-size:12px;white-space:nowrap}
@@ -224,14 +226,15 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .cart-line button{background:none;border:1px solid #ddd;color:#111;border-radius:8px;cursor:pointer;padding:6px 10px;min-height:36px}
 
 /* Auto-scrolling designs row — a continuous marquee of the site's own
-   product cards. The track holds two identical sets side by side, so
-   translating it by -50% loops seamlessly. Pauses on hover / touch /
-   when scrolled out of view; with reduced motion it becomes a plain
-   swipeable row instead of moving on its own. */
+   product cards. The row is a real horizontal scroller, so customers
+   can also drag / swipe it by hand; the auto-scroll is driven by JS
+   (app.js) on the same scrollLeft, and wraps by one set width so the
+   loop never ends. The track holds two identical sets side by side. */
 .marquee-section{padding:36px 0 8px;overflow:hidden}
 .marquee-section .section-title{margin-bottom:8px}
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.marquee-track{display:flex;width:max-content;animation:marquee-scroll 120s linear infinite;will-change:transform}
+.marquee{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee-track{display:flex;width:max-content}
 .marquee-set{display:flex;gap:12px;padding-right:12px}
 .marquee .card{flex:0 0 168px}
 /* Marquee photos must show the whole picture, never cropped: the
@@ -242,13 +245,12 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .marquee .card-home h3{font-size:13px}
 .marquee .card-home .price{font-size:15px}
 .marquee .buy-now-card{margin:0 10px 10px;min-height:44px;font-size:14px}
-@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marquee:hover .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){
-  .marquee-track{animation:none}
-  .marquee{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .marquee::-webkit-scrollbar{display:none}
-}
+/* Product photo lightbox: tapping the big picture on the product page
+   opens it full-screen (zoom). Tap anywhere, the × button, or Esc to close. */
+.main-photo{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:92vh;object-fit:contain;background:#F5F1E8;border-radius:12px}
+.lightbox-close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(17,17,17,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 @media(min-width:720px){
   .marquee .card{flex:0 0 220px}
   .marquee-section{padding:44px 0 8px}

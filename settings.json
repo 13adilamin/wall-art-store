@@ -2,6 +2,8 @@
  "id": 1,
  "storeName": "Wall Aura",
  "announcement": "Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available",
+ "announceSpeedSec": 40,
+ "marqueeSpeedSec": 120,
  "deliveryFee": 500,
  "freeDeliveryAbove": 15000,
  "finishes": [

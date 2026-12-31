@@ -93,6 +93,8 @@
       if (Array.isArray(st) && st.length) {
         settings = {
           storeName: st[0].store_name, announcement: st[0].announcement,
+          announceSpeedSec: st[0].announce_speed_sec ?? 40,
+          marqueeSpeedSec: st[0].marquee_speed_sec ?? 120,
           deliveryFee: st[0].delivery_fee, freeDeliveryAbove: st[0].free_delivery_above,
           finishes: st[0].finishes, customNameSizes: st[0].custom_name_sizes,
         };
@@ -199,14 +201,21 @@
     location.hash = '#checkout';
   }
   // Auto-scrolling designs row: the same home cards, twice in a row —
-  // the second set (aria-hidden) makes the CSS marquee loop seamless.
+  // the second set (aria-hidden) makes the JS scroll loop seamless.
   // Card clicks and Buy Now are handled by the delegated body handler,
   // exactly like every other card on the site.
+  let marqueeSetW = 0;
+  function measureMarquee() {
+    const track = document.getElementById('marqueeTrack');
+    const set = track && track.querySelector('.marquee-set');
+    marqueeSetW = set ? set.offsetWidth : 0;
+  }
   function renderMarquee() {
     const track = $('#marqueeTrack');
     if (!track) return;
     const set = activeProducts().map(homeCard).join('');
     track.innerHTML = '<div class="marquee-set">' + set + '</div><div class="marquee-set" aria-hidden="true">' + set + '</div>';
+    measureMarquee();
   }
   function renderHomeGrids() {
     const set = (sel, list) => { const el = $(sel); if (el) el.innerHTML = list.map(homeCard).join(''); };
@@ -427,13 +436,15 @@
     }
     detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], variant: 'black', qty: 1 };
     const primary = p.collections.find((c) => c !== 'Shop All' && c !== 'Best 5') || 'Shop All';
-    const also = products.filter((x) => x.id !== p.id && x.collections.includes(primary));
-    while (also.length < 4) { const next = products.find((x) => x.id !== p.id && !also.includes(x)); if (!next) break; also.push(next); }
+    // "You Might Also Like": only products from this product's own
+    // category — never padded with other categories.
+    const also = products.filter((x) => x.id !== p.id && x.category === p.category);
     body.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span>/</span> <a href="#shop">Shop</a> <span>/</span> <a href="#collection-${slugify(primary)}">${esc(primary)}</a> <span>/</span> <span>${esc(p.title)}</span></nav>
     <div class="buy-box">
       <div class="buy-media">
         <div class="main-photo" id="detailMain">${variantPhotoHtml(p, 'black', 'main')}</div>
+        <p class="tiny">Tap the picture to see it full-screen</p>
       </div>
       <div class="buy-info">
         <h1 class="detail-title">${esc(p.title.toUpperCase())}</h1>
@@ -491,6 +502,23 @@
   }
   function wireDetail() {
     const p = detailSel.p;
+    // Tap the big picture to zoom: full-screen lightbox of the finish
+    // currently shown. Tap anywhere, the × button, or Esc to close.
+    const openZoom = () => {
+      const img = document.querySelector('#detailMain img');
+      if (!img || !img.getAttribute('src')) return;
+      const box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', p.title + ' — full picture');
+      box.innerHTML = `<button class="lightbox-close" type="button" aria-label="Close">×</button><img src="${esc(img.getAttribute('src'))}" alt="${esc(p.title)}">`;
+      const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(box);
+    };
+    document.getElementById('detailMain').addEventListener('click', openZoom);
     const setVariant = (v) => {
       detailSel.variant = v;
       document.querySelectorAll('#detailFinishes .finish-pill').forEach((x) => x.classList.toggle('on', x.dataset.variant === v));
@@ -775,7 +803,17 @@
       window.scrollTo(0, 0);
     }
   }
+  // Announcement ticker text + speed come from settings (Manager >
+  // Shop Settings), so the owner can edit them with no redeploy.
+  // The ticker shows the announcement, then the delivery line.
+  function applyAnnouncement() {
+    const msg = (settings.announcement ? settings.announcement + ' · ' : '') + 'Delivery ' + rs(settings.deliveryFee) + ', free above ' + rs(settings.freeDeliveryAbove);
+    document.querySelectorAll('.announce-msg').forEach((el) => { el.textContent = msg; });
+    const track = document.querySelector('.announce-track');
+    if (track) track.style.animationDuration = Math.max(10, Number(settings.announceSpeedSec) || 40) + 's';
+  }
   function renderAll() {
+    applyAnnouncement();
     renderHomeGrids();
     const hash = location.hash || '#home';
     if (hash.startsWith('#product-')) renderDetail(decodeURIComponent(hash.slice(9)));
@@ -839,15 +877,41 @@
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   });
-  // Marquee pause: touch holds the row still, and it stops moving
-  // while scrolled out of view (saves battery/CPU). Hover pause is CSS.
+  // Marquee driver: auto-scroll + manual scroll by hand. The row is a
+  // real horizontal scroller; this advances its scrollLeft and wraps
+  // back by one set width, so the loop never ends. A hand drag, hover
+  // or touch holds it still, and it resumes ~2s after the hand leaves.
+  // Out of view it stops (battery); reduced motion = manual only.
   const marquee = document.getElementById('marquee');
   if (marquee) {
-    marquee.addEventListener('touchstart', () => marquee.classList.add('paused'), { passive: true });
-    marquee.addEventListener('touchend', () => setTimeout(() => marquee.classList.remove('paused'), 1500), { passive: true });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false, resumeTimer = null, lastTs = 0, inView = true;
+    const speedSec = () => Math.max(20, Number(settings.marqueeSpeedSec) || 120);
+    const step = (ts) => {
+      if (!reduced && !paused && inView && marqueeSetW > 0) {
+        const dt = lastTs ? Math.min(100, ts - lastTs) : 0;
+        marquee.scrollLeft += (marqueeSetW / speedSec()) * (dt / 1000);
+        if (marquee.scrollLeft >= marqueeSetW) marquee.scrollLeft -= marqueeSetW;
+      }
+      lastTs = ts;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    const hold = () => { paused = true; marquee.classList.add('paused'); clearTimeout(resumeTimer); };
+    const release = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; marquee.classList.remove('paused'); }, 2000); };
+    marquee.addEventListener('pointerdown', hold);
+    window.addEventListener('pointerup', release);
+    marquee.addEventListener('mouseenter', hold);
+    marquee.addEventListener('mouseleave', release);
+    marquee.addEventListener('scroll', () => {
+      // A fast hand fling can jump past the wrap point between frames.
+      if (marqueeSetW > 0 && marquee.scrollLeft >= marqueeSetW) marquee.scrollLeft -= marqueeSetW;
+    }, { passive: true });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => entries.forEach((en) => marquee.classList.toggle('paused', !en.isIntersecting))).observe(marquee);
+      new IntersectionObserver((entries) => entries.forEach((en) => { inView = en.isIntersecting; if (inView) measureMarquee(); })).observe(marquee);
     }
+    window.addEventListener('resize', measureMarquee);
+    measureMarquee();
   }
   // Search toggle in the header (the search icon shows/hides the bar).
   $('#searchBtn').addEventListener('click', () => {
