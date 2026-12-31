@@ -18,7 +18,7 @@ function photoHtml(p) {
   if (p.imageUrl) {
     // onerror: if a Supabase photo is not uploaded yet, fall back to the
     // honest steel placeholder instead of a broken image.
-    return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
+    return `<div class="photo"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" draggable="false" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
   }
   // No confident real photo exists for this product yet: an honest,
   // elegant steel placeholder on a light card — never a fake product photo.
@@ -78,7 +78,7 @@ const circleCollections = [
 ];
 const circles = circleCollections.map((t) => {
   const p = products.find((x) => x.id === t.rep);
-  const img = p && p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(t.name)}" loading="lazy">` : '';
+  const img = p && p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(t.name)}" loading="lazy" draggable="false">` : '';
   return `<a class="cat-circle" href="#collection-${slugify(t.name)}"><span class="cat-circle-photo">${img}</span><span class="cat-circle-name">${esc(t.name)}</span></a>`;
 }).join('\n');
 
@@ -94,7 +94,7 @@ const tiles = tileCollections.map((t) => {
   const circleRep = circleCollections.find((c) => c.name === t.name);
   const rep = (circleRep && products.find((p) => p.id === circleRep.rep)) ||
     products.find((p) => p.collections.includes(t.name) && p.imageUrl);
-  const img = rep ? `<img class="tile-photo" src="${esc(rep.imageUrl)}" alt="" loading="lazy">` : '';
+  const img = rep ? `<img class="tile-photo" src="${esc(rep.imageUrl)}" alt="" loading="lazy" draggable="false">` : '';
   return `<button class="tile${t.wide ? ' tile-wide' : ''}" type="button" data-explore="${esc(t.name)}">${img}<strong>${esc(t.name)}</strong><span>${n} designs</span></button>`;
 }).join('\n');
 

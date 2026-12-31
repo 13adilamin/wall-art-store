@@ -157,7 +157,7 @@
       const name = c.collection;
       const repEntry = Object.entries(CIRCLE_REPS).find(([k]) => normName(k) === key);
       const rep = (repEntry && activeProducts().find((p) => p.id === repEntry[1])) || byCollection(name).find((p) => p.imageUrl) || byCollection(name)[0];
-      const img = rep && rep.imageUrl ? `<img src="${esc(rep.imageUrl)}" alt="${esc(name)}" loading="lazy">` : '';
+      const img = rep && rep.imageUrl ? `<img src="${esc(rep.imageUrl)}" alt="${esc(name)}" loading="lazy" draggable="false">` : '';
       html += `<a class="cat-circle" href="#collection-${slugify(name)}"><span class="cat-circle-photo">${img}</span><span class="cat-circle-name">${esc(name)}</span></a>
 `;
     });
@@ -174,7 +174,7 @@
   // ---------- shared bits ----------
   function photoHtml(p, cls) {
     if (p.imageUrl) {
-      return `<div class="photo ${cls || ''}"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
+      return `<div class="photo ${cls || ''}"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" draggable="false" onerror="this.outerHTML='<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small>'"></div>`;
     }
     return `<div class="photo ${cls || ''}" aria-label="${esc(p.title)} — CNC-cut steel"><span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span><small>CNC-cut steel</small></div>`;
   }
@@ -186,7 +186,7 @@
     const src = variantUrl(p, variant);
     if (!src) return photoHtml(p, cls);
     if (variant !== 'black' && p.imageUrl) {
-      return `<div class="photo ${cls || ''}"><img src="${esc(src)}" alt="${esc(p.title)} — ${esc(variantName(variant))}" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='${esc(p.imageUrl)}'"></div>`;
+      return `<div class="photo ${cls || ''}"><img src="${esc(src)}" alt="${esc(p.title)} — ${esc(variantName(variant))}" loading="eager" fetchpriority="high" draggable="false" onerror="this.onerror=null;this.src='${esc(p.imageUrl)}'"></div>`;
     }
     return photoHtml(p, cls);
   }
@@ -590,7 +590,7 @@
     wireDetail();
   }
   function photoThumb(p) {
-    if (p.imageUrl) return `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}">`;
+    if (p.imageUrl) return `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" draggable="false">`;
     return `<span>${esc((p.motif || p.title).slice(0, 1).toUpperCase())}</span>`;
   }
   function wireDetail() {
@@ -604,7 +604,7 @@
       box.className = 'lightbox';
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-label', p.title + ' — full picture');
-      box.innerHTML = `<button class="lightbox-close" type="button" aria-label="Close">×</button><img src="${esc(img.getAttribute('src'))}" alt="${esc(p.title)}">`;
+      box.innerHTML = `<button class="lightbox-close" type="button" aria-label="Close">×</button><img src="${esc(img.getAttribute('src'))}" alt="${esc(p.title)}" draggable="false">`;
       const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
       const onKey = (e) => { if (e.key === 'Escape') close(); };
       box.addEventListener('click', close);
@@ -1176,6 +1176,7 @@
       const d = document.createElement('span');
       d.className = 'custom-preview';
       const img = document.createElement('img');
+      img.draggable = false;
       img.src = URL.createObjectURL(file);
       img.alt = file.name;
       const rm = document.createElement('button');
@@ -1306,6 +1307,16 @@
     srcs.forEach((src, i) => src.addEventListener('error', () => { if (i === srcs.length - 1) noVideo(); }));
     setTimeout(() => { if (heroVideo.readyState < 2 && heroVideo.networkState === 3) noVideo(); }, 4000);
   }
+  // Image-download protection (deterrent, not a lock): block the
+  // right-click "Save image" menu and drag-out on every picture on
+  // every page — home cards, detail photo, circles, marquee, "You
+  // Might Also Like", cart thumbnails, lightbox, custom previews.
+  // Delegated, so it covers pictures rendered later too. Only <img>
+  // is blocked: right-click elsewhere, taps, scrolling, cart,
+  // checkout and the WhatsApp button all work as before. Screenshots
+  // and fetching an image URL from page source cannot be blocked.
+  document.addEventListener('contextmenu', (e) => { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
   window.addEventListener('hashchange', route);
   $('#dataSource').textContent = supabase
     ? 'Live data: Supabase — ' + products.length + ' designs.'

@@ -15,6 +15,12 @@ html,body{overflow-x:hidden}
 html,body{overflow-x:clip}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#111;line-height:1.55;-webkit-text-size-adjust:100%}
 img{max-width:100%}
+/* Image-download protection (a deterrent, not a lock): the rules below
+   stop the mobile long-press save callout and image selection on
+   pictures; app.js blocks the right-click menu and drag-out on every
+   <img>. Screenshots and fetching an image URL from page source cannot
+   be blocked by any website. */
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 a{color:#111}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
