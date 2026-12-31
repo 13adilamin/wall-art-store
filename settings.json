@@ -4,6 +4,8 @@
  "announcement": "Transforming Walls Into Art · CNC-cut steel, made to order · Cash on delivery available",
  "announceSpeedSec": 40,
  "marqueeSpeedSec": 120,
+ "circlesSpeedSec": 60,
+ "circlesScrollOn": true,
  "deliveryFee": 500,
  "freeDeliveryAbove": 15000,
  "finishes": [

@@ -95,6 +95,8 @@
           storeName: st[0].store_name, announcement: st[0].announcement,
           announceSpeedSec: st[0].announce_speed_sec ?? 40,
           marqueeSpeedSec: st[0].marquee_speed_sec ?? 120,
+          circlesSpeedSec: st[0].circles_speed_sec ?? 60,
+          circlesScrollOn: st[0].circles_scroll_on ?? true,
           deliveryFee: st[0].delivery_fee, freeDeliveryAbove: st[0].free_delivery_above,
           finishes: st[0].finishes, customNameSizes: st[0].custom_name_sizes,
         };
@@ -216,6 +218,33 @@
     const set = activeProducts().map(homeCard).join('');
     track.innerHTML = '<div class="marquee-set">' + set + '</div><div class="marquee-set" aria-hidden="true">' + set + '</div>';
     measureMarquee();
+  }
+  // Circle categories row: auto-scrolls infinitely like the designs
+  // row when circlesScrollOn is true (Manager). Off = today's row:
+  // swipe by hand on mobile, wrapped and centred on desktop. The
+  // set is doubled (second set aria-hidden) so the scroll wraps
+  // seamlessly; re-applying rebuilds from the first set only, so
+  // toggling on/off never duplicates the circles.
+  let circlesSetW = 0;
+  function measureCircles() {
+    const nav = document.querySelector('.cat-circles');
+    const set = nav && nav.querySelector('.circles-set');
+    circlesSetW = set ? set.offsetWidth : 0;
+  }
+  function applyCirclesScroll() {
+    const nav = document.querySelector('.cat-circles');
+    if (!nav) return;
+    const firstSet = nav.querySelector('.circles-set');
+    const items = firstSet ? Array.from(firstSet.children) : Array.from(nav.querySelectorAll('.cat-circle'));
+    if (!items.length) return;
+    const setHtml = items.map((el) => el.outerHTML).join('');
+    const on = settings.circlesScrollOn !== false;
+    nav.classList.toggle('autoscroll', on);
+    nav.classList.toggle('no-autoscroll', !on);
+    nav.innerHTML = on
+      ? '<div class="circles-set">' + setHtml + '</div><div class="circles-set" aria-hidden="true">' + setHtml + '</div>'
+      : setHtml;
+    measureCircles();
   }
   function renderHomeGrids() {
     const set = (sel, list) => { const el = $(sel); if (el) el.innerHTML = list.map(homeCard).join(''); };
@@ -818,6 +847,7 @@
   function renderAll() {
     applyAnnouncement();
     renderHomeGrids();
+    applyCirclesScroll();
     const hash = location.hash || '#home';
     if (hash.startsWith('#product-')) renderDetail(decodeURIComponent(hash.slice(9)));
     else if (hash === '#cart') renderCartPage();
@@ -915,6 +945,42 @@
     }
     window.addEventListener('resize', measureMarquee);
     measureMarquee();
+  }
+  // Circles driver: the same auto-scroll loop as the marquee, on its
+  // own speed and on/off from settings (Manager). A hand drag, hover
+  // or touch holds it still, resumes ~2s after the hand leaves.
+  // Out of view it stops (battery); reduced motion = manual only.
+  const circlesNav = document.querySelector('.cat-circles');
+  if (circlesNav) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false, resumeTimer = null, lastTs = 0, inView = true;
+    const circlesOn = () => settings.circlesScrollOn !== false;
+    const speedSec = () => Math.max(10, Number(settings.circlesSpeedSec) || 60);
+    const step = (ts) => {
+      if (!reduced && !paused && inView && circlesOn() && circlesSetW > 0) {
+        const dt = lastTs ? Math.min(100, ts - lastTs) : 0;
+        circlesNav.scrollLeft += (circlesSetW / speedSec()) * (dt / 1000);
+        if (circlesNav.scrollLeft >= circlesSetW) circlesNav.scrollLeft -= circlesSetW;
+      }
+      lastTs = ts;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    const hold = () => { paused = true; circlesNav.classList.add('paused'); clearTimeout(resumeTimer); };
+    const release = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; circlesNav.classList.remove('paused'); }, 2000); };
+    circlesNav.addEventListener('pointerdown', hold);
+    window.addEventListener('pointerup', release);
+    circlesNav.addEventListener('mouseenter', hold);
+    circlesNav.addEventListener('mouseleave', release);
+    circlesNav.addEventListener('scroll', () => {
+      // A fast hand fling can jump past the wrap point between frames.
+      if (circlesOn() && circlesSetW > 0 && circlesNav.scrollLeft >= circlesSetW) circlesNav.scrollLeft -= circlesSetW;
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => entries.forEach((en) => { inView = en.isIntersecting; if (inView) measureCircles(); })).observe(circlesNav);
+    }
+    window.addEventListener('resize', measureCircles);
+    applyCirclesScroll();
   }
   // Search toggle in the header (the search icon shows/hides the bar).
   $('#searchBtn').addEventListener('click', () => {
