@@ -234,6 +234,11 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .marquee-track{display:flex;width:max-content;animation:marquee-scroll 120s linear infinite;will-change:transform}
 .marquee-set{display:flex;gap:12px;padding-right:12px}
 .marquee .card{flex:0 0 168px}
+/* Marquee photos must show the whole picture, never cropped: the
+   standard card photo uses object-fit cover in a 4:3 box, which cuts
+   tall/square designs. Here the photo is a square box with contain. */
+.marquee .photo{aspect-ratio:1/1;background:#F5F1E8}
+.marquee .photo img{object-fit:contain}
 .marquee .card-home h3{font-size:13px}
 .marquee .card-home .price{font-size:15px}
 .marquee .buy-now-card{margin:0 10px 10px;min-height:44px;font-size:14px}
