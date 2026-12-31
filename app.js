@@ -803,11 +803,14 @@
       window.scrollTo(0, 0);
     }
   }
-  // Announcement ticker text + speed come from settings (Manager >
-  // Shop Settings), so the owner can edit them with no redeploy.
-  // The ticker shows the announcement, then the delivery line.
+  // Announcement ticker text comes from settings (Manager > Shop
+  // Settings or Home Page Editor), exactly as the owner wrote it —
+  // the whole top line is theirs to write, anything at all. Only
+  // when it is empty does the delivery line show instead.
   function applyAnnouncement() {
-    const msg = (settings.announcement ? settings.announcement + ' · ' : '') + 'Delivery ' + rs(settings.deliveryFee) + ', free above ' + rs(settings.freeDeliveryAbove);
+    const msg = (settings.announcement && settings.announcement.trim())
+      ? settings.announcement
+      : 'Delivery ' + rs(settings.deliveryFee) + ', free above ' + rs(settings.freeDeliveryAbove);
     document.querySelectorAll('.announce-msg').forEach((el) => { el.textContent = msg; });
     const track = document.querySelector('.announce-track');
     if (track) track.style.animationDuration = Math.max(10, Number(settings.announceSpeedSec) || 40) + 's';
