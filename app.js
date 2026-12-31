@@ -237,9 +237,10 @@
   // Circle categories row: auto-scrolls infinitely like the designs
   // row when circlesScrollOn is true (Manager). Off = today's row:
   // swipe by hand on mobile, wrapped and centred on desktop. The
-  // set is doubled (second set aria-hidden) so the scroll wraps
-  // seamlessly; re-applying rebuilds from the first set only, so
-  // toggling on/off never duplicates the circles.
+  // set is doubled inside a .circles-track (second set aria-hidden)
+  // so the transform loop wraps seamlessly; re-applying rebuilds
+  // from the first set only, so toggling on/off never duplicates
+  // the circles.
   let circlesSetW = 0;
   function measureCircles() {
     const nav = document.querySelector('.cat-circles');
@@ -257,7 +258,7 @@
     nav.classList.toggle('autoscroll', on);
     nav.classList.toggle('no-autoscroll', !on);
     nav.innerHTML = on
-      ? '<div class="circles-set">' + setHtml + '</div><div class="circles-set" aria-hidden="true">' + setHtml + '</div>'
+      ? '<div class="circles-track"><div class="circles-set">' + setHtml + '</div><div class="circles-set" aria-hidden="true">' + setHtml + '</div></div>'
       : setHtml;
     measureCircles();
   }
@@ -964,13 +965,23 @@
   // Settings or Home Page Editor), exactly as the owner wrote it —
   // the whole top line is theirs to write, anything at all. Only
   // when it is empty does the delivery line show instead.
+  // Announcement ticker: one copy of the line is one set — the track
+  // holds two identical copies, so the transform loop wraps by the
+  // first copy's width. Re-measured whenever the text changes (a font
+  // or text change moves the wrap point), on resize and when fonts
+  // finish loading.
+  let announceSetW = 0;
+  function measureAnnounce() {
+    const track = document.querySelector('.announce-track');
+    const first = track && track.children[0];
+    announceSetW = first ? first.offsetWidth : 0;
+  }
   function applyAnnouncement() {
     const msg = (settings.announcement && settings.announcement.trim())
       ? settings.announcement
       : 'Delivery ' + rs(settings.deliveryFee) + ', free above ' + rs(settings.freeDeliveryAbove);
     document.querySelectorAll('.announce-msg').forEach((el) => { el.textContent = msg; });
-    const track = document.querySelector('.announce-track');
-    if (track) track.style.animationDuration = Math.max(10, Number(settings.announceSpeedSec) || 40) + 's';
+    measureAnnounce();
   }
   function renderAll() {
     applyAnnouncement();
@@ -1038,100 +1049,149 @@
     applyHomeFilter(document.querySelector('.chip.on')?.dataset.filter || 'Shop All');
     applyHomeSearch();
   });
-  // Marquee driver: auto-scroll + manual scroll by hand. The row is a
-  // real horizontal scroller; this advances its scrollLeft and wraps
-  // back by one set width, so the loop never ends. While a hand holds
-  // it (tap-and-hold, drag or hover) it stops; the moment the hand
-  // leaves it scrolls again on its own — it never stays stopped.
-  // Out of view it stops (battery); reduced motion = manual only.
-  const marquee = document.getElementById('marquee');
-  if (marquee) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, lastTs = 0, inView = true, resumeTimer = null;
-    const speedSec = () => Math.max(20, Number(settings.marqueeSpeedSec) || 120);
+  // Smooth auto-scroll core — one rAF loop for the designs marquee,
+  // the circles row and the announcement ticker. The old code moved
+  // scrollLeft every frame: each write forces the browser to lay out
+  // and repaint the row on the main thread, which is what made the
+  // motion step and stutter ("ruk ruk") on phones. A translate3d on
+  // the moving track is composited, sub-pixel, and needs no layout
+  // at all inside the frame loop: the offset is a plain float,
+  // wrapped by modulo so the loop point is seamless, and the speed
+  // comes from delta time so it does not depend on the frame rate.
+  // setW and speed are cached values — the loop never reads layout.
+  // track may be an element or a getter (circles rebuild their track
+  // on every home render); a stale node is re-resolved as soon as it
+  // is no longer connected.
+  function smoothLoop(track, opts) {
+    let trackEl = typeof track === 'function' ? null : track;
+    let offset = 0, lastTs = 0;
+    const resolve = () => {
+      if (typeof track !== 'function') return trackEl;
+      if (!trackEl || !trackEl.isConnected) trackEl = track();
+      return trackEl;
+    };
     const step = (ts) => {
-      if (!reduced && !paused && inView && marqueeSetW > 0) {
-        const dt = lastTs ? Math.min(100, ts - lastTs) : 0;
-        marquee.scrollLeft += (marqueeSetW / speedSec()) * (dt / 1000);
-        if (marquee.scrollLeft >= marqueeSetW) marquee.scrollLeft -= marqueeSetW;
-      }
+      const dt = lastTs ? Math.min(100, ts - lastTs) : 0;
       lastTs = ts;
+      const el = resolve();
+      const w = opts.setW();
+      if (el && w > 0) {
+        if (!opts.paused()) offset += opts.speedPx() * (dt / 1000);
+        offset = ((offset % w) + w) % w;
+        el.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
+      }
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    return {
+      get offset() { return offset; },
+      set offset(v) { offset = v; }
+    };
+  }
+  // Marquee driver: auto-scroll + drag by hand. The row is NO LONGER
+  // a native scroller — it moves with translate3d through smoothLoop
+  // above, and a hand drag moves the same offset by pointer events,
+  // so the row follows the finger exactly and the auto-scroll resumes
+  // from where the hand left it. While a hand holds it (tap-and-hold,
+  // drag or hover) it stops; 2 seconds after the hand leaves it
+  // scrolls again on its own. Out of view it stops (battery);
+  // reduced motion = manual only.
+  const marquee = document.getElementById('marquee');
+  if (marquee) {
+    const track = document.getElementById('marqueeTrack');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false, inView = true, resumeTimer = null;
+    const speedSec = () => Math.max(20, Number(settings.marqueeSpeedSec) || 120);
+    const loop = smoothLoop(track, {
+      setW: () => marqueeSetW,
+      speedPx: () => marqueeSetW / speedSec(),
+      paused: () => reduced || paused || !inView
+    });
     // Touch the row and it stops for 2 seconds, then scrolls again
     // on its own. A new touch clears the pending resume, so holding
     // it never lets it restart under the hand.
     const hold = () => { if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } paused = true; marquee.classList.add('paused'); };
     const release = () => { if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; marquee.classList.remove('paused'); resumeTimer = null; }, 2000); };
-    marquee.addEventListener('pointerdown', hold);
-    window.addEventListener('pointerup', release);
+    // Drag by hand: a pointer drag moves the same offset the loop
+    // animates. A real drag never opens the card underneath it.
+    let dragX = 0, dragOff = 0, dragged = false;
+    marquee.addEventListener('pointerdown', (e) => {
+      hold();
+      dragX = e.clientX; dragOff = loop.offset; dragged = false;
+      try { marquee.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    marquee.addEventListener('pointermove', (e) => {
+      if (e.buttons !== 1) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) loop.offset = dragOff - dx;
+    });
+    marquee.addEventListener('pointerup', release);
     // Touch drag: the browser cancels the pointer stream when it
     // takes over scrolling, so pointerup never fires — without this
     // the row stayed paused forever after a hand swipe.
+    marquee.addEventListener('pointercancel', release);
+    window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
     marquee.addEventListener('mouseenter', hold);
     marquee.addEventListener('mouseleave', release);
-    marquee.addEventListener('scroll', () => {
-      // A fast hand fling can jump past the wrap point between frames.
-      if (marqueeSetW > 0 && marquee.scrollLeft >= marqueeSetW) marquee.scrollLeft -= marqueeSetW;
-    }, { passive: true });
+    marquee.addEventListener('click', (e) => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => entries.forEach((en) => { inView = en.isIntersecting; if (inView) measureMarquee(); })).observe(marquee);
     }
     window.addEventListener('resize', measureMarquee);
     measureMarquee();
   }
-  // Circles driver: the same auto-scroll loop as the marquee, on its
+  // Circles driver: the same transform loop as the marquee, on its
   // own speed and on/off from settings (Manager). While a hand holds
   // it the row stops; the moment the hand leaves it scrolls again.
+  // The track is re-created by applyCirclesScroll() on every home
+  // render, so the loop takes it as a getter and re-resolves it when
+  // the old node is gone, instead of holding a stale element.
   const circlesNav = document.querySelector('.cat-circles');
   if (circlesNav) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, lastTs = 0, inView = true, resumeTimer = null;
+    let paused = false, inView = true, resumeTimer = null;
     const circlesOn = () => settings.circlesScrollOn !== false;
     const speedSec = () => Math.max(10, Number(settings.circlesSpeedSec) || 60);
-    const step = (ts) => {
-      if (!reduced && !paused && inView && circlesOn() && circlesSetW > 0) {
-        const dt = lastTs ? Math.min(100, ts - lastTs) : 0;
-        circlesNav.scrollLeft += (circlesSetW / speedSec()) * (dt / 1000);
-        if (circlesNav.scrollLeft >= circlesSetW) circlesNav.scrollLeft -= circlesSetW;
-      }
-      lastTs = ts;
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    const loop = smoothLoop(() => circlesNav.querySelector('.circles-track'), {
+      setW: () => circlesSetW,
+      speedPx: () => circlesSetW / speedSec(),
+      paused: () => reduced || paused || !inView || !circlesOn()
+    });
     // Touch the row and it stops for 2 seconds, then scrolls again
     // on its own. A new touch clears the pending resume, so holding
     // it never lets it restart under the hand.
     const hold = () => { if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } paused = true; circlesNav.classList.add('paused'); };
     const release = () => { if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; circlesNav.classList.remove('paused'); resumeTimer = null; }, 2000); };
-    circlesNav.addEventListener('pointerdown', hold);
-    window.addEventListener('pointerup', release);
+    // Drag it back and forth by hand (touch swipe or mouse drag):
+    // a pointer drag moves the same offset the loop animates, so the
+    // row follows the hand exactly. A real drag never opens the
+    // circle underneath it. When auto-scroll is off there is no
+    // track — the row scrolls natively by hand instead.
+    let dragX = 0, dragOff = 0, dragged = false;
+    circlesNav.addEventListener('pointerdown', (e) => {
+      hold();
+      dragX = e.clientX; dragOff = loop.offset; dragged = false;
+      if (circlesOn()) { try { circlesNav.setPointerCapture(e.pointerId); } catch (_) {} }
+    });
+    circlesNav.addEventListener('pointermove', (e) => {
+      if (!circlesOn() || e.buttons !== 1) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) loop.offset = dragOff - dx;
+    });
+    circlesNav.addEventListener('pointerup', release);
     // Touch drag: the browser cancels the pointer stream when it
     // takes over scrolling, so pointerup never fires — without this
     // the row stayed paused forever after a hand swipe.
+    circlesNav.addEventListener('pointercancel', release);
+    window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
     circlesNav.addEventListener('mouseenter', hold);
     circlesNav.addEventListener('mouseleave', release);
-    circlesNav.addEventListener('scroll', () => {
-      // A fast hand fling can jump past the wrap point between frames.
-      if (circlesOn() && circlesSetW > 0 && circlesNav.scrollLeft >= circlesSetW) circlesNav.scrollLeft -= circlesSetW;
-    }, { passive: true });
-    // Drag it back and forth by hand with the mouse (touch swipe
-    // already scrolls it natively): while the hand is down the
-    // auto-scroll holds; a real drag moves the row and does not
-    // open the circle underneath it.
-    let dragX = 0, dragLeft = 0, dragged = false;
-    circlesNav.addEventListener('pointerdown', (e) => {
-      dragX = e.clientX; dragLeft = circlesNav.scrollLeft; dragged = false;
-    });
-    circlesNav.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || e.buttons !== 1) return;
-      const dx = e.clientX - dragX;
-      if (Math.abs(dx) > 6) dragged = true;
-      if (dragged) circlesNav.scrollLeft = dragLeft - dx;
-    });
     circlesNav.addEventListener('click', (e) => {
       if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
     }, true);
@@ -1140,6 +1200,23 @@
     }
     window.addEventListener('resize', measureCircles);
     applyCirclesScroll();
+  }
+  // Announcement ticker driver: the same smooth transform loop.
+  // Speed is the Manager setting — one copy width per
+  // announceSpeedSec seconds (40s by default), the same speed the
+  // old CSS animation ran at, only the motion is now sub-pixel
+  // smooth with no restart jumps. Reduced motion = still.
+  const announceTrack = document.querySelector('.announce-track');
+  if (announceTrack) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    smoothLoop(announceTrack, {
+      setW: () => announceSetW,
+      speedPx: () => announceSetW / Math.max(10, Number(settings.announceSpeedSec) || 40),
+      paused: () => reduced
+    });
+    window.addEventListener('resize', measureAnnounce);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAnnounce);
+    measureAnnounce();
   }
   // Search toggle in the header (the search icon shows/hides the bar).
   $('#searchBtn').addEventListener('click', () => {

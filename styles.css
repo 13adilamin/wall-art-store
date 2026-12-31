@@ -44,9 +44,8 @@ form{display:grid;gap:12px;margin-top:16px}
    text sliding in/out at the edges look like a ticker, not a cut-off line. */
 .announce{text-align:left;color:#111;font-size:11px;margin:0;padding:8px 0;background:#fff;border-bottom:1px solid #eee;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .announce a{font-weight:700;text-decoration:underline}
-.announce-track{display:inline-block;white-space:nowrap;animation:announce-scroll 40s linear infinite;will-change:transform}
-@keyframes announce-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.announce-track{animation:none}.top{transition:none}}
+.announce-track{display:inline-block;white-space:nowrap;will-change:transform}
+@media(prefers-reduced-motion:reduce){.top{transition:none}}
 
 /* Sticky header — white, serif wordmark, pill search. At the top of
    the page it stays attached, full-width; once the page scrolls it
@@ -138,9 +137,13 @@ form{display:grid;gap:12px;margin-top:16px}
 .cat-circles::-webkit-scrollbar{display:none}
 /* Circles auto-scroll (Manager on/off + speed): a single scrolling
    row with the set doubled inside .circles-set wrappers, so the
-   loop wraps seamlessly. Off = the plain row above. */
-.cat-circles.autoscroll{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:none;justify-content:flex-start;gap:0;cursor:grab;user-select:none;-webkit-user-select:none}
+   loop wraps seamlessly. Off = the plain row above. The row is no
+   longer a native scroller (same reason as the marquee: scrollLeft
+   writes every frame stutter on phones) — the .circles-track moves
+   with translate3d through the shared smoothLoop in app.js. */
+.cat-circles.autoscroll{flex-wrap:nowrap;overflow:hidden;scroll-snap-type:none;justify-content:flex-start;gap:0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .cat-circles.autoscroll::-webkit-scrollbar{display:none}
+.circles-track{display:flex;width:max-content;will-change:transform;touch-action:pan-y}
 .circles-set{display:flex;gap:20px;padding-right:20px;flex:0 0 auto}
 /* Safety net: if the circles are ever plain children of the row
    (before the JS doubles them into .circles-set wrappers), they must
@@ -169,7 +172,7 @@ form{display:grid;gap:12px;margin-top:16px}
      of clear space above it too. */
   .hero{padding-bottom:56px;margin:24px auto 0;width:calc(100% - 48px);max-width:1180px;border-radius:24px}
   .cat-circles{justify-content:center;overflow-x:visible;scroll-snap-type:none;gap:28px;flex-wrap:wrap;margin-top:-52px;padding:0 24px 12px}
-  .cat-circles.autoscroll{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:0}
+  .cat-circles.autoscroll{justify-content:flex-start;overflow:hidden;flex-wrap:nowrap;gap:0}
   .circles-set{gap:28px;padding-right:28px}
   .cat-circles.autoscroll>.cat-circle{margin-right:28px}
   .cat-circle{width:104px}
@@ -265,15 +268,19 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .cart-line button{background:none;border:1px solid #ddd;color:#111;border-radius:8px;cursor:pointer;padding:6px 10px;min-height:36px}
 
 /* Auto-scrolling designs row — a continuous marquee of the site's own
-   product cards. The row is a real horizontal scroller, so customers
-   can also drag / swipe it by hand; the auto-scroll is driven by JS
-   (app.js) on the same scrollLeft, and wraps by one set width so the
-   loop never ends. The track holds two identical sets side by side. */
+   product cards. The row is NOT a native scroller any more: it used to
+   move by writing scrollLeft every frame, which forces the browser to
+   lay out and repaint the row on the main thread each frame — that is
+   what made the motion step and stutter ("ruk ruk") on phones. Now the
+   track moves with translate3d through the shared smoothLoop in
+   app.js (composited, sub-pixel, no layout in the loop), and a hand
+   drag moves the same offset by pointer events. The track holds two
+   identical sets side by side so the loop wraps seamlessly. */
 .marquee-section{padding:36px 0 8px;overflow:hidden}
 .marquee-section .section-title{margin-bottom:8px}
-.marquee{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.marquee{overflow:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .marquee::-webkit-scrollbar{display:none}
-.marquee-track{display:flex;width:max-content}
+.marquee-track{display:flex;width:max-content;will-change:transform;touch-action:pan-y}
 .marquee-set{display:flex;gap:12px;padding-right:12px}
 .marquee .card{flex:0 0 168px}
 /* Marquee photos must show the whole picture, never cropped: the
@@ -371,8 +378,10 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 .page-btn.on{background:#111;color:#fff;border-color:#111;font-weight:700}
 .page-btn:disabled{opacity:.4;cursor:default}
 
-/* Product detail — Figma buy box. The picture is FULL WIDTH (one column)
-   on mobile and desktop: media on top, info below. The "tap to see
+/* Product detail — Figma buy box. On MOBILE the picture is FULL WIDTH
+   (one column): media on top, info below. On DESKTOP it is half/half
+   like Amazon: picture on the left, title/price/Buy Now on the right,
+   so the whole product fits on one screen. The "tap to see
    full-screen" hint sits BELOW the picture, never beside it. */
 .buy-box{display:grid;gap:20px}
 .buy-media{display:block}
