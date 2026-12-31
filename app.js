@@ -1281,6 +1281,9 @@
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
     document.body.classList.remove('side-panel-open');
+    // Panel ki inline top/height wapas CSS wali default par.
+    sidePanel.style.top = '';
+    sidePanel.style.height = '';
     // Navbar pill: it was forced into pill form while the panel was
     // open — on close, give it back to the scroll position (pill only
     // if the page is actually scrolled, otherwise attached again).
@@ -1305,6 +1308,19 @@
     // Panel open hote hi navbar pill ban jaye — chahe page upar hi ho:
     // pill floating lagegi, panel uske neeche se khulega.
     document.querySelector('.top').classList.add('scrolled');
+    // Panel har page par, har scroll position par navbar ke bilkul
+    // neeche se khule — upar wali thodi si jagah mein navbar, uske
+    // neeche categories panel, har jagah ek hi format. Pill ki final
+    // position se naapa jata hai: page upar ho to announcement bar ki
+    // height bhi judti hai (scroll karne par wo upar chala jata hai),
+    // phir pill ka 12px drop + navbar ki height + 8px gap. CSS wala
+    // top (108px/116px) fallback rehta hai agar ye na chal paye.
+    const topEl = document.querySelector('.top');
+    const announceEl = document.querySelector('.announce');
+    const announceH = window.scrollY <= 0 && announceEl ? announceEl.offsetHeight : 0;
+    const panelTop = Math.ceil(announceH + 12 + topEl.offsetHeight + 8);
+    sidePanel.style.top = panelTop + 'px';
+    sidePanel.style.height = 'calc(100dvh - ' + panelTop + 'px - 16px)';
   };
   menuBtn.addEventListener('click', () => {
     if (sidePanel.classList.contains('open')) closeSidePanel();
