@@ -51,12 +51,14 @@ form{display:grid;gap:12px;margin-top:16px}
    the page it stays attached, full-width; once the page scrolls it
    becomes a floating glass pill: inset from the edges, rounded ends
    like the search pill, a small gap below the top edge, stronger
-   frosted glass (app.js toggles .scrolled on window scroll). The
-   drop is a transform, not top/margin: animating top/margin on a
-   sticky header forces layout every frame and lags on phones;
-   transform + border-radius + shadow are composited and smooth. */
-.top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px rgba(17,17,17,.08);position:sticky;top:0;z-index:10;will-change:transform;transition:transform .35s cubic-bezier(.22,1,.36,1),border-radius .35s ease,background-color .35s ease,box-shadow .35s ease,border-color .35s ease}
-.top.scrolled{margin:0 12px;transform:translateY(12px);border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 12px 32px rgba(17,17,17,.16)}
+   frosted glass (app.js toggles .scrolled on window scroll, with
+   hysteresis so it never flickers near the threshold). The drop is a
+   transform, not top: animating top on a sticky header fights the
+   stick and lags. Everything else that changes — margin, radius,
+   background, shadow, blur — transitions together on one .45s
+   ease-out curve, so nothing snaps or pops mid-morph. */
+.top{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px rgba(17,17,17,.08);position:sticky;top:0;z-index:10;will-change:transform;transition:margin .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),border-radius .45s cubic-bezier(.22,1,.36,1),background-color .45s ease,box-shadow .45s ease,border-color .45s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease}
+.top.scrolled{margin:0 12px;transform:translateY(12px);border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 12px 32px rgba(17,17,17,.16)}
 /* In-header search: tapping the search icon turns the navbar itself
    into the search bar (no separate bar below, no scroll jump); Enter,
    the × button, or tapping the icon again turns it back into the

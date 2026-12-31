@@ -1415,7 +1415,14 @@
   // below the top edge with rounded ends, like the search pill
   // (see .top.scrolled in styles.css).
   const header = document.querySelector('.top');
-  const onScrollHeader = () => { if (header) header.classList.toggle('scrolled', window.scrollY > 10); };
+  // Hysteresis (on past 24px, off below 8px) so the pill never
+  // flickers when the page hovers near the threshold.
+  const onScrollHeader = () => {
+    if (!header) return;
+    const y = window.scrollY;
+    if (y > 24) header.classList.add('scrolled');
+    else if (y < 8) header.classList.remove('scrolled');
+  };
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
   window.addEventListener('hashchange', route);
