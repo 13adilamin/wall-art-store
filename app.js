@@ -1317,6 +1317,14 @@
   // and fetching an image URL from page source cannot be blocked.
   document.addEventListener('contextmenu', (e) => { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target && e.target.closest && e.target.closest('img')) e.preventDefault(); });
+  // Floating glass pill navbar: at the top of the page the header stays
+  // attached, full-width; once the page is scrolled it floats a little
+  // below the top edge with rounded ends, like the search pill
+  // (see .top.scrolled in styles.css).
+  const header = document.querySelector('.top');
+  const onScrollHeader = () => { if (header) header.classList.toggle('scrolled', window.scrollY > 10); };
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
   window.addEventListener('hashchange', route);
   $('#dataSource').textContent = supabase
     ? 'Live data: Supabase — ' + products.length + ' designs.'
