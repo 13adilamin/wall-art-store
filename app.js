@@ -1319,16 +1319,18 @@
     // Panel har page par, har scroll position par navbar ke bilkul
     // neeche se khule — upar wali thodi si jagah mein navbar, uske
     // neeche categories panel, har jagah ek hi format. Pill ki final
-    // position se naapa jata hai: page upar ho to announcement bar ki
-    // height bhi judti hai (scroll karne par wo upar chala jata hai),
-    // phir pill ka drop + navbar ki height + panel gap. Drop aur gap
+    // position se naapa jata hai: announcement panel khulte hi chhup
+    // jata hai (CSS: body.side-panel-open .announce{display:none}),
+    // is liye uski height 0 gini jati hai — warna home page par page
+    // ke upar hone se announcement pill ko ~33px neeche dhakel deta
+    // aur screen ki position product page jaisi nahi banti. Phir
+    // pill ka drop + navbar ki height + panel gap. Drop aur gap
     // dono CSS wali ek hi rule (:root --pill-drop / --panel-gap) se
     // padhe jate hain — yahan hardcode nahi, taaki format kabhi
-    // alag na ho. CSS wala top (108px/116px) fallback rehta hai agar
+    // alag na ho. CSS wala top (76px/84px) fallback rehta hai agar
     // ye na chal paye.
     const topEl = document.querySelector('.top');
-    const announceEl = document.querySelector('.announce');
-    const announceH = window.scrollY <= 0 && announceEl ? announceEl.offsetHeight : 0;
+    const announceH = 0;
     const rootStyle = getComputedStyle(document.documentElement);
     const pillDrop = parseFloat(rootStyle.getPropertyValue('--pill-drop')) || 12;
     const panelGap = parseFloat(rootStyle.getPropertyValue('--panel-gap')) || 8;

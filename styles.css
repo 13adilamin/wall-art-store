@@ -101,25 +101,29 @@ form{display:grid;gap:12px;margin-top:16px}
 .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
 
-/* Slide-in categories panel — from the LEFT, glassmorphism, half the
-   screen wide (50vw, capped at 400px on desktop), so the shop is
-   still visible beside it. Slides in with a .45s ease-out transform;
-   the overlay dims the rest of the page. Every category is on its
-   own line — one link per row, full width. */
+/* Slide-in categories panel — from the LEFT, glassmorphism, 65vw wide
+   (capped at 480px on desktop), so the shop is still visible beside
+   it. Slides in with a .45s ease-out transform; the overlay dims the
+   rest of the page. Every category is on its own line — one link per
+   row, full width. */
 .side-panel-overlay{position:fixed;inset:0;background:rgba(17,17,17,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:40;opacity:0;transition:opacity .35s ease}
 .side-panel-overlay[hidden]{display:none}
 .side-panel-overlay.show{opacity:1}
-.side-panel{position:fixed;top:108px;left:0;height:calc(100vh - 108px - 16px);height:calc(100dvh - 108px - 16px);width:min(480px,65vw);z-index:41;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);border:1px solid rgba(255,255,255,.9);border-left:0;border-radius:0 20px 20px 0;box-shadow:0 0 40px rgba(17,17,17,.18);transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow:hidden}
-@media(min-width:720px){.side-panel{top:116px;height:calc(100vh - 116px - 16px);height:calc(100dvh - 116px - 16px)}}
+.side-panel{position:fixed;top:76px;left:0;height:calc(100vh - 76px - 16px);height:calc(100dvh - 76px - 16px);width:min(480px,65vw);z-index:41;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(3px) saturate(1.6);backdrop-filter:blur(3px) saturate(1.6);border:1px solid rgba(255,255,255,.9);border-left:0;border-radius:0 20px 20px 0;box-shadow:0 0 40px rgba(17,17,17,.18);transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:720px){.side-panel{top:84px;height:calc(100vh - 84px - 16px);height:calc(100dvh - 84px - 16px)}}
 .side-panel.open{transform:translateX(0)}
 /* While the panel is open the header stays ABOVE the dimming overlay
    (z-index 42 over the overlay's 40), so the 3-line button — now an ×
    — stays visible and tappable on the right. The panel itself starts
-   BELOW the navbar (top 108px mobile / 116px desktop) and never
-   covers it — that top clears the pill even at scroll 0, when the
-   announcement bar still sits above the header and pushes the pill's
-   bottom edge down to ~101px, which is why 72px/80px cut the heading. */
+   BELOW the navbar (top 76px mobile / 84px desktop) and never
+   covers it. And the announcement bar is HIDDEN while the panel is
+   open (display:none below) — warna page ke upar hone par announcement
+   pill ko ~33px neeche dhakel deta hai aur home page par screen ki
+   position product page jaisi nahi banti. Announcement chhupne se
+   pill har page, har scroll position par ek hi jagah hota hai:
+   screen top se 12px neeche, panel uske 8px neeche. */
 body.side-panel-open .top{z-index:42}
+body.side-panel-open .announce{display:none}
 @media(prefers-reduced-motion:reduce){.side-panel,.side-panel-overlay{transition:none}}
 .side-panel-head{padding:20px 20px 12px;border-bottom:1px solid rgba(179,154,74,.45);flex:0 0 auto}
 .side-panel-title{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;letter-spacing:0;margin:0;color:#111;line-height:1.2;white-space:nowrap}
