@@ -471,6 +471,31 @@
 
   // ---------- product detail view ----------
   let detailSel = null; // {p, size, finish, qty, thumb}
+  // Rolling price on the product detail page: when the size (or a custom
+  // size) changes, the digits roll up/down to the new value over ~450ms
+  // instead of swapping instantly. The "Rs " prefix and thousand commas
+  // stay as rs() formats them — only the digits roll, through real
+  // intermediate prices. Respects prefers-reduced-motion: with reduced
+  // motion on, the price changes instantly with no animation.
+  let displayedPrice = 0;
+  let priceRaf = 0;
+  function rollPrice(to) {
+    const el = document.getElementById('detailPrice');
+    if (!el) return;
+    const from = displayedPrice;
+    displayedPrice = to;
+    if (from === to || !from) { el.textContent = rs(to); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = rs(to); return; }
+    cancelAnimationFrame(priceRaf);
+    const start = performance.now(), dur = 450;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = rs(Math.round(from + (to - from) * eased));
+      if (t < 1) priceRaf = requestAnimationFrame(tick);
+    };
+    priceRaf = requestAnimationFrame(tick);
+  }
   function renderDetail(slug) {
     const p = products.find((x) => x.slug === slug);
     const body = $('#detailBody');
@@ -479,6 +504,7 @@
       return;
     }
     detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], variant: 'black', qty: 1 };
+    displayedPrice = detailSel.size.price; // first paint shows it instantly; rolls only on later changes
     const primary = p.collections.find((c) => c !== 'Shop All' && c !== 'Best 5') || 'Shop All';
     // Custom size (Manager rate, Rs per sq ft): the customer types any
     // width × height in inches or feet — whichever suits them — and
@@ -605,7 +631,7 @@
       document.querySelectorAll('#detailSizes .size-pill').forEach((x) => x.classList.remove('on'));
       b.classList.add('on');
       detailSel.size = p.sizes.find((s) => s.label === b.dataset.size) || p.sizes[0];
-      $('#detailPrice').textContent = rs(detailSel.size.price);
+      rollPrice(detailSel.size.price);
     }));
     // Custom size: inches or feet, whichever the customer prefers.
     // Price = area in sq ft × the Manager's per-sq-ft rate, live as
@@ -653,7 +679,7 @@
         if (!price) return;
         detailSel.size = { label: ca.dataset.label, price };
         document.querySelectorAll('#detailSizes .size-pill').forEach((x) => x.classList.remove('on'));
-        document.getElementById('detailPrice').textContent = rs(price);
+        rollPrice(price);
       });
     }
     $('#qtyMinus').addEventListener('click', () => { detailSel.qty = Math.max(1, detailSel.qty - 1); $('#qtyVal').textContent = detailSel.qty; });
