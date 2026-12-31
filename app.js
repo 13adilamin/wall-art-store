@@ -1279,7 +1279,12 @@
     sideOverlay.classList.remove('show');
     setTimeout(() => { sideOverlay.hidden = true; }, 350);
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     document.body.classList.remove('side-panel-open');
+    // Navbar pill: it was forced into pill form while the panel was
+    // open — on close, give it back to the scroll position (pill only
+    // if the page is actually scrolled, otherwise attached again).
+    if (window.scrollY <= 8) document.querySelector('.top').classList.remove('scrolled');
   };
   const openSidePanel = () => {
     renderSidePanel();
@@ -1290,8 +1295,16 @@
     menuBtn.setAttribute('aria-label', 'Close categories menu');
     sideOverlay.hidden = false;
     requestAnimationFrame(() => sideOverlay.classList.add('show'));
+    // Neeche wala (page peeche wala) scroll ruk jaye jab panel khula ho:
+    // sirf body par overflow:hidden phone par kaafi nahi hota, is liye
+    // html par bhi lagana parta hai. Panel ki apni list phir bhi scroll
+    // hoti hai (uski nav ka overflow-y:auto alag hai).
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     document.body.classList.add('side-panel-open');
+    // Panel open hote hi navbar pill ban jaye — chahe page upar hi ho:
+    // pill floating lagegi, panel uske neeche se khulega.
+    document.querySelector('.top').classList.add('scrolled');
   };
   menuBtn.addEventListener('click', () => {
     if (sidePanel.classList.contains('open')) closeSidePanel();
