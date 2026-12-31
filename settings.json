@@ -6,6 +6,7 @@
  "marqueeSpeedSec": 120,
  "circlesSpeedSec": 60,
  "circlesScrollOn": true,
+ "defaultCustomRatePerSqft": 0,
  "deliveryFee": 500,
  "freeDeliveryAbove": 15000,
  "finishes": [

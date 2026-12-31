@@ -134,6 +134,13 @@ form{display:grid;gap:12px;margin-top:16px}
 .cat-circle-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-circle-name{display:block;margin-top:8px;font-size:12px;line-height:1.3;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cat-circle:active .cat-circle-photo{border-color:#111}
+/* Custom size (inches or feet) on the product page. */
+.custom-size-row{display:flex;align-items:flex-end;gap:10px;margin:10px 0 4px}
+.custom-size-row label{flex:1;font-size:12px;font-weight:600;color:#555}
+.custom-size-row input{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
+.custom-x{font-size:18px;padding-bottom:12px}
+.custom-apply{margin-top:8px}
+.custom-apply:disabled{opacity:.45}
 /* Desktop: a neat single centred row, same side space, no scrolling.
    Circles are 104px, so the row is pulled up 52px — half a circle —
    to keep straddling the hero edge. The hero keeps 56px of bottom

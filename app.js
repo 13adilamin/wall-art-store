@@ -22,6 +22,13 @@
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
+  // Custom size: per-sq-ft rate for this product, else the Manager's
+  // default rate, else 0 (no custom size offered for this product).
+  const customRateFor = (p) => {
+    const own = Number(p.customPricePerSqft) || 0;
+    if (own > 0) return own;
+    return Number(settings.defaultCustomRatePerSqft) || 0;
+  };
   const SIZE_NAMES = ['Small', 'Medium', 'Large', 'XL'];
   // Exactly two finish variants — Black and Golden. The user has no
   // other colours. Black uses the product's own photo; Golden uses the
@@ -85,6 +92,7 @@
           id: p.legacy_id, title: p.title, slug: p.slug, description: p.description,
           category: p.category, collections: p.collections || [], material: p.material,
           thickness: p.thickness, finishes: p.finishes || [], sizes: p.sizes || [],
+          customPricePerSqft: p.custom_price_per_sqft ?? null,
           leadTimeDays: p.lead_time_days, mounting: p.mounting, placement: p.placement_line,
           motif: p.motif, personalised: p.personalised, featured: p.featured,
           active: p.active, imageUrl: p.image_url || (embeddedById[p.legacy_id] && embeddedById[p.legacy_id].imageUrl) || null,
@@ -97,6 +105,7 @@
           marqueeSpeedSec: st[0].marquee_speed_sec ?? 120,
           circlesSpeedSec: st[0].circles_speed_sec ?? 60,
           circlesScrollOn: st[0].circles_scroll_on ?? true,
+          defaultCustomRatePerSqft: st[0].default_custom_rate_per_sqft ?? 0,
           deliveryFee: st[0].delivery_fee, freeDeliveryAbove: st[0].free_delivery_above,
           finishes: st[0].finishes, customNameSizes: st[0].custom_name_sizes,
         };
@@ -471,6 +480,28 @@
     }
     detailSel = { p, size: p.sizes[Math.floor(p.sizes.length / 2)] || p.sizes[0], variant: 'black', qty: 1 };
     const primary = p.collections.find((c) => c !== 'Shop All' && c !== 'Best 5') || 'Shop All';
+    // Custom size (Manager rate, Rs per sq ft): the customer types any
+    // width × height in inches or feet — whichever suits them — and
+    // the price is calculated live from the area.
+    const customRate = customRateFor(p);
+    const customGroupHtml = customRate > 0 ? `
+        <div class="opt-group"><h3>Custom Size</h3>
+        <p class="tiny">Any size you want — ${rs(customRate)} per sq ft, price calculated as you type.</p>
+        <div class="pill-row" id="customUnits">
+          <button class="pill on" type="button" data-unit="in">Inches</button>
+          <button class="pill" type="button" data-unit="ft">Feet</button>
+        </div>
+        <div class="custom-size-row">
+          <label><span id="customWLabel">Width (inches)</span><input id="customW" type="number" min="6" max="120" step="0.5" inputmode="decimal" placeholder="36"></label>
+          <span class="custom-x">×</span>
+          <label><span id="customHLabel">Height (inches)</span><input id="customH" type="number" min="6" max="120" step="0.5" inputmode="decimal" placeholder="24"></label>
+        </div>
+        <p class="tiny" id="customPriceLine">Enter width and height (6–120 inches, or 0.5–10 feet).</p>
+        <button class="pill custom-apply" type="button" id="customApply" disabled>Use this size</button>
+        </div>` : '';
+    const faqSizeAnswer = customRate > 0
+      ? 'Yes — type any width × height in inches or feet under Custom Size above, and the price is calculated per sq ft.'
+      : 'Yes — pick the closest size above, or send a custom request with the size you need.';
     // "You Might Also Like": only products from this product's own
     // category — never padded with other categories.
     const also = products.filter((x) => x.id !== p.id && x.category === p.category);
@@ -492,6 +523,7 @@
         <div class="opt-group"><h3>Choose Size</h3><div class="pill-row" id="detailSizes">
           ${p.sizes.map((s) => `<button class="pill size-pill${s.label === detailSel.size.label ? ' on' : ''}" type="button" data-size="${esc(s.label)}">${esc(s.label)} — ${rs(s.price)}</button>`).join('')}
         </div></div>
+        ${customGroupHtml}
         <div class="buy-actions">
           <div class="buy-row">
             <div class="qty" role="group" aria-label="Quantity">
@@ -523,7 +555,7 @@
       <p><strong>Returns:</strong> every piece is made to order for you, so please check the size and finish before ordering. If a piece arrives damaged, tell Wall Aura with photos and it will be remade.</p>
     </div>
     <div class="tab-panel" id="tab-faq" hidden>
-      <p><strong>Can I get a different size?</strong> Yes — pick the closest size above, or send a custom request with the size you need.</p>
+      <p><strong>Can I get a different size?</strong> ${faqSizeAnswer}</p>
       <p><strong>Do you share a proof first?</strong> For custom and personalised pieces, yes — production starts only after you approve the proof.</p>
       <p><strong>How does it hang?</strong> ${esc(p.mounting || 'Hardware included.')}</p>
       <p><strong>No reviews yet.</strong> Wall Aura has no customer reviews for this piece yet.</p>
@@ -575,6 +607,55 @@
       detailSel.size = p.sizes.find((s) => s.label === b.dataset.size) || p.sizes[0];
       $('#detailPrice').textContent = rs(detailSel.size.price);
     }));
+    // Custom size: inches or feet, whichever the customer prefers.
+    // Price = area in sq ft × the Manager's per-sq-ft rate, live as
+    // they type. Switching units converts what they already typed.
+    const customRate = customRateFor(p);
+    const cw = document.getElementById('customW'), ch = document.getElementById('customH'),
+      cp = document.getElementById('customPriceLine'), ca = document.getElementById('customApply'),
+      cu = document.getElementById('customUnits');
+    if (cw && ch && cp && ca) {
+      let customUnit = 'in';
+      const refreshCustom = () => {
+        const w = parseFloat(cw.value), h = parseFloat(ch.value);
+        const wIn = customUnit === 'ft' ? w * 12 : w, hIn = customUnit === 'ft' ? h * 12 : h;
+        const ok = wIn >= 6 && wIn <= 120 && hIn >= 6 && hIn <= 120;
+        if (!ok) {
+          cp.textContent = customUnit === 'ft' ? 'Enter width and height (0.5–10 feet).' : 'Enter width and height (6–120 inches).';
+          ca.disabled = true; ca.textContent = 'Use this size'; return;
+        }
+        const sqft = (wIn * hIn / 144);
+        const price = Math.round(sqft * customRate);
+        const shown = customUnit === 'ft' ? (w + ' ft × ' + h + ' ft') : (w + '″ × ' + h + '″');
+        cp.textContent = shown + ' = ' + sqft.toFixed(2) + ' sq ft × ' + rs(customRate) + ' = ' + rs(price);
+        ca.disabled = false;
+        ca.textContent = 'Use this size — ' + rs(price);
+        ca.dataset.price = price;
+        ca.dataset.label = 'Custom ' + shown;
+      };
+      const setUnit = (u) => {
+        if (u === customUnit) return;
+        customUnit = u;
+        document.querySelectorAll('#customUnits .pill').forEach((x) => x.classList.toggle('on', x.dataset.unit === u));
+        document.getElementById('customWLabel').textContent = u === 'ft' ? 'Width (feet)' : 'Width (inches)';
+        document.getElementById('customHLabel').textContent = u === 'ft' ? 'Height (feet)' : 'Height (inches)';
+        const convert = (el) => { const v = parseFloat(el.value); if (v) el.value = u === 'ft' ? Math.round(v / 12 * 100) / 100 : Math.round(v * 12 * 100) / 100; };
+        convert(cw); convert(ch);
+        cw.min = u === 'ft' ? 0.5 : 6; cw.max = u === 'ft' ? 10 : 120; cw.step = u === 'ft' ? 0.25 : 0.5; cw.placeholder = u === 'ft' ? '3' : '36';
+        ch.min = cw.min; ch.max = cw.max; ch.step = cw.step; ch.placeholder = u === 'ft' ? '2' : '24';
+        refreshCustom();
+      };
+      if (cu) cu.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => setUnit(b.dataset.unit)));
+      cw.addEventListener('input', refreshCustom);
+      ch.addEventListener('input', refreshCustom);
+      ca.addEventListener('click', () => {
+        const price = Number(ca.dataset.price) || 0;
+        if (!price) return;
+        detailSel.size = { label: ca.dataset.label, price };
+        document.querySelectorAll('#detailSizes .size-pill').forEach((x) => x.classList.remove('on'));
+        document.getElementById('detailPrice').textContent = rs(price);
+      });
+    }
     $('#qtyMinus').addEventListener('click', () => { detailSel.qty = Math.max(1, detailSel.qty - 1); $('#qtyVal').textContent = detailSel.qty; });
     $('#qtyPlus').addEventListener('click', () => { detailSel.qty = Math.min(9, detailSel.qty + 1); $('#qtyVal').textContent = detailSel.qty; });
     $('#detailAdd').addEventListener('click', () => {
