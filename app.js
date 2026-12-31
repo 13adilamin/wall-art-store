@@ -154,6 +154,12 @@
     });
     nav.innerHTML = html;
     nav.style.display = html ? '' : 'none';
+    // Re-double the set for auto-scroll: without this, replacing the
+    // circles here destroys the doubled .circles-set structure the
+    // driver needs, so the row bunches up (gap 0) and stops scrolling
+    // (no set to measure). This runs whenever the circles are
+    // re-rendered, including when homepage.json loads after boot.
+    applyCirclesScroll();
   }
 
   // ---------- shared bits ----------
@@ -919,7 +925,7 @@
   const marquee = document.getElementById('marquee');
   if (marquee) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, lastTs = 0, inView = true;
+    let paused = false, lastTs = 0, inView = true, resumeTimer = null;
     const speedSec = () => Math.max(20, Number(settings.marqueeSpeedSec) || 120);
     const step = (ts) => {
       if (!reduced && !paused && inView && marqueeSetW > 0) {
@@ -931,8 +937,11 @@
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    const hold = () => { paused = true; marquee.classList.add('paused'); };
-    const release = () => { paused = false; marquee.classList.remove('paused'); };
+    // Touch the row and it stops for 2 seconds, then scrolls again
+    // on its own. A new touch clears the pending resume, so holding
+    // it never lets it restart under the hand.
+    const hold = () => { if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } paused = true; marquee.classList.add('paused'); };
+    const release = () => { if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; marquee.classList.remove('paused'); resumeTimer = null; }, 2000); };
     marquee.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
     // Touch drag: the browser cancels the pointer stream when it
@@ -957,7 +966,7 @@
   const circlesNav = document.querySelector('.cat-circles');
   if (circlesNav) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, lastTs = 0, inView = true;
+    let paused = false, lastTs = 0, inView = true, resumeTimer = null;
     const circlesOn = () => settings.circlesScrollOn !== false;
     const speedSec = () => Math.max(10, Number(settings.circlesSpeedSec) || 60);
     const step = (ts) => {
@@ -970,8 +979,11 @@
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    const hold = () => { paused = true; circlesNav.classList.add('paused'); };
-    const release = () => { paused = false; circlesNav.classList.remove('paused'); };
+    // Touch the row and it stops for 2 seconds, then scrolls again
+    // on its own. A new touch clears the pending resume, so holding
+    // it never lets it restart under the hand.
+    const hold = () => { if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; } paused = true; circlesNav.classList.add('paused'); };
+    const release = () => { if (resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; circlesNav.classList.remove('paused'); resumeTimer = null; }, 2000); };
     circlesNav.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
     // Touch drag: the browser cancels the pointer stream when it

@@ -124,6 +124,11 @@ form{display:grid;gap:12px;margin-top:16px}
 .cat-circles.autoscroll{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:none;justify-content:flex-start;gap:0;cursor:grab;user-select:none;-webkit-user-select:none}
 .cat-circles.autoscroll::-webkit-scrollbar{display:none}
 .circles-set{display:flex;gap:20px;padding-right:20px;flex:0 0 auto}
+/* Safety net: if the circles are ever plain children of the row
+   (before the JS doubles them into .circles-set wrappers), they must
+   still keep their 20px gap — with gap:0 on .autoscroll they would
+   otherwise bunch right up against each other. */
+.cat-circles.autoscroll>.cat-circle{margin-right:20px}
 .cat-circle{flex:0 0 auto;width:88px;text-decoration:none;color:#111;text-align:center;scroll-snap-align:start}
 .cat-circle-photo{display:block;width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid #B39A4A;background:#F5F1E8;box-shadow:0 4px 14px rgba(17,17,17,.12)}
 .cat-circle-photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -141,6 +146,7 @@ form{display:grid;gap:12px;margin-top:16px}
   .cat-circles{justify-content:center;overflow-x:visible;scroll-snap-type:none;gap:28px;flex-wrap:wrap;margin-top:-52px;padding:0 24px 12px}
   .cat-circles.autoscroll{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:0}
   .circles-set{gap:28px;padding-right:28px}
+  .cat-circles.autoscroll>.cat-circle{margin-right:28px}
   .cat-circle{width:104px}
   .cat-circle-photo{width:104px;height:104px}
   .cat-circle-name{font-size:13px}
