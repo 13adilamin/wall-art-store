@@ -477,10 +477,13 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
   .filters{display:block;position:sticky;top:76px}
   .filters-btn{display:none}
   .grid-3{grid-template-columns:repeat(2,1fr)}
-  /* Desktop detail: half picture, half buy box (Amazon-style). The
-     picture column sticks while the buy info scrolls beside it. */
+  /* Desktop detail: half picture, half buy box (Amazon-style). Both
+     columns scroll together as one — the picture is NOT pinned: pinning
+     it at the navbar froze it after ~90px while the details kept
+     scrolling past it for ~500px, so the two sides moved out of sync
+     (details first, photo later). With no pin, photo and details
+     always move up and down together. */
   .buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-  .buy-box .buy-media{position:sticky;top:76px}
   .cart-layout{grid-template-columns:1fr 340px;align-items:start}
   .cart-layout .cart-summary{position:sticky;top:76px}
 }
