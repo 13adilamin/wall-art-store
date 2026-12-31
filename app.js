@@ -912,13 +912,14 @@
   });
   // Marquee driver: auto-scroll + manual scroll by hand. The row is a
   // real horizontal scroller; this advances its scrollLeft and wraps
-  // back by one set width, so the loop never ends. A hand drag, hover
-  // or touch holds it still, and it resumes ~2s after the hand leaves.
+  // back by one set width, so the loop never ends. While a hand holds
+  // it (tap-and-hold, drag or hover) it stops; the moment the hand
+  // leaves it scrolls again on its own — it never stays stopped.
   // Out of view it stops (battery); reduced motion = manual only.
   const marquee = document.getElementById('marquee');
   if (marquee) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, resumeTimer = null, lastTs = 0, inView = true;
+    let paused = false, lastTs = 0, inView = true;
     const speedSec = () => Math.max(20, Number(settings.marqueeSpeedSec) || 120);
     const step = (ts) => {
       if (!reduced && !paused && inView && marqueeSetW > 0) {
@@ -930,8 +931,8 @@
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    const hold = () => { paused = true; marquee.classList.add('paused'); clearTimeout(resumeTimer); };
-    const release = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; marquee.classList.remove('paused'); }, 2000); };
+    const hold = () => { paused = true; marquee.classList.add('paused'); };
+    const release = () => { paused = false; marquee.classList.remove('paused'); };
     marquee.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
     marquee.addEventListener('mouseenter', hold);
@@ -947,13 +948,12 @@
     measureMarquee();
   }
   // Circles driver: the same auto-scroll loop as the marquee, on its
-  // own speed and on/off from settings (Manager). A hand drag, hover
-  // or touch holds it still, resumes ~2s after the hand leaves.
-  // Out of view it stops (battery); reduced motion = manual only.
+  // own speed and on/off from settings (Manager). While a hand holds
+  // it the row stops; the moment the hand leaves it scrolls again.
   const circlesNav = document.querySelector('.cat-circles');
   if (circlesNav) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let paused = false, resumeTimer = null, lastTs = 0, inView = true;
+    let paused = false, lastTs = 0, inView = true;
     const circlesOn = () => settings.circlesScrollOn !== false;
     const speedSec = () => Math.max(10, Number(settings.circlesSpeedSec) || 60);
     const step = (ts) => {
@@ -966,8 +966,8 @@
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    const hold = () => { paused = true; circlesNav.classList.add('paused'); clearTimeout(resumeTimer); };
-    const release = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; circlesNav.classList.remove('paused'); }, 2000); };
+    const hold = () => { paused = true; circlesNav.classList.add('paused'); };
+    const release = () => { paused = false; circlesNav.classList.remove('paused'); };
     circlesNav.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
     circlesNav.addEventListener('mouseenter', hold);
@@ -976,6 +976,23 @@
       // A fast hand fling can jump past the wrap point between frames.
       if (circlesOn() && circlesSetW > 0 && circlesNav.scrollLeft >= circlesSetW) circlesNav.scrollLeft -= circlesSetW;
     }, { passive: true });
+    // Drag it back and forth by hand with the mouse (touch swipe
+    // already scrolls it natively): while the hand is down the
+    // auto-scroll holds; a real drag moves the row and does not
+    // open the circle underneath it.
+    let dragX = 0, dragLeft = 0, dragged = false;
+    circlesNav.addEventListener('pointerdown', (e) => {
+      dragX = e.clientX; dragLeft = circlesNav.scrollLeft; dragged = false;
+    });
+    circlesNav.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || e.buttons !== 1) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) circlesNav.scrollLeft = dragLeft - dx;
+    });
+    circlesNav.addEventListener('click', (e) => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => entries.forEach((en) => { inView = en.isIntersecting; if (inView) measureCircles(); })).observe(circlesNav);
     }

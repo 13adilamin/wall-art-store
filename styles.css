@@ -121,7 +121,7 @@ form{display:grid;gap:12px;margin-top:16px}
 /* Circles auto-scroll (Manager on/off + speed): a single scrolling
    row with the set doubled inside .circles-set wrappers, so the
    loop wraps seamlessly. Off = the plain row above. */
-.cat-circles.autoscroll{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:none;justify-content:flex-start;gap:0}
+.cat-circles.autoscroll{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:none;justify-content:flex-start;gap:0;cursor:grab;user-select:none;-webkit-user-select:none}
 .cat-circles.autoscroll::-webkit-scrollbar{display:none}
 .circles-set{display:flex;gap:20px;padding-right:20px;flex:0 0 auto}
 .cat-circle{flex:0 0 auto;width:88px;text-decoration:none;color:#111;text-align:center;scroll-snap-align:start}
