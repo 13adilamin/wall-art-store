@@ -3722,5 +3722,1295 @@
     "featured": false,
     "active": true,
     "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/eagle-wings-emblem.webp"
+  },
+  {
+    "id": 90,
+    "title": "Amin Family Name Sign",
+    "slug": "amin-family-name-sign",
+    "description": "'Amin Family' in elegant flowing script with a fine underline flourish, cut as one steel panel. Sample name shown — your own family name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, living room or above a doorway.",
+    "motif": "amin-family",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/amin-family-name-sign.webp"
+  },
+  {
+    "id": 91,
+    "title": "Ahmed Name Script",
+    "slug": "ahmed-name-script",
+    "description": "'Ahmed' in bold, confident script, cut from a single sheet of steel. Sample name shown — your own name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, study or entrance wall.",
+    "motif": "ahmed",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ahmed-name-script.webp"
+  },
+  {
+    "id": 92,
+    "title": "Fatima Name Script",
+    "slug": "fatima-name-script",
+    "description": "'Fatima' in flowing script with a small flower at the end of the last letter. Sample name shown — your own name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom or living-room wall.",
+    "motif": "fatima",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/fatima-name-script.webp"
+  },
+  {
+    "id": 93,
+    "title": "Khan Family Name Plaque",
+    "slug": "khan-family-name-plaque",
+    "description": "'KHAN FAMILY' in clean serif capitals inside a thin rectangular steel border. Sample name shown — your own family name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance wall or above a doorway.",
+    "motif": "khan-family",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/khan-family-name-plaque.webp"
+  },
+  {
+    "id": 94,
+    "title": "The Malik Family Round Sign",
+    "slug": "malik-family-name-sign",
+    "description": "'The Malik Family' in script inside a round steel ring, with a small leaf sprig below the text. Sample name shown — your own family name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" round",
+        "price": 9500
+      },
+      {
+        "label": "24\" round",
+        "price": 13500
+      },
+      {
+        "label": "36\" round",
+        "price": 18500
+      },
+      {
+        "label": "48\" round",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Hidden keyhole hangers on the back — hangs flush, hardware included",
+    "placement": "Entrance, living room or hallway.",
+    "motif": "malik-family",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/malik-family-name-sign.webp"
+  },
+  {
+    "id": 95,
+    "title": "Ayesha & Bilal Couple Names",
+    "slug": "ayesha-bilal-names-sign",
+    "description": "'Ayesha & Bilal' in two lines of script joined by a small steel heart. Sample names shown — your own names are cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom wall above a bed, or entrance.",
+    "motif": "couple-names",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ayesha-bilal-names-sign.webp"
+  },
+  {
+    "id": 96,
+    "title": "Zara Name Script",
+    "slug": "zara-name-script",
+    "description": "'Zara' in modern, light script with a long sweeping tail on the final letter. Sample name shown — your own name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "12\" × 18\"",
+        "price": 9500
+      },
+      {
+        "label": "16\" × 24\"",
+        "price": 13500
+      },
+      {
+        "label": "24\" × 36\"",
+        "price": 18500
+      },
+      {
+        "label": "32\" × 48\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, nursery or study wall.",
+    "motif": "zara",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/zara-name-script.webp"
+  },
+  {
+    "id": 97,
+    "title": "Ali Family Monogram",
+    "slug": "ali-family-monogram",
+    "description": "A large steel letter 'A' in a circle, with 'Ali Family' in small capitals below it. Sample name shown — your own initial and family name are cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" round",
+        "price": 9500
+      },
+      {
+        "label": "24\" round",
+        "price": 13500
+      },
+      {
+        "label": "36\" round",
+        "price": 18500
+      },
+      {
+        "label": "48\" round",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Hidden keyhole hangers on the back — hangs flush, hardware included",
+    "placement": "Entrance or living-room wall.",
+    "motif": "ali-monogram",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/ali-family-monogram.webp"
+  },
+  {
+    "id": 98,
+    "title": "Noor Name Script",
+    "slug": "noor-name-script",
+    "description": "'Noor' in soft flowing script under a small crescent moon. Sample name shown — your own name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom or prayer-corner wall.",
+    "motif": "noor",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/noor-name-script.webp"
+  },
+  {
+    "id": 99,
+    "title": "Usman Family Name Sign",
+    "slug": "usman-family-name-sign",
+    "description": "'Usman Family' in script with a leafy branch running beneath the text. Sample name shown — your own family name is cut to order. Give us your name exactly as you want it — we cut it to order and share a proof before production.",
+    "category": "personalised-name",
+    "collections": [
+      "Shop All",
+      "Personalised Name"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, living room or above a doorway.",
+    "motif": "usman-family",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/usman-family-name-sign.webp"
+  },
+  {
+    "id": 100,
+    "title": "House Number 12 Sign",
+    "slug": "house-number-12-sign",
+    "description": "Large steel numerals '12' in clean modern type, cut as one panel for a gate or entrance wall. Sample number shown — your own house number is cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate, entrance wall or porch.",
+    "motif": "house-12",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-number-12-sign.webp"
+  },
+  {
+    "id": 101,
+    "title": "House Number 45-B Sign",
+    "slug": "house-number-45b-sign",
+    "description": "Steel numerals and letter '45-B' in bold modern type, with a thin underline bar. Sample number shown — your own house number is cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate or entrance wall.",
+    "motif": "house-45b",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-number-45b-sign.webp"
+  },
+  {
+    "id": 102,
+    "title": "Villa Noor Address Sign",
+    "slug": "villa-noor-address-sign",
+    "description": "'Villa Noor' in script, with 'House 7' in small capitals below it. Sample name and number shown — your own house name and number are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate, entrance wall or porch.",
+    "motif": "villa-noor",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/villa-noor-address-sign.webp"
+  },
+  {
+    "id": 103,
+    "title": "House 27 Street Address Sign",
+    "slug": "house-27-street-sign",
+    "description": "'27' in large numerals above 'Gulshan Street' in small capitals, cut as one steel panel. Sample address shown — your own number and street are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate or entrance wall.",
+    "motif": "house-27",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-27-street-sign.webp"
+  },
+  {
+    "id": 104,
+    "title": "The Amin House Address Sign",
+    "slug": "the-amin-house-address-sign",
+    "description": "'The Amin House' in serif capitals, with 'House 18' in small letters below a thin rule line. Sample name shown — your own house name and number are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance wall, gate or porch.",
+    "motif": "amin-house",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/the-amin-house-address-sign.webp"
+  },
+  {
+    "id": 105,
+    "title": "House 88 Street 12 Sign",
+    "slug": "house-88-street-12-sign",
+    "description": "'88' in large numerals with 'Street 12' in small capitals underneath, in a clean rectangular steel panel. Sample address shown — your own number and street are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate or entrance wall.",
+    "motif": "house-88",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-88-street-12-sign.webp"
+  },
+  {
+    "id": 106,
+    "title": "Villa Sara Address Plaque",
+    "slug": "villa-sara-address-plaque",
+    "description": "'Villa Sara' in flowing script inside a thin rectangular steel border, with a small house outline above the name. Sample name shown — your own house name is cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate, entrance wall or porch.",
+    "motif": "villa-sara",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/villa-sara-address-plaque.webp"
+  },
+  {
+    "id": 107,
+    "title": "House Number 9 Round Sign",
+    "slug": "house-number-9-round-sign",
+    "description": "A single large steel numeral '9' inside a round steel ring. Sample number shown — your own house number is cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" round",
+        "price": 9500
+      },
+      {
+        "label": "24\" round",
+        "price": 13500
+      },
+      {
+        "label": "36\" round",
+        "price": 18500
+      },
+      {
+        "label": "48\" round",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Hidden keyhole hangers on the back — hangs flush, hardware included",
+    "placement": "House gate, entrance wall or porch.",
+    "motif": "house-9",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-number-9-round-sign.webp"
+  },
+  {
+    "id": 108,
+    "title": "14-B Garden Town Address Sign",
+    "slug": "house-14b-garden-town-sign",
+    "description": "'14-B' in large numerals above 'Garden Town' in small capitals. Sample address shown — your own number and area are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate or entrance wall.",
+    "motif": "house-14b",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/house-14b-garden-town-sign.webp"
+  },
+  {
+    "id": 109,
+    "title": "Noor Manzil Address Sign",
+    "slug": "noor-manzil-address-sign",
+    "description": "'Noor Manzil' in script, with 'House 5' in small capitals below it. Sample name and number shown — your own house name and number are cut to order, and a proof is shared before production.",
+    "category": "address-signs",
+    "collections": [
+      "Shop All",
+      "Address Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 7,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "House gate, entrance wall or porch.",
+    "motif": "noor-manzil",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/noor-manzil-address-sign.webp"
+  },
+  {
+    "id": 110,
+    "title": "Home Sweet Home Sign",
+    "slug": "home-sweet-home-sign",
+    "description": "'Home Sweet Home' in warm script, with a small house outline above the words. A welcoming piece for an entrance or living-room wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, hallway or living-room wall.",
+    "motif": "home-sweet-home",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/home-sweet-home-sign.webp"
+  },
+  {
+    "id": 111,
+    "title": "Welcome Home Sign",
+    "slug": "welcome-home-sign",
+    "description": "'Welcome' in large flowing script, with a small steel house outline and 'HOME' in small capitals below it. For an entrance or porch wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, hallway or porch wall.",
+    "motif": "welcome",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/welcome-home-sign.webp"
+  },
+  {
+    "id": 112,
+    "title": "Bless This Home Sign",
+    "slug": "bless-this-home-sign",
+    "description": "'Bless This Home' in elegant script inside a thin rectangular steel border, with a small leaf sprig at each end. For an entrance or living-room wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance or living-room wall.",
+    "motif": "bless-home",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/bless-this-home-sign.webp"
+  },
+  {
+    "id": 113,
+    "title": "This Is Us Family Sign",
+    "slug": "this-is-us-family-sign",
+    "description": "'This Is Us' in large script, with 'The Khan Family' in small capitals below it. Sample family name shown — your own family name is cut to order, and a proof is shared before production.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 6,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room wall above a sofa.",
+    "motif": "this-is-us",
+    "personalised": true,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/this-is-us-family-sign.webp"
+  },
+  {
+    "id": 114,
+    "title": "Home Is Where The Heart Is Sign",
+    "slug": "home-is-where-the-heart-is-sign",
+    "description": "'Home Is Where The Heart Is' in script, with a small steel heart in place of the word 'Heart'. For a living-room or bedroom wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room wall above a sofa, or bedroom.",
+    "motif": "heart-home",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/home-is-where-the-heart-is-sign.webp"
+  },
+  {
+    "id": 115,
+    "title": "Welcome To Our Home Sign",
+    "slug": "welcome-to-our-home-sign",
+    "description": "'Welcome to Our Home' in two lines of script, with a small key and house outline below the words. For an entrance or hallway wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Entrance, hallway or porch wall.",
+    "motif": "welcome-our-home",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/welcome-to-our-home-sign.webp"
+  },
+  {
+    "id": 116,
+    "title": "Our Happy Home Sign",
+    "slug": "our-happy-home-sign",
+    "description": "'Our Happy Home' in cheerful script, with a small sun and house outline above the words. For a family living-room wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room or family-room wall.",
+    "motif": "happy-home",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/our-happy-home-sign.webp"
+  },
+  {
+    "id": 117,
+    "title": "Love Lives Here Sign",
+    "slug": "love-lives-here-sign",
+    "description": "'Love Lives Here' in script, with a small steel heart above the words. A warm piece for a living-room or bedroom wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room wall above a sofa, or bedroom.",
+    "motif": "love-lives-here",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/love-lives-here-sign.webp"
+  },
+  {
+    "id": 118,
+    "title": "Gather Here Sign",
+    "slug": "gather-here-sign",
+    "description": "'Gather' in large script, with 'with grateful hearts' in small letters below it and a small leaf sprig on each side. For a dining-room or living-room wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Dining-room or living-room wall.",
+    "motif": "gather",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/gather-here-sign.webp"
+  },
+  {
+    "id": 119,
+    "title": "Best Memories Are Made Here Sign",
+    "slug": "best-memories-made-here-sign",
+    "description": "'The Best Memories Are Made Here' in script across three lines, with a small house outline above the words. For a family living-room wall.",
+    "category": "home-signs",
+    "collections": [
+      "Shop All",
+      "Home Signs"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living-room wall above a sofa.",
+    "motif": "best-memories",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/best-memories-made-here-sign.webp"
   }
 ]

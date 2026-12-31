@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
 const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
 const best5 = products.filter((p) => p.collections.includes('Best 5'));
-const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles', 'Logos'];
+const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles', 'Logos', 'Personalised Name', 'Address Signs', 'Home Signs'];
 
 function photoHtml(p) {
   if (p.imageUrl) {
@@ -75,6 +75,9 @@ const circleCollections = [
   { name: 'Mediterranean', rep: 46 }, // Olive Tree
   { name: 'Islamic Articles', rep: 56 }, // Surah Al-Ikhlas — Circular Panel
   { name: 'Logos', rep: 84 }, // Falcon Head Emblem
+  { name: 'Personalised Name', rep: 90 }, // Amin Family Name Sign
+  { name: 'Address Signs', rep: 100 }, // House Number 12 Sign
+  { name: 'Home Signs', rep: 110 }, // Home Sweet Home Sign
 ];
 const circles = circleCollections.map((t) => {
   const p = products.find((x) => x.id === t.rep);
@@ -105,7 +108,7 @@ const newArrivals = [35, 34, 33, 32]
 const newGrid = newArrivals.map(homeCard).join('\n');
 
 const grid = products.map(homeCard).join('\n');
-// Marquee: two identical sets of all 80 cards so the CSS loop is seamless.
+// Marquee: two identical sets of all 115 cards so the CSS loop is seamless.
 const marqueeSet = products.map(homeCard).join('\n');
 const marquee = '<div class="marquee-set">' + marqueeSet + '</div>\n<div class="marquee-set" aria-hidden="true">' + marqueeSet + '</div>';
 const best5grid = best5.map(homeCard).join('\n');
