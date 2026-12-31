@@ -65,7 +65,7 @@ form{display:grid;gap:12px;margin-top:16px}
    navbar. 16px text so iOS does not zoom in on focus. */
 .top .header-search{display:none;flex:1;min-width:0;background:#F5F1E8;border:0;border-radius:999px;min-height:44px;font-size:16px;padding:0 16px}
 .top.searching .header-search{display:block}
-.top.searching .brand,.top.searching #searchBtn,.top.searching #cartBtn{display:none}
+.top.searching .brand,.top.searching #searchBtn,.top.searching #cartBtn,.top.searching #menuBtn{display:none}
 .top .search-close{display:none}
 .top.searching .search-close{display:inline-flex}
 .top-in{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 12px;max-width:1180px;margin:0 auto}
@@ -81,6 +81,53 @@ form{display:grid;gap:12px;margin-top:16px}
 .search input{background:#F5F1E8;border:0;border-radius:999px;min-height:40px;font-size:14px}
 .icon-btn{margin-left:auto;background:none;border:0;cursor:pointer;color:#111;min-height:40px;min-width:44px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .cart-btn{margin-left:0;background:none;border:0;cursor:pointer;font-size:14px;font-weight:700;color:#111;min-height:40px;padding:0 4px;white-space:nowrap;font-family:inherit;flex:0 0 auto}
+
+/* 3-line menu button — in the header on the right, after Cart. The
+   three lines animate into an × when the side panel is open: the top
+   line drops 7px and turns 45°, the middle line fades out, the bottom
+   line rises 7px and turns -45° (7px = line height 2px + gap 5px). */
+.menu-btn{margin-left:0;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 auto}
+.menu-btn span{display:block;width:22px;height:2px;background:#111;border-radius:2px;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
+
+/* Slide-in categories panel — from the LEFT, glassmorphism, slightly
+   less than half the screen wide (44vw, capped at 400px on desktop),
+   so the shop is still visible beside it. Slides in with a .45s
+   ease-out transform; the overlay dims the rest of the page. Every
+   category is on its own line — one link per row, full width. */
+.side-panel-overlay{position:fixed;inset:0;background:rgba(17,17,17,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:40;opacity:0;transition:opacity .35s ease}
+.side-panel-overlay[hidden]{display:none}
+.side-panel-overlay.show{opacity:1}
+.side-panel{position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(400px,44vw);z-index:41;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-right:1px solid rgba(255,255,255,.9);box-shadow:0 0 40px rgba(17,17,17,.18);transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow:hidden}
+.side-panel.open{transform:translateX(0)}
+/* While the panel is open the header stays ABOVE the dimming overlay
+   (z-index 42 over the overlay's 40), so the 3-line button — now an ×
+   — stays visible and tappable on the right. The panel's own content
+   is pushed below the header so the header never covers its title. */
+body.side-panel-open .top{z-index:42}
+body.side-panel-open .side-panel{padding-top:62px}
+@media(min-width:720px){body.side-panel-open .side-panel{padding-top:68px}}
+@media(prefers-reduced-motion:reduce){.side-panel,.side-panel-overlay{transition:none}}
+.side-panel-head{padding:20px 20px 12px;border-bottom:1px solid rgba(17,17,17,.08);flex:0 0 auto}
+.side-panel-title{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:500;letter-spacing:1px;margin:0;color:#111}
+.side-panel-title span{color:#B39A4A}
+.side-panel-sub{margin:4px 0 0;font-size:13px;color:#666}
+.side-panel nav{flex:1;overflow-y:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
+.side-panel-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 20px;text-decoration:none;color:#111;font-size:15px;border-bottom:1px solid rgba(17,17,17,.05)}
+.side-panel-link span:first-child{flex:1;min-width:0}
+.side-panel-link:active{background:rgba(179,154,74,.12)}
+.side-panel-link.on{font-weight:700;color:#8a7433}
+.side-panel-count{flex:0 0 auto;font-size:12px;color:#888;background:rgba(245,241,232,.9);border:1px solid rgba(17,17,17,.06);border-radius:999px;padding:2px 8px}
+.side-panel-foot{flex:0 0 auto;display:flex;gap:20px;padding:16px 20px 20px;border-top:1px solid rgba(17,17,17,.08)}
+.side-panel-foot a{color:#111;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:480px){
+  .side-panel-link{padding:12px 14px;font-size:14px}
+  .side-panel-head{padding:16px 14px 10px}
+  .side-panel-foot{padding:14px 14px 18px}
+}
 
 /* Search bar — hidden until the header search icon is tapped */
 .search-bar{border-bottom:1px solid #eee;background:#fff}

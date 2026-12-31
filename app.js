@@ -437,6 +437,20 @@
     else list = [...list].sort((a, b) => (b.collections.includes('Best 5') - a.collections.includes('Best 5')) || (a.id - b.id));
     return list;
   }
+  // Side panel categories — every collection on its own line, one
+  // link per row, with its design count. Re-rendered with the live
+  // catalogue, so counts stay right after Supabase loads.
+  function renderSidePanel() {
+    const nav = $('#sidePanelNav');
+    if (!nav) return;
+    nav.innerHTML = ALL_COLLECTIONS.map((c) => {
+      const n = c === 'Shop All' ? products.length
+        : c === 'Best 5' ? products.filter((p) => (p.collections || []).includes('Best 5')).length
+        : products.filter((p) => (p.collections || []).includes(c)).length;
+      const href = c === 'Shop All' ? '#shop' : '#collection-' + slugify(c);
+      return `<a class="side-panel-link${shopState.collection === c ? ' on' : ''}" href="${href}"><span>${esc(c)}</span><span class="side-panel-count">${n}</span></a>`;
+    }).join('');
+  }
   function renderShopFilters() {
     $('#filterCollections').innerHTML = ALL_COLLECTIONS.map((c) =>
       `<button class="filter-item${shopState.collection === c ? ' on' : ''}" type="button" data-collection="${esc(c)}">${esc(c)}</button>`).join('');
@@ -449,6 +463,7 @@
   }
   function renderShop() {
     renderShopFilters();
+    renderSidePanel();
     const list = filteredProducts();
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     if (shopState.page > pages) shopState.page = pages;
@@ -986,6 +1001,7 @@
   function renderAll() {
     applyAnnouncement();
     renderHomeGrids();
+    renderSidePanel();
     applyCirclesScroll();
     const hash = location.hash || '#home';
     if (hash.startsWith('#product-')) renderDetail(decodeURIComponent(hash.slice(9)));
@@ -1246,6 +1262,44 @@
   // click handler above (which also refreshes the cart page); no
   // separate #cartItems listener, or items would be removed twice.
   $('#cartBtn').addEventListener('click', () => { renderCart(); $('#cartDrawer').hidden = false; });
+  // Side panel — 3-line button (right, after Cart) slides the panel
+  // in from the LEFT and turns into an ×; tapping the × again, the
+  // dimmed overlay, a category link, or Esc closes it. The panel
+  // locks background scrolling while open.
+  const menuBtn = $('#menuBtn');
+  const sidePanel = $('#sidePanel');
+  const sideOverlay = $('#sidePanelOverlay');
+  const closeSidePanel = () => {
+    if (!sidePanel.classList.contains('open')) return;
+    sidePanel.classList.remove('open');
+    sidePanel.setAttribute('aria-hidden', 'true');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open categories menu');
+    sideOverlay.classList.remove('show');
+    setTimeout(() => { sideOverlay.hidden = true; }, 350);
+    document.body.style.overflow = '';
+    document.body.classList.remove('side-panel-open');
+  };
+  const openSidePanel = () => {
+    renderSidePanel();
+    sidePanel.classList.add('open');
+    sidePanel.setAttribute('aria-hidden', 'false');
+    menuBtn.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.setAttribute('aria-label', 'Close categories menu');
+    sideOverlay.hidden = false;
+    requestAnimationFrame(() => sideOverlay.classList.add('show'));
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('side-panel-open');
+  };
+  menuBtn.addEventListener('click', () => {
+    if (sidePanel.classList.contains('open')) closeSidePanel();
+    else openSidePanel();
+  });
+  sideOverlay.addEventListener('click', closeSidePanel);
+  sidePanel.addEventListener('click', (e) => { if (e.target.closest('a')) closeSidePanel(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidePanel(); });
   $('#cartClose').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
   $('#viewCartLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
   $('#drawerCheckoutLink').addEventListener('click', () => { $('#cartDrawer').hidden = true; });
@@ -1430,6 +1484,7 @@
     ? 'Live data: Supabase — ' + products.length + ' designs.'
     : 'Catalogue: seed data (31 designs) — prices are the store prices.';
   renderHomeGrids();
+  renderSidePanel();
   renderCart();
   route();
   loadLive();
