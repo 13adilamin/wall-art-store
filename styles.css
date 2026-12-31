@@ -463,7 +463,10 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
   .filters{display:block;position:sticky;top:76px}
   .filters-btn{display:none}
   .grid-3{grid-template-columns:repeat(2,1fr)}
-  .buy-box{grid-template-columns:1fr;gap:24px}
+  /* Desktop detail: half picture, half buy box (Amazon-style). The
+     picture column sticks while the buy info scrolls beside it. */
+  .buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .buy-box .buy-media{position:sticky;top:76px}
   .cart-layout{grid-template-columns:1fr 340px;align-items:start}
   .cart-layout .cart-summary{position:sticky;top:76px}
 }
