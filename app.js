@@ -1218,13 +1218,29 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAnnounce);
     measureAnnounce();
   }
-  // Search toggle in the header (the search icon shows/hides the bar).
+  // Search in the header: tapping the search icon turns the navbar
+  // itself into the search bar, right where it is — the page never
+  // scrolls to the top (focus uses preventScroll). Enter, the ×
+  // button, or tapping the icon again turns it back into the navbar;
+  // the search itself already applied live while typing (see the
+  // #searchInput handler above).
+  const closeHeaderSearch = () => {
+    document.querySelector('.top').classList.remove('searching');
+    $('#searchBtn').setAttribute('aria-expanded', 'false');
+    const si = document.getElementById('searchInput');
+    if (si) si.blur();
+  };
   $('#searchBtn').addEventListener('click', () => {
-    const bar = $('#searchBar');
-    const open = bar.hidden;
-    bar.hidden = !open;
+    const topEl = document.querySelector('.top');
+    const open = !topEl.classList.contains('searching');
+    topEl.classList.toggle('searching', open);
     $('#searchBtn').setAttribute('aria-expanded', String(open));
-    if (open) { const si = $('#searchInput'); if (si) si.focus(); }
+    if (open) { const si = $('#searchInput'); if (si) si.focus({ preventScroll: true }); }
+  });
+  $('#searchClose').addEventListener('click', closeHeaderSearch);
+  document.getElementById('searchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); closeHeaderSearch(); }
+    if (e.key === 'Escape') closeHeaderSearch();
   });
   // Note: [data-rm] removal is handled once by the delegated body
   // click handler above (which also refreshes the cart page); no

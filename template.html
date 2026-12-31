@@ -12,7 +12,7 @@
 <meta property="og:title" content="Wall Aura — Transforming Walls Into Art">
 <meta property="og:description" content="Steel CNC-cut wall art, made to order in Pakistan. Cash on delivery and bank transfer.">
 <meta property="og:image" content="https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/logo.webp">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <p class="announce"><span class="announce-track"><span><span class="announce-msg">__ANNOUNCE_TEXT__</span> · <a href="#shop">Shop Now</a> · </span><span aria-hidden="true"><span class="announce-msg">__ANNOUNCE_TEXT__</span> · <a href="#shop">Shop Now</a> · </span></span></p>
@@ -20,15 +20,12 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#home">WALL <span>AURA</span></a>
+    <input id="searchInput" class="header-search" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
     <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
+    <button class="icon-btn search-close" id="searchClose" type="button" aria-label="Close search">×</button>
     <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
   </div>
 </header>
-<div class="search-bar" id="searchBar" hidden>
-  <div class="wrap search-bar-in">
-    <input id="searchInput" type="search" placeholder="Search for products…" aria-label="Search products" autocomplete="off">
-  </div>
-</div>
 
 <!-- ============ HOME VIEW (Maishop-style, unchanged) ============ -->
 <main id="view-home">
@@ -275,6 +272,6 @@
 
 <script id="embedded-data" type="application/json">__EMBEDDED_DATA__</script>
 <script src="config.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
