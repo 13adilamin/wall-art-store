@@ -413,7 +413,16 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
 
 /* Checkout */
 .checkout-layout{display:grid;gap:20px}
+.checkout-form{max-width:640px}
 .checkout-form h2{margin:8px 0 4px;font-size:20px}
+/* Order summary sits at the TOP of the checkout page, above the form,
+   so the customer sees what is in the cart without visiting the cart page. */
+.checkout-items{display:grid}
+.checkout-items .cart-item{border:0;border-bottom:1px solid #eee;border-radius:0;padding:12px 0;background:transparent}
+.checkout-items .cart-item:last-child{border-bottom:0}
+.checkout-items .cart-item-info .meta{margin:2px 0;color:#666;font-size:14px}
+.edit-cart{text-align:center;margin:8px 0 2px}
+.edit-cart a{color:#B39A4A;font-weight:600}
 .pay-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #ddd;border-radius:16px;padding:14px;cursor:pointer}
 .pay-card:has(input:checked){border-color:#111;background:#F5F1E8}
 .pay-card input{width:20px;height:20px;margin-top:2px;accent-color:#111;min-height:20px}
@@ -429,8 +438,7 @@ a.card{text-decoration:none;color:inherit;cursor:pointer}
   .grid-3{grid-template-columns:repeat(2,1fr)}
   .buy-box{grid-template-columns:1fr;gap:24px}
   .cart-layout{grid-template-columns:1fr 340px;align-items:start}
-  .checkout-layout{grid-template-columns:1fr 340px;align-items:start}
-  .cart-summary{position:sticky;top:76px}
+  .cart-layout .cart-summary{position:sticky;top:76px}
 }
 @media(min-width:1024px){
   .grid-3{grid-template-columns:repeat(3,1fr)}

@@ -798,6 +798,24 @@
     const sub = cartSubtotal();
     const fee = deliveryFeeFor(sub);
     body.innerHTML = `<div class="checkout-layout">
+      <div class="cart-summary checkout-summary"><div class="summary">
+        <h2>Your Order</h2>
+        <div class="checkout-items">${cart.map((l) => {
+          const p = products.find((x) => x.id === l.productId);
+          return `<div class="cart-item checkout-item">
+            <a class="cart-thumb" href="#product-${esc(l.slug || (p && p.slug) || '')}">${p ? photoThumb(p) : '<span>·</span>'}</a>
+            <div class="cart-item-info"><h3>${esc(l.title)}</h3><p class="meta">${esc(l.size)} · ${esc(l.finish)}</p><p class="meta">Qty ${l.qty}</p></div>
+            <div class="cart-item-right"><strong>${rs(l.unitPrice * l.qty)}</strong></div>
+          </div>`;
+        }).join('')}</div>
+        <div class="edit-cart"><a href="#cart">Edit cart →</a></div>
+        <hr>
+        <p><span>Subtotal</span><strong>${rs(sub)}</strong></p>
+        <p><span>Delivery Fee</span><strong>${fee === 0 ? 'FREE' : rs(fee)}</strong></p>
+        <hr>
+        <p class="total"><span>Total</span><strong>${rs(sub + fee)}</strong></p>
+        <p class="tiny">Cash on Delivery · Bank Transfer · Easypaisa · JazzCash · Delivery ${rs(settings.deliveryFee)}, free above ${rs(settings.freeDeliveryAbove)}</p>
+      </div></div>
       <form id="checkoutForm" class="checkout-form">
         <h2>Your details</h2>
         <input name="name" required placeholder="Your name" autocomplete="name">
@@ -819,9 +837,6 @@
         <button class="btn big full" type="submit">Place Order</button>
         <p id="orderMsg" class="msg"></p>
       </form>
-      <div class="cart-summary">${summaryHtml(sub, fee)}
-        <div class="summary-items">${cart.map((l) => `<p><span>${esc(l.title)} × ${l.qty}</span><strong>${rs(l.unitPrice * l.qty)}</strong></p>`).join('')}</div>
-      </div>
     </div>`;
     // Wallet payment box: shows the Easypaisa/JazzCash account when one
     // of them is picked, with a copy button for the number.
