@@ -177,7 +177,7 @@
     const src = variantUrl(p, variant);
     if (!src) return photoHtml(p, cls);
     if (variant !== 'black' && p.imageUrl) {
-      return `<div class="photo ${cls || ''}"><img src="${esc(src)}" alt="${esc(p.title)} — ${esc(variantName(variant))}" loading="lazy" onerror="this.onerror=null;this.src='${esc(p.imageUrl)}'"></div>`;
+      return `<div class="photo ${cls || ''}"><img src="${esc(src)}" alt="${esc(p.title)} — ${esc(variantName(variant))}" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='${esc(p.imageUrl)}'"></div>`;
     }
     return photoHtml(p, cls);
   }
@@ -479,7 +479,7 @@
     <div class="buy-box">
       <div class="buy-media">
         <div class="main-photo" id="detailMain">${variantPhotoHtml(p, 'black', 'main')}</div>
-        <p class="tiny">Tap the picture to see it full-screen</p>
+        <p class="tiny zoom-hint">Tap the picture to see it full-screen</p>
       </div>
       <div class="buy-info">
         <h1 class="detail-title">${esc(p.title.toUpperCase())}</h1>
