@@ -935,6 +935,10 @@
     const release = () => { paused = false; marquee.classList.remove('paused'); };
     marquee.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
+    // Touch drag: the browser cancels the pointer stream when it
+    // takes over scrolling, so pointerup never fires — without this
+    // the row stayed paused forever after a hand swipe.
+    window.addEventListener('pointercancel', release);
     marquee.addEventListener('mouseenter', hold);
     marquee.addEventListener('mouseleave', release);
     marquee.addEventListener('scroll', () => {
@@ -970,6 +974,10 @@
     const release = () => { paused = false; circlesNav.classList.remove('paused'); };
     circlesNav.addEventListener('pointerdown', hold);
     window.addEventListener('pointerup', release);
+    // Touch drag: the browser cancels the pointer stream when it
+    // takes over scrolling, so pointerup never fires — without this
+    // the row stayed paused forever after a hand swipe.
+    window.addEventListener('pointercancel', release);
     circlesNav.addEventListener('mouseenter', hold);
     circlesNav.addEventListener('mouseleave', release);
     circlesNav.addEventListener('scroll', () => {
