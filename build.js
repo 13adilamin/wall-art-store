@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const rs = (n) => 'Rs ' + Number(n).toLocaleString('en-US');
 const fromPrice = (p) => Math.min(...p.sizes.map((s) => s.price));
 const best5 = products.filter((p) => p.collections.includes('Best 5'));
-const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles'];
+const collections = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles', 'Logos'];
 
 function photoHtml(p) {
   if (p.imageUrl) {
@@ -74,6 +74,7 @@ const circleCollections = [
   { name: 'Cabin & Mountain', rep: 36 }, // Bear Fishing in Mountain River
   { name: 'Mediterranean', rep: 46 }, // Olive Tree
   { name: 'Islamic Articles', rep: 56 }, // Surah Al-Ikhlas — Circular Panel
+  { name: 'Logos', rep: 84 }, // Falcon Head Emblem
 ];
 const circles = circleCollections.map((t) => {
   const p = products.find((x) => x.id === t.rep);

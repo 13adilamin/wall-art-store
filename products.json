@@ -3464,5 +3464,263 @@
     "featured": false,
     "active": true,
     "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tawakkaltu-alallah.webp"
+  },
+  {
+    "id": 84,
+    "title": "Falcon Head Emblem",
+    "slug": "falcon-head-emblem",
+    "description": "A sharp falcon head in profile, CNC-cut from a single sheet of steel so every feather line holds. A bold emblem for an office, study or entrance wall.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Office, study or entrance wall.",
+    "motif": "falcon",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/falcon-head-emblem.webp"
+  },
+  {
+    "id": 85,
+    "title": "Lion Head Crest",
+    "slug": "lion-head-crest",
+    "description": "A regal lion head inside a shield crest, cut in clean flowing steel lines. A statement emblem for a living room or office wall.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room or office feature wall.",
+    "motif": "lion",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/lion-head-crest.webp"
+  },
+  {
+    "id": 86,
+    "title": "Crescent & Star Emblem",
+    "slug": "crescent-star-emblem",
+    "description": "A crescent moon and star in smooth steel lines — a calm, elegant emblem for a home, prayer corner or bedroom wall.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 18\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 24\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 36\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 48\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Home, prayer corner or bedroom wall.",
+    "motif": "crescent-star",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/crescent-star-emblem.webp"
+  },
+  {
+    "id": 87,
+    "title": "Mountain Peak Monogram",
+    "slug": "mountain-peak-monogram",
+    "description": "Twin mountain peaks inside a clean circular ring, cut in bold steel lines. A quiet, modern emblem for a bedroom, study or cabin wall.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" round",
+        "price": 9500
+      },
+      {
+        "label": "24\" round",
+        "price": 13500
+      },
+      {
+        "label": "36\" round",
+        "price": 18500
+      },
+      {
+        "label": "48\" round",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Bedroom, study or cabin wall.",
+    "motif": "mountain-peak",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/mountain-peak-monogram.webp"
+  },
+  {
+    "id": 88,
+    "title": "Tree of Life Circle Logo",
+    "slug": "tree-of-life-circle-logo",
+    "description": "A tree of life with spreading branches and deep roots, enclosed in a circle of steel. A warm emblem for a family living room.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" round",
+        "price": 9500
+      },
+      {
+        "label": "24\" round",
+        "price": 13500
+      },
+      {
+        "label": "36\" round",
+        "price": 18500
+      },
+      {
+        "label": "48\" round",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Living room wall above a sofa.",
+    "motif": "tree-circle",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/tree-of-life-circle-logo.webp"
+  },
+  {
+    "id": 89,
+    "title": "Eagle Wings Emblem",
+    "slug": "eagle-wings-emblem",
+    "description": "A pair of spread eagle wings in layered steel, wide and symmetrical. A powerful emblem for a shop front, office or lounge wall.",
+    "category": "logos",
+    "collections": [
+      "Shop All",
+      "Logos"
+    ],
+    "material": "Mild steel",
+    "thickness": "2 mm",
+    "finishes": [
+      "Powder-coated Black",
+      "Brushed Gold"
+    ],
+    "sizes": [
+      {
+        "label": "18\" × 12\"",
+        "price": 9500
+      },
+      {
+        "label": "24\" × 16\"",
+        "price": 13500
+      },
+      {
+        "label": "36\" × 24\"",
+        "price": 18500
+      },
+      {
+        "label": "48\" × 32\"",
+        "price": 24500
+      }
+    ],
+    "leadTimeDays": 5,
+    "mounting": "Pre-drilled holes with wall spacers and screws included — floats 15 mm off the wall",
+    "placement": "Shop front, office or lounge wall.",
+    "motif": "eagle-wings",
+    "personalised": false,
+    "featured": false,
+    "active": true,
+    "imageUrl": "https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/product-images/eagle-wings-emblem.webp"
   }
 ]

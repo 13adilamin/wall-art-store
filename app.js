@@ -48,7 +48,7 @@
     jazzcash: { label: 'JazzCash', number: '03091707791', title: 'Adil Amin' },
   };
   const PAY_LABELS = { cod: 'Cash on Delivery', bank_transfer: 'Bank Transfer', easypaisa: 'Easypaisa', jazzcash: 'JazzCash' };
-  const ALL_COLLECTIONS = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Living Room Statement Pieces', 'Trees & Botanical', 'Terrace & Outdoor', 'Tall & Narrow — Entryway', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles'];
+  const ALL_COLLECTIONS = ['Shop All', 'Best 5', 'Islamic Calligraphy', 'Nature & Landscape', 'Abstract & Modern', 'Anime, Gaming & Pop Culture', 'Motivational & Office', 'Personalised & House Signs', 'Living Room Statement Pieces', 'Trees & Botanical', 'Terrace & Outdoor', 'Tall & Narrow — Entryway', 'Cabin & Mountain', 'Mediterranean', 'Islamic Articles', 'Logos'];
 
   async function sb(path, opts) {
     const o = opts || {};
@@ -112,7 +112,7 @@
   // in which order. When it is missing or invalid, the hardcoded home
   // below is used exactly as before, so the site never breaks.
   const HOMEPAGE_URL = 'https://vjdbirdrxrjbegqrjtaj.supabase.co/storage/v1/object/public/wall-aura-media/homepage.json';
-  const CIRCLE_REPS = { 'Islamic Calligraphy': 1, 'Nature & Landscape': 6, 'Trees & Botanical': 7, 'Abstract & Modern': 3, 'Anime, Gaming & Pop Culture': 13, 'Motivational & Office': 5, 'Living Room Statement Pieces': 34, 'Cabin & Mountain': 36, 'Mediterranean': 46, 'Islamic Articles': 56 };
+  const CIRCLE_REPS = { 'Islamic Calligraphy': 1, 'Nature & Landscape': 6, 'Trees & Botanical': 7, 'Abstract & Modern': 3, 'Anime, Gaming & Pop Culture': 13, 'Motivational & Office': 5, 'Living Room Statement Pieces': 34, 'Cabin & Mountain': 36, 'Mediterranean': 46, 'Islamic Articles': 56, 'Logos': 84 };
   let homepageConfig = null;
   const dynamicSections = new Map();
   const normName = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
